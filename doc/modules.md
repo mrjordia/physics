@@ -100,6 +100,7 @@
 - [constraint/solver/jacobian-row](constraint/solver/jacobian-row/README.md)
 - [constraint/solver/pgs-contact-constraint-solver](constraint/solver/pgs-contact-constraint-solver/README.md)
 - [constraint/solver/pgs-joint-constraint-solver](constraint/solver/pgs-joint-constraint-solver/README.md)
+- [misc/character-controller](misc/character-controller/README.md)
 - [rigid-body/mass-data](rigid-body/mass-data/README.md)
 - [rigid-body/rigid-body](rigid-body/rigid-body/README.md)
 - [rigid-body/rigid-body-config](rigid-body/rigid-body-config/README.md)

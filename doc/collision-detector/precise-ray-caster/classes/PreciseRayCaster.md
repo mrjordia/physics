@@ -6,7 +6,7 @@
 
 # Class: PreciseRayCaster
 
-Defined in: collision-detector/precise-ray-caster.ts:43
+Defined in: [collision-detector/precise-ray-caster.ts:43](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/precise-ray-caster.ts#L43)
 
 精确射线检测类
 用于在物理世界中执行高精度的射线检测，能够精确检测到具体的形状表面
@@ -18,7 +18,7 @@ Defined in: collision-detector/precise-ray-caster.ts:43
 
 > **new PreciseRayCaster**(`world`): `PreciseRayCaster`
 
-Defined in: collision-detector/precise-ray-caster.ts:61
+Defined in: [collision-detector/precise-ray-caster.ts:61](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/precise-ray-caster.ts#L61)
 
 构造精确射线检测器
 
@@ -40,7 +40,7 @@ Defined in: collision-detector/precise-ray-caster.ts:61
 
 > **rayCast**(`start`, `end`): [`PreciseRayCastResult`](../interfaces/PreciseRayCastResult.md)
 
-Defined in: collision-detector/precise-ray-caster.ts:126
+Defined in: [collision-detector/precise-ray-caster.ts:126](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/precise-ray-caster.ts#L126)
 
 执行精确射线检测
 

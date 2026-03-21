@@ -6,17 +6,27 @@
 
 # Interface: IObject3D
 
-Defined in: [rigid-body/rigid-body.ts:22](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/rigid-body/rigid-body.ts#L22)
+Defined in: [rigid-body/rigid-body.ts:23](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/rigid-body/rigid-body.ts#L23)
 
 3D 对象接口，用于和外部渲染引擎（如 Three.js,babylon.js...）进行数据交互
 
 ## Properties
 
+### id?
+
+> `optional` **id**: `string` \| `number`
+
+Defined in: [rigid-body/rigid-body.ts:25](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/rigid-body/rigid-body.ts#L25)
+
+唯一标识，用于区分不同的3D对象
+
+***
+
 ### position
 
 > **position**: `object`
 
-Defined in: [rigid-body/rigid-body.ts:25](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/rigid-body/rigid-body.ts#L25)
+Defined in: [rigid-body/rigid-body.ts:27](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/rigid-body/rigid-body.ts#L27)
 
 世界空间位置
 
@@ -38,7 +48,7 @@ Defined in: [rigid-body/rigid-body.ts:25](https://github.com/mrjordia/wuli.js/bl
 
 > **quaternion**: `object`
 
-Defined in: [rigid-body/rigid-body.ts:26](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/rigid-body/rigid-body.ts#L26)
+Defined in: [rigid-body/rigid-body.ts:28](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/rigid-body/rigid-body.ts#L28)
 
 四元数表示的旋转
 
@@ -64,16 +74,16 @@ Defined in: [rigid-body/rigid-body.ts:26](https://github.com/mrjordia/wuli.js/bl
 
 > **userData**: `any`
 
-Defined in: [rigid-body/rigid-body.ts:23](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/rigid-body/rigid-body.ts#L23)
+Defined in: [rigid-body/rigid-body.ts:24](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/rigid-body/rigid-body.ts#L24)
 
 自定义数据容器，用于关联刚体对象
 
 ***
 
-### uuid
+### uuid?
 
-> **uuid**: `string`
+> `optional` **uuid**: `string` \| `number`
 
-Defined in: [rigid-body/rigid-body.ts:24](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/rigid-body/rigid-body.ts#L24)
+Defined in: [rigid-body/rigid-body.ts:26](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/rigid-body/rigid-body.ts#L26)
 
-唯一标识，用于区分不同的3D对象
+（备用）唯一标识，用于区分不同的3D对象

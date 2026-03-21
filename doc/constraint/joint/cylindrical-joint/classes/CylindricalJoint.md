@@ -6,7 +6,7 @@
 
 # Class: CylindricalJoint
 
-Defined in: [constraint/joint/cylindrical-joint.ts:18](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L18)
+Defined in: [constraint/joint/cylindrical-joint.ts:18](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L18)
 
 圆柱关节实现类。
 继承自Joint基类，是圆柱关节的具体实现，支持两个刚体沿指定轴的平移运动+绕该轴的旋转运动，
@@ -22,7 +22,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:18](https://github.com/mrjord
 
 > **new CylindricalJoint**(`config`): `CylindricalJoint`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:54](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L54)
+Defined in: [constraint/joint/cylindrical-joint.ts:54](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L54)
 
 构造函数：初始化圆柱关节。
 核心初始化逻辑：
@@ -52,7 +52,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:54](https://github.com/mrjord
 
 > **allowCollision**: `boolean`
 
-Defined in: [constraint/joint/joint.ts:66](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L66)
+Defined in: [constraint/joint/joint.ts:66](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L66)
 
 是否允许关联刚体碰撞。
 关节约束下两个刚体的碰撞开关，默认继承JointConfig的配置；禁用可避免锚点处的穿透和异常碰撞反馈
@@ -67,7 +67,7 @@ Defined in: [constraint/joint/joint.ts:66](https://github.com/mrjordia/wuli.js/b
 
 > **anchor1**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:114](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L114)
+Defined in: [constraint/joint/joint.ts:114](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L114)
 
 第一个刚体锚点的世界坐标（3维向量）。
 rigidBody1锚点在世界坐标系中的位置，由relativeAnchor1经坐标变换得到，实时同步刚体运动
@@ -82,7 +82,7 @@ rigidBody1锚点在世界坐标系中的位置，由relativeAnchor1经坐标变�
 
 > **anchor2**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:120](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L120)
+Defined in: [constraint/joint/joint.ts:120](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L120)
 
 第二个刚体锚点的世界坐标（3维向量）。
 rigidBody2锚点在世界坐标系中的位置，由relativeAnchor2经坐标变换得到，实时同步刚体运动
@@ -97,7 +97,7 @@ rigidBody2锚点在世界坐标系中的位置，由relativeAnchor2经坐标变�
 
 > **angularError**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/cylindrical-joint.ts:27](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L27)
+Defined in: [constraint/joint/cylindrical-joint.ts:27](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L27)
 
 旋转误差向量（3维）。
 存储圆柱关节的旋转误差分量：
@@ -112,7 +112,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:27](https://github.com/mrjord
 
 > **appliedForce**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:150](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L150)
+Defined in: [constraint/joint/joint.ts:150](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L150)
 
 关节当前承受的合外力（3维向量）。
 存储关节约束施加到刚体上的合外力，用于判断是否触发breakForce断裂阈值
@@ -127,7 +127,7 @@ Defined in: [constraint/joint/joint.ts:150](https://github.com/mrjordia/wuli.js/
 
 > **appliedTorque**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:156](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L156)
+Defined in: [constraint/joint/joint.ts:156](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L156)
 
 关节当前承受的合外力矩（3维向量）。
 存储关节约束施加到刚体上的合外力矩，用于判断是否触发breakTorque断裂阈值
@@ -142,7 +142,7 @@ Defined in: [constraint/joint/joint.ts:156](https://github.com/mrjordia/wuli.js/
 
 > **basis1**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:132](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L132)
+Defined in: [constraint/joint/joint.ts:132](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L132)
 
 第一个刚体基向量矩阵的世界坐标（9维数组）。
 rigidBody1本地基向量矩阵变换到世界坐标系的结果，实时同步刚体旋转
@@ -157,7 +157,7 @@ rigidBody1本地基向量矩阵变换到世界坐标系的结果，实时同步�
 
 > **basis2**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:144](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L144)
+Defined in: [constraint/joint/joint.ts:144](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L144)
 
 第二个刚体基向量矩阵的世界坐标（9维数组）。
 rigidBody2本地基向量矩阵变换到世界坐标系的结果，实时同步刚体旋转
@@ -172,7 +172,7 @@ rigidBody2本地基向量矩阵变换到世界坐标系的结果，实时同步�
 
 > **breakForce**: `number`
 
-Defined in: [constraint/joint/joint.ts:72](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L72)
+Defined in: [constraint/joint/joint.ts:72](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L72)
 
 关节断裂的力阈值。
 触发关节断裂的合外力平方阈值，默认0（永不因受力断裂）；当appliedForce的模长平方超过该值时，关节会被从世界中移除
@@ -187,7 +187,7 @@ Defined in: [constraint/joint/joint.ts:72](https://github.com/mrjordia/wuli.js/b
 
 > **breakTorque**: `number`
 
-Defined in: [constraint/joint/joint.ts:78](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L78)
+Defined in: [constraint/joint/joint.ts:78](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L78)
 
 关节断裂的力矩阈值。
 触发关节断裂的合外力矩平方阈值，默认0（永不因力矩断裂）；当appliedTorque的模长平方超过该值时，关节会被从世界中移除
@@ -202,7 +202,7 @@ Defined in: [constraint/joint/joint.ts:78](https://github.com/mrjordia/wuli.js/b
 
 > **impulses**: [`JointImpulse`](../../joint-impulse/classes/JointImpulse.md)[]
 
-Defined in: [constraint/joint/joint.ts:174](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L174)
+Defined in: [constraint/joint/joint.ts:174](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L174)
 
 关节约束冲量数组。
 长度为SETTING_MAX_JACOBIAN_ROWS的冲量数组，每个元素对应单行约束的速度/驱动/位置冲量，预分配内存提升求解效率
@@ -217,7 +217,7 @@ Defined in: [constraint/joint/joint.ts:174](https://github.com/mrjordia/wuli.js/
 
 > **linearError**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/cylindrical-joint.ts:37](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L37)
+Defined in: [constraint/joint/cylindrical-joint.ts:37](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L37)
 
 平移误差向量（3维）。
 存储圆柱关节的平移误差分量：
@@ -232,7 +232,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:37](https://github.com/mrjord
 
 > **link1**: [`JointLink`](../../joint-link/classes/JointLink.md)
 
-Defined in: [constraint/joint/joint.ts:30](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L30)
+Defined in: [constraint/joint/joint.ts:30](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L30)
 
 关联第一个刚体的链表节点。
 用于将当前关节挂载到rigidBody1的关节链表中，通过双向链表实现刚体关联关节的高效遍历
@@ -247,7 +247,7 @@ Defined in: [constraint/joint/joint.ts:30](https://github.com/mrjordia/wuli.js/b
 
 > **link2**: [`JointLink`](../../joint-link/classes/JointLink.md)
 
-Defined in: [constraint/joint/joint.ts:36](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L36)
+Defined in: [constraint/joint/joint.ts:36](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L36)
 
 关联第二个刚体的链表节点。
 用于将当前关节挂载到rigidBody2的关节链表中，与link1配合实现两个刚体的关节关联管理
@@ -262,7 +262,7 @@ Defined in: [constraint/joint/joint.ts:36](https://github.com/mrjordia/wuli.js/b
 
 > **localAnchor1**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:90](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L90)
+Defined in: [constraint/joint/joint.ts:90](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L90)
 
 第一个刚体的本地锚点（3维向量）。
 相对于rigidBody1本地坐标系的关节锚点，长度为3的浮点数组，存储x/y/z坐标，由JointConfig初始化
@@ -277,7 +277,7 @@ Defined in: [constraint/joint/joint.ts:90](https://github.com/mrjordia/wuli.js/b
 
 > **localAnchor2**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:96](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L96)
+Defined in: [constraint/joint/joint.ts:96](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L96)
 
 第二个刚体的本地锚点（3维向量）。
 相对于rigidBody2本地坐标系的关节锚点，长度为3的浮点数组，存储x/y/z坐标，由JointConfig初始化
@@ -292,7 +292,7 @@ Defined in: [constraint/joint/joint.ts:96](https://github.com/mrjordia/wuli.js/b
 
 > **localBasis1**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:126](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L126)
+Defined in: [constraint/joint/joint.ts:126](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L126)
 
 第一个刚体的本地基向量矩阵（9维数组）。
 相对于rigidBody1本地坐标系的3x3基向量矩阵，存储X/Y/Z轴方向，用于约束的方向计算
@@ -307,7 +307,7 @@ Defined in: [constraint/joint/joint.ts:126](https://github.com/mrjordia/wuli.js/
 
 > **localBasis2**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:138](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L138)
+Defined in: [constraint/joint/joint.ts:138](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L138)
 
 第二个刚体的本地基向量矩阵（9维数组）。
 相对于rigidBody2本地坐标系的3x3基向量矩阵，存储X/Y/Z轴方向，用于约束的方向计算
@@ -322,7 +322,7 @@ Defined in: [constraint/joint/joint.ts:138](https://github.com/mrjordia/wuli.js/
 
 > **next**: [`Nullable`](../../../../common/nullable/type-aliases/Nullable.md)\<[`Joint`](../../joint/classes/Joint.md)\>
 
-Defined in: [constraint/joint/joint.ts:168](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L168)
+Defined in: [constraint/joint/joint.ts:168](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L168)
 
 物理世界中关节链表的后继节点。
 用于构建世界级的关节双向链表，高效遍历所有关节实例
@@ -337,7 +337,7 @@ Defined in: [constraint/joint/joint.ts:168](https://github.com/mrjordia/wuli.js/
 
 > **positionCorrectionAlgorithm**: `number` = `CONSTANT.SETTING_DEFAULT_JOINT_POSITION_CORRECTION_ALGORITHM`
 
-Defined in: [constraint/joint/joint.ts:181](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L181)
+Defined in: [constraint/joint/joint.ts:181](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L181)
 
 位置修正算法类型。
 指定关节位置误差的修正算法，默认值为SETTING_DEFAULT_JOINT_POSITION_CORRECTION_ALGORITHM，
@@ -353,7 +353,7 @@ Defined in: [constraint/joint/joint.ts:181](https://github.com/mrjordia/wuli.js/
 
 > **prev**: [`Nullable`](../../../../common/nullable/type-aliases/Nullable.md)\<[`Joint`](../../joint/classes/Joint.md)\>
 
-Defined in: [constraint/joint/joint.ts:162](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L162)
+Defined in: [constraint/joint/joint.ts:162](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L162)
 
 物理世界中关节链表的前驱节点。
 用于构建世界级的关节双向链表，高效遍历所有关节实例
@@ -368,7 +368,7 @@ Defined in: [constraint/joint/joint.ts:162](https://github.com/mrjordia/wuli.js/
 
 > **relativeAnchor1**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:102](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L102)
+Defined in: [constraint/joint/joint.ts:102](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L102)
 
 第一个刚体的相对锚点（3维向量）。
 rigidBody1本地坐标系到锚点的相对位置，由localAnchor1经坐标变换得到，用于约束求解中的位置计算
@@ -383,7 +383,7 @@ rigidBody1本地坐标系到锚点的相对位置，由localAnchor1经坐标变�
 
 > **relativeAnchor2**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:108](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L108)
+Defined in: [constraint/joint/joint.ts:108](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L108)
 
 第二个刚体的相对锚点（3维向量）。
 rigidBody2本地坐标系到锚点的相对位置，由localAnchor2经坐标变换得到，用于约束求解中的位置计算
@@ -398,7 +398,7 @@ rigidBody2本地坐标系到锚点的相对位置，由localAnchor2经坐标变�
 
 > `readonly` **rigidBody1**: [`RigidBody`](../../../../rigid-body/rigid-body/classes/RigidBody.md)
 
-Defined in: [constraint/joint/joint.ts:54](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L54)
+Defined in: [constraint/joint/joint.ts:54](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L54)
 
 关节关联的第一个刚体（只读）。
 关节约束的第一个目标刚体，由JointConfig初始化赋值且不可修改，是约束求解的核心刚体对象之一
@@ -413,7 +413,7 @@ Defined in: [constraint/joint/joint.ts:54](https://github.com/mrjordia/wuli.js/b
 
 > `readonly` **rigidBody2**: [`RigidBody`](../../../../rigid-body/rigid-body/classes/RigidBody.md)
 
-Defined in: [constraint/joint/joint.ts:60](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L60)
+Defined in: [constraint/joint/joint.ts:60](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L60)
 
 关节关联的第二个刚体（只读）。
 关节约束的第二个目标刚体，由JointConfig初始化赋值且不可修改；若为静态刚体则作为关节的固定端
@@ -428,7 +428,7 @@ Defined in: [constraint/joint/joint.ts:60](https://github.com/mrjordia/wuli.js/b
 
 > **solver**: [`Nullable`](../../../../common/nullable/type-aliases/Nullable.md)\<[`ConstraintSolver`](../../../solver/constraint-solver/classes/ConstraintSolver.md)\>
 
-Defined in: [constraint/joint/joint.ts:84](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L84)
+Defined in: [constraint/joint/joint.ts:84](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L84)
 
 关节约束求解器实例。
 根据JointConfig的solverType初始化（迭代式Pgs/直接式Direct），负责具体的约束冲量求解；可为null（未初始化时）
@@ -443,7 +443,7 @@ Defined in: [constraint/joint/joint.ts:84](https://github.com/mrjordia/wuli.js/b
 
 > `readonly` **type**: [`JOINT_TYPE`](../../../../constant/enumerations/JOINT_TYPE.md)
 
-Defined in: [constraint/joint/joint.ts:42](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L42)
+Defined in: [constraint/joint/joint.ts:42](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L42)
 
 关节类型（只读）。
 标识当前关节的具体类型（如球铰、铰链、滑块等），构造时赋值且不可修改，用于约束求解时的类型区分
@@ -458,7 +458,7 @@ Defined in: [constraint/joint/joint.ts:42](https://github.com/mrjordia/wuli.js/b
 
 > **world**: [`Nullable`](../../../../common/nullable/type-aliases/Nullable.md)\<[`World`](../../../../world/classes/World.md)\>
 
-Defined in: [constraint/joint/joint.ts:48](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L48)
+Defined in: [constraint/joint/joint.ts:48](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L48)
 
 关节所属的物理世界。
 关联的物理世界实例，可为null（未添加到世界时）；用于关节销毁、约束求解时的全局参数访问
@@ -475,7 +475,7 @@ Defined in: [constraint/joint/joint.ts:48](https://github.com/mrjordia/wuli.js/b
 
 > **get** **angle**(): `number`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:70](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L70)
+Defined in: [constraint/joint/cylindrical-joint.ts:70](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L70)
 
 绕主轴的旋转角度。
 获取angularError[0]，即圆柱关节绕主轴的旋转角度误差
@@ -488,7 +488,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:70](https://github.com/mrjord
 
 > **set** **angle**(`n`): `void`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:88](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L88)
+Defined in: [constraint/joint/cylindrical-joint.ts:88](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L88)
 
 绕主轴的旋转角度。
 设置angularError[0]，手动更新圆柱关节绕主轴的旋转角度误差
@@ -511,7 +511,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:88](https://github.com/mrjord
 
 > **get** **angularErrorY**(): `number`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:76](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L76)
+Defined in: [constraint/joint/cylindrical-joint.ts:76](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L76)
 
 Y轴旋转误差。
 获取angularError[1]，即圆柱关节Y轴方向的旋转误差（约束轴）
@@ -524,7 +524,7 @@ Y轴旋转误差。
 
 > **set** **angularErrorY**(`n`): `void`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:94](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L94)
+Defined in: [constraint/joint/cylindrical-joint.ts:94](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L94)
 
 Y轴旋转误差。
 设置angularError[1]，手动更新圆柱关节Y轴方向的旋转误差
@@ -547,7 +547,7 @@ Y轴旋转误差。
 
 > **get** **angularErrorZ**(): `number`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:82](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L82)
+Defined in: [constraint/joint/cylindrical-joint.ts:82](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L82)
 
 Z轴旋转误差。
 获取angularError[2]，即圆柱关节Z轴方向的旋转误差（约束轴）
@@ -560,7 +560,7 @@ Z轴旋转误差。
 
 > **set** **angularErrorZ**(`n`): `void`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:100](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L100)
+Defined in: [constraint/joint/cylindrical-joint.ts:100](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L100)
 
 Z轴旋转误差。
 设置angularError[2]，手动更新圆柱关节Z轴方向的旋转误差
@@ -583,7 +583,7 @@ Z轴旋转误差。
 
 > **get** **linearErrorY**(): `number`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:112](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L112)
+Defined in: [constraint/joint/cylindrical-joint.ts:112](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L112)
 
 Y轴平移误差。
 获取linearError[1]，即圆柱关节Y轴方向的平移误差（约束轴）
@@ -596,7 +596,7 @@ Y轴平移误差。
 
 > **set** **linearErrorY**(`n`): `void`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:130](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L130)
+Defined in: [constraint/joint/cylindrical-joint.ts:130](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L130)
 
 Y轴平移误差。
 设置linearError[1]，手动更新圆柱关节Y轴方向的平移误差
@@ -619,7 +619,7 @@ Y轴平移误差。
 
 > **get** **linearErrorZ**(): `number`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:118](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L118)
+Defined in: [constraint/joint/cylindrical-joint.ts:118](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L118)
 
 Z轴平移误差。
 获取linearError[2]，即圆柱关节Z轴方向的平移误差（约束轴）
@@ -632,7 +632,7 @@ Z轴平移误差。
 
 > **set** **linearErrorZ**(`n`): `void`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:136](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L136)
+Defined in: [constraint/joint/cylindrical-joint.ts:136](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L136)
 
 Z轴平移误差。
 设置linearError[2]，手动更新圆柱关节Z轴方向的平移误差。
@@ -655,7 +655,7 @@ Z轴平移误差。
 
 > **get** **translation**(): `number`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:106](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L106)
+Defined in: [constraint/joint/cylindrical-joint.ts:106](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L106)
 
 沿主轴的平移距离。
 获取linearError[0]，即圆柱关节沿主轴的平移距离误差
@@ -668,7 +668,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:106](https://github.com/mrjor
 
 > **set** **translation**(`n`): `void`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:124](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L124)
+Defined in: [constraint/joint/cylindrical-joint.ts:124](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L124)
 
 沿主轴的平移距离。
 设置linearError[0]，手动更新圆柱关节沿主轴的平移距离误差
@@ -689,7 +689,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:124](https://github.com/mrjor
 
 > **buildLocalBasesFromX**(): `void`
 
-Defined in: [constraint/joint/joint.ts:230](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L230)
+Defined in: [constraint/joint/joint.ts:230](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L230)
 
 基于X轴构建本地基向量矩阵。
 以X轴为基准构建rigidBody1/rigidBody2的本地基向量矩阵，自动计算Y/Z轴方向，
@@ -709,7 +709,7 @@ Defined in: [constraint/joint/joint.ts:230](https://github.com/mrjordia/wuli.js/
 
 > **buildLocalBasesFromX1Z2**(): `void`
 
-Defined in: [constraint/joint/joint.ts:262](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L262)
+Defined in: [constraint/joint/joint.ts:262](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L262)
 
 基于刚体1的X轴和刚体2的Z轴构建本地基向量矩阵。
 混合两个刚体的不同轴构建基向量矩阵，解决跨刚体的约束方向对齐问题，
@@ -729,7 +729,7 @@ Defined in: [constraint/joint/joint.ts:262](https://github.com/mrjordia/wuli.js/
 
 > **buildLocalBasesFromXY**(): `void`
 
-Defined in: [constraint/joint/joint.ts:247](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L247)
+Defined in: [constraint/joint/joint.ts:247](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L247)
 
 基于X/Y轴构建本地基向量矩阵。
 以X/Y轴为基准构建rigidBody1/rigidBody2的本地基向量矩阵，通过叉乘计算Z轴方向，
@@ -749,7 +749,7 @@ Defined in: [constraint/joint/joint.ts:247](https://github.com/mrjordia/wuli.js/
 
 > **buildLocalBasesFromXY1X2**(): `void`
 
-Defined in: [constraint/joint/joint.ts:290](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L290)
+Defined in: [constraint/joint/joint.ts:290](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L290)
 
 基于刚体1的XY轴和刚体2的X轴构建本地基向量矩阵。
 适配非正交轴约束场景的基向量构建方法，保证约束方向的准确性，
@@ -769,7 +769,7 @@ Defined in: [constraint/joint/joint.ts:290](https://github.com/mrjordia/wuli.js/
 
 > **checkDestruction**(): `void`
 
-Defined in: [constraint/joint/joint.ts:472](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L472)
+Defined in: [constraint/joint/joint.ts:472](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L472)
 
 检查关节是否满足断裂条件。
 核心逻辑：
@@ -791,7 +791,7 @@ Defined in: [constraint/joint/joint.ts:472](https://github.com/mrjordia/wuli.js/
 
 > **computeEffectiveInertiaMoment**(`axisX`, `axisY`, `axisZ`): `number`
 
-Defined in: [constraint/joint/joint.ts:389](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L389)
+Defined in: [constraint/joint/joint.ts:389](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L389)
 
 计算指定轴的有效转动惯量。
 结合两个刚体的逆惯性张量、相对锚点位置计算有效转动惯量，是旋转约束冲量计算的核心参数
@@ -832,7 +832,7 @@ Defined in: [constraint/joint/joint.ts:389](https://github.com/mrjordia/wuli.js/
 
 > **computeEffectiveInertiaMoment2**(`axis1X`, `axis1Y`, `axis1Z`, `axis2X`, `axis2Y`, `axis2Z`): `number`
 
-Defined in: [constraint/joint/joint.ts:411](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L411)
+Defined in: [constraint/joint/joint.ts:411](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L411)
 
 计算两个指定轴的有效转动惯量（双轴场景）。
 适配双轴耦合约束场景的有效转动惯量计算，用于万向节、球铰等多轴旋转关节
@@ -891,7 +891,7 @@ Defined in: [constraint/joint/joint.ts:411](https://github.com/mrjordia/wuli.js/
 
 > **getAnchor1To**(`anchor`): `void`
 
-Defined in: [constraint/joint/joint.ts:498](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L498)
+Defined in: [constraint/joint/joint.ts:498](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L498)
 
 获取第一个刚体锚点的世界坐标。
 将anchor1的世界坐标赋值到传入的对象中，避免创建新数组，提升性能
@@ -928,7 +928,7 @@ Defined in: [constraint/joint/joint.ts:498](https://github.com/mrjordia/wuli.js/
 
 > **getAnchor2To**(`anchor`): `void`
 
-Defined in: [constraint/joint/joint.ts:507](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L507)
+Defined in: [constraint/joint/joint.ts:507](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L507)
 
 获取第二个刚体锚点的世界坐标。
 将anchor2的世界坐标赋值到传入的对象中，避免创建新数组，提升性能
@@ -965,7 +965,7 @@ Defined in: [constraint/joint/joint.ts:507](https://github.com/mrjordia/wuli.js/
 
 > **getAngle**(): `number`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:430](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L430)
+Defined in: [constraint/joint/cylindrical-joint.ts:430](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L430)
 
 获取绕主轴的旋转角度。
 兼容式getter方法，与angle属性getter功能一致，适配外部调用习惯
@@ -982,7 +982,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:430](https://github.com/mrjor
 
 > **getAppliedForceTo**(`appliedForce`): `void`
 
-Defined in: [constraint/joint/joint.ts:554](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L554)
+Defined in: [constraint/joint/joint.ts:554](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L554)
 
 获取关节当前承受的合外力。
 将appliedForce的合外力值赋值到传入的对象中，用于外部监测关节受力状态
@@ -1019,7 +1019,7 @@ Defined in: [constraint/joint/joint.ts:554](https://github.com/mrjordia/wuli.js/
 
 > **getAppliedTorqueTo**(`appliedTorque`): `void`
 
-Defined in: [constraint/joint/joint.ts:563](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L563)
+Defined in: [constraint/joint/joint.ts:563](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L563)
 
 获取关节当前承受的合外力矩。
 将appliedTorque的合外力矩值赋值到传入的对象中，用于外部监测关节受力矩状态
@@ -1056,7 +1056,7 @@ Defined in: [constraint/joint/joint.ts:563](https://github.com/mrjordia/wuli.js/
 
 > **getAxis1To**(`out`): `void`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:358](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L358)
+Defined in: [constraint/joint/cylindrical-joint.ts:358](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L358)
 
 获取第一个刚体关节轴的世界坐标。
 将basis1[0-2]（主轴世界坐标）赋值到输出对象，用于外部访问关节轴的实时位置
@@ -1089,7 +1089,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:358](https://github.com/mrjor
 
 > **getAxis2To**(`out`): `void`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:367](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L367)
+Defined in: [constraint/joint/cylindrical-joint.ts:367](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L367)
 
 获取第二个刚体关节轴的世界坐标。
 将basis2[0-2]（主轴世界坐标）赋值到输出对象，用于外部访问关节轴的实时位置
@@ -1122,7 +1122,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:367](https://github.com/mrjor
 
 > **getBasis1To**(`basis`): `void`
 
-Defined in: [constraint/joint/joint.ts:534](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L534)
+Defined in: [constraint/joint/joint.ts:534](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L534)
 
 获取第一个刚体基向量矩阵的世界坐标。
 将basis1的世界坐标矩阵赋值到传入的Mat3对象中，用于外部访问基向量配置
@@ -1149,7 +1149,7 @@ Defined in: [constraint/joint/joint.ts:534](https://github.com/mrjordia/wuli.js/
 
 > **getBasis2To**(`basis`): `void`
 
-Defined in: [constraint/joint/joint.ts:544](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L544)
+Defined in: [constraint/joint/joint.ts:544](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L544)
 
 获取第二个刚体基向量矩阵的世界坐标。
 将basis2的世界坐标矩阵赋值到传入的Mat3对象中，用于外部访问基向量配置
@@ -1176,7 +1176,7 @@ Defined in: [constraint/joint/joint.ts:544](https://github.com/mrjordia/wuli.js/
 
 > **getErp**(`timeStep`, `isPositionPart`): `number`
 
-Defined in: [constraint/joint/joint.ts:369](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L369)
+Defined in: [constraint/joint/joint.ts:369](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L369)
 
 计算位置修正算法的ERP（Error Reduction Parameter）参数。
 ERP用于控制约束误差的修正速度：
@@ -1214,7 +1214,7 @@ ERP参数值（0~1）
 
 > **getInfo**(`info`, `timeStep`, `isPositionPart`): `void`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:154](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L154)
+Defined in: [constraint/joint/cylindrical-joint.ts:154](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L154)
 
 构建圆柱关节的约束求解器信息。
 核心逻辑：
@@ -1258,7 +1258,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:154](https://github.com/mrjor
 
 > **getLocalAnchor1To**(`localAnchor`): `void`
 
-Defined in: [constraint/joint/joint.ts:516](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L516)
+Defined in: [constraint/joint/joint.ts:516](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L516)
 
 获取第一个刚体的本地锚点坐标。
 将localAnchor1的坐标赋值到传入的对象中，用于外部访问本地锚点配置
@@ -1295,7 +1295,7 @@ Defined in: [constraint/joint/joint.ts:516](https://github.com/mrjordia/wuli.js/
 
 > **getLocalAnchor2To**(`localAnchor`): `void`
 
-Defined in: [constraint/joint/joint.ts:525](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L525)
+Defined in: [constraint/joint/joint.ts:525](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L525)
 
 获取第二个刚体的本地锚点坐标。
 将localAnchor2的坐标赋值到传入的对象中，用于外部访问本地锚点配置
@@ -1332,7 +1332,7 @@ Defined in: [constraint/joint/joint.ts:525](https://github.com/mrjordia/wuli.js/
 
 > **getLocalAxis1To**(`out`): `void`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:376](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L376)
+Defined in: [constraint/joint/cylindrical-joint.ts:376](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L376)
 
 获取第一个刚体的本地关节轴。
 将localBasis1[0-2]（本地主轴）赋值到输出对象，用于外部访问本地轴配置
@@ -1365,7 +1365,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:376](https://github.com/mrjor
 
 > **getLocalAxis2To**(`out`): `void`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:385](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L385)
+Defined in: [constraint/joint/cylindrical-joint.ts:385](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L385)
 
 获取第二个刚体的本地关节轴。
 将localBasis2[0-2]（本地主轴）赋值到输出对象，用于外部访问本地轴配置
@@ -1398,7 +1398,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:385](https://github.com/mrjor
 
 > **getPositionSolverInfo**(`info`): `void`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:348](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L348)
+Defined in: [constraint/joint/cylindrical-joint.ts:348](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L348)
 
 构建位置约束求解器信息。
 调用父类基础初始化方法，再调用getInfo构建位置约束的具体参数（isPositionPart=true，timeStep=null）
@@ -1425,7 +1425,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:348](https://github.com/mrjor
 
 > **getRotationalLimitMotor**(): [`RotationalLimitMotor`](../../rotational-limit-motor/classes/RotationalLimitMotor.md)
 
-Defined in: [constraint/joint/cylindrical-joint.ts:421](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L421)
+Defined in: [constraint/joint/cylindrical-joint.ts:421](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L421)
 
 获取旋转限位驱动配置。
 返回内部克隆的旋转限位驱动实例，支持外部修改限位/驱动参数（如调整限位角度/驱动速度）
@@ -1442,7 +1442,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:421](https://github.com/mrjor
 
 > **getRotationalSpringDamper**(): [`SpringDamper`](../../spring-damper/classes/SpringDamper.md)
 
-Defined in: [constraint/joint/cylindrical-joint.ts:403](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L403)
+Defined in: [constraint/joint/cylindrical-joint.ts:403](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L403)
 
 获取旋转弹簧阻尼器配置。
 返回内部克隆的旋转弹簧阻尼器实例，支持外部修改参数（如调整频率/阻尼比）
@@ -1459,7 +1459,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:403](https://github.com/mrjor
 
 > **getTranslation**(): `number`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:439](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L439)
+Defined in: [constraint/joint/cylindrical-joint.ts:439](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L439)
 
 获取沿主轴的平移距离。
 兼容式getter方法，与translation属性getter功能一致，适配外部调用习惯
@@ -1476,7 +1476,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:439](https://github.com/mrjor
 
 > **getTranslationalLimitMotor**(): [`TranslationalLimitMotor`](../../translational-limit-motor/classes/TranslationalLimitMotor.md)
 
-Defined in: [constraint/joint/cylindrical-joint.ts:412](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L412)
+Defined in: [constraint/joint/cylindrical-joint.ts:412](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L412)
 
 获取平移限位驱动配置。
 返回内部克隆的平移限位驱动实例，支持外部修改限位/驱动参数（如调整限位范围/驱动速度）
@@ -1493,7 +1493,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:412](https://github.com/mrjor
 
 > **getTranslationalSpringDamper**(): [`SpringDamper`](../../spring-damper/classes/SpringDamper.md)
 
-Defined in: [constraint/joint/cylindrical-joint.ts:394](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L394)
+Defined in: [constraint/joint/cylindrical-joint.ts:394](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L394)
 
 获取平移弹簧阻尼器配置。
 返回内部克隆的平移弹簧阻尼器实例，支持外部修改参数（如调整频率/阻尼比）
@@ -1510,7 +1510,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:394](https://github.com/mrjor
 
 > **getType**(): [`JOINT_TYPE`](../../../../constant/enumerations/JOINT_TYPE.md)
 
-Defined in: [constraint/joint/joint.ts:489](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L489)
+Defined in: [constraint/joint/joint.ts:489](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L489)
 
 获取关节类型。
 只读访问关节类型，用于约束求解器区分不同关节的处理逻辑
@@ -1531,7 +1531,7 @@ Defined in: [constraint/joint/joint.ts:489](https://github.com/mrjordia/wuli.js/
 
 > **getVelocitySolverInfo**(`timeStep`, `info`): `void`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:338](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L338)
+Defined in: [constraint/joint/cylindrical-joint.ts:338](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L338)
 
 构建速度约束求解器信息。
 调用父类基础初始化方法，再调用getInfo构建速度约束的具体参数（isPositionPart=false）
@@ -1564,7 +1564,7 @@ Defined in: [constraint/joint/cylindrical-joint.ts:338](https://github.com/mrjor
 
 > **setSolverInfoRowAngular**(`row`, `diff`, `lm`, `mass`, `sd`, `timeStep`, `isPositionPart`): `void`
 
-Defined in: [constraint/joint/joint.ts:342](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L342)
+Defined in: [constraint/joint/joint.ts:342](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L342)
 
 配置旋转约束求解器单行信息。
 核心逻辑：
@@ -1631,7 +1631,7 @@ Defined in: [constraint/joint/joint.ts:342](https://github.com/mrjordia/wuli.js/
 
 > **setSolverInfoRowLinear**(`row`, `diff`, `lm`, `mass`, `sd`, `timeStep`, `isPositionPart`): `void`
 
-Defined in: [constraint/joint/joint.ts:314](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/joint.ts#L314)
+Defined in: [constraint/joint/joint.ts:314](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L314)
 
 配置平移约束求解器单行信息。
 核心逻辑：
@@ -1697,7 +1697,7 @@ Defined in: [constraint/joint/joint.ts:314](https://github.com/mrjordia/wuli.js/
 
 > **syncAnchors**(): `void`
 
-Defined in: [constraint/joint/cylindrical-joint.ts:228](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/constraint/joint/cylindrical-joint.ts#L228)
+Defined in: [constraint/joint/cylindrical-joint.ts:228](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/cylindrical-joint.ts#L228)
 
 同步锚点和基向量，并计算平移/旋转误差。
 核心逻辑：

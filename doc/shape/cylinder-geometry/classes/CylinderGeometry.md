@@ -6,7 +6,7 @@
 
 # Class: CylinderGeometry
 
-Defined in: [shape/cylinder-geometry.ts:15](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/cylinder-geometry.ts#L15)
+Defined in: [shape/cylinder-geometry.ts:15](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/cylinder-geometry.ts#L15)
 
 圆柱体凸几何体类。
 实现基于轴向圆柱体的凸几何体（沿Y轴延伸），是物理引擎中常用的基础碰撞体，
@@ -23,7 +23,7 @@ Defined in: [shape/cylinder-geometry.ts:15](https://github.com/mrjordia/wuli.js/
 
 > **new CylinderGeometry**(`radius`, `halfHeight`): `CylinderGeometry`
 
-Defined in: [shape/cylinder-geometry.ts:35](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/cylinder-geometry.ts#L35)
+Defined in: [shape/cylinder-geometry.ts:35](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/cylinder-geometry.ts#L35)
 
 构造函数：创建圆柱体几何体实例。
 初始化圆柱体的半径和半高度，自动计算物理质量属性（体积、转动惯量系数），
@@ -57,7 +57,7 @@ Defined in: [shape/cylinder-geometry.ts:35](https://github.com/mrjordia/wuli.js/
 
 > **aabbComputed**: [`Aabb`](../../../common/aabb/classes/Aabb.md)
 
-Defined in: [shape/geometry.ts:26](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/geometry.ts#L26)
+Defined in: [shape/geometry.ts:26](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/geometry.ts#L26)
 
 预计算的AABB缓存（用于临时计算，避免频繁创建新Aabb实例）
 
@@ -71,7 +71,7 @@ Defined in: [shape/geometry.ts:26](https://github.com/mrjordia/wuli.js/blob/3509
 
 > **gjkMargin**: `number`
 
-Defined in: [shape/convex-geometry.ts:20](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/convex-geometry.ts#L20)
+Defined in: [shape/convex-geometry.ts:20](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/convex-geometry.ts#L20)
 
 GJK 算法的边缘容差（碰撞检测margin）。 用于解决 GJK 算法中几何体边缘的精度问题，避免因浮点误差导致的碰撞检测失效，
 该值通常为极小的正数（如 0.001）。
@@ -92,7 +92,7 @@ GJK 算法的边缘容差（碰撞检测margin）。 用于解决 GJK 算法中�
 
 > **halfHeight**: `number`
 
-Defined in: [shape/cylinder-geometry.ts:26](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/cylinder-geometry.ts#L26)
+Defined in: [shape/cylinder-geometry.ts:26](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/cylinder-geometry.ts#L26)
 
 圆柱体的半高度（仅沿Y轴方向）。
 圆柱体轴向半高度，完整高度 = 2 × halfHeight，中心在局部坐标系原点
@@ -103,7 +103,7 @@ Defined in: [shape/cylinder-geometry.ts:26](https://github.com/mrjordia/wuli.js/
 
 > **inertiaCoeff**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [shape/geometry.ts:24](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/geometry.ts#L24)
+Defined in: [shape/geometry.ts:24](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/geometry.ts#L24)
 
 惯性张量系数（3x3矩阵，Float64Array存储，按行优先排列）。
 惯性张量的基础系数，不同几何体有不同的系数矩阵，
@@ -120,7 +120,7 @@ Defined in: [shape/geometry.ts:24](https://github.com/mrjordia/wuli.js/blob/3509
 
 > **radius**: `number`
 
-Defined in: [shape/cylinder-geometry.ts:20](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/cylinder-geometry.ts#L20)
+Defined in: [shape/cylinder-geometry.ts:20](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/cylinder-geometry.ts#L20)
 
 圆柱体底面半径（XZ平面）。
 圆柱体径向尺寸，决定XZ平面内圆形截面的大小
@@ -131,7 +131,7 @@ Defined in: [shape/cylinder-geometry.ts:20](https://github.com/mrjordia/wuli.js/
 
 > `readonly` **type**: [`GEOMETRY_TYPE`](../../../constant/enumerations/GEOMETRY_TYPE.md)
 
-Defined in: [shape/geometry.ts:15](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/geometry.ts#L15)
+Defined in: [shape/geometry.ts:15](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/geometry.ts#L15)
 
 几何体类型标识（如SPHERE/BOX/CAPSULE等），只读不可修改
 
@@ -145,7 +145,7 @@ Defined in: [shape/geometry.ts:15](https://github.com/mrjordia/wuli.js/blob/3509
 
 > **volume**: `number` = `0`
 
-Defined in: [shape/geometry.ts:17](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/geometry.ts#L17)
+Defined in: [shape/geometry.ts:17](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/geometry.ts#L17)
 
 几何体体积（m³），用于结合密度计算质量
 
@@ -159,7 +159,7 @@ Defined in: [shape/geometry.ts:17](https://github.com/mrjordia/wuli.js/blob/3509
 
 > **computeAabb**(`_aabb`, `_tf`): `void`
 
-Defined in: [shape/cylinder-geometry.ts:78](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/cylinder-geometry.ts#L78)
+Defined in: [shape/cylinder-geometry.ts:78](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/cylinder-geometry.ts#L78)
 
 计算圆柱体在指定变换下的世界坐标系AABB。
 核心逻辑：
@@ -195,7 +195,7 @@ Defined in: [shape/cylinder-geometry.ts:78](https://github.com/mrjordia/wuli.js/
 
 > **computeLocalSupportingVertex**(`_dir`, `_out`): `void`
 
-Defined in: [shape/cylinder-geometry.ts:103](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/cylinder-geometry.ts#L103)
+Defined in: [shape/cylinder-geometry.ts:103](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/cylinder-geometry.ts#L103)
 
 计算局部坐标系下沿指定方向的支撑顶点。
 圆柱体支撑顶点计算逻辑（GJK/EPA碰撞检测核心）：
@@ -231,7 +231,7 @@ Defined in: [shape/cylinder-geometry.ts:103](https://github.com/mrjordia/wuli.js
 
 > **rayCast**(`begin`, `end`, `transform`, `hit`): `boolean`
 
-Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/convex-geometry.ts#L44)
+Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/convex-geometry.ts#L44)
 
 世界坐标系下的射线检测（通用实现，无需子类重写）。
 通用射线检测逻辑，核心步骤：
@@ -276,7 +276,7 @@ Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/wuli.js/bl
 
 > **rayCastLocal**(`beginX`, `beginY`, `beginZ`, `endX`, `endY`, `endZ`, `hit`): `boolean`
 
-Defined in: [shape/cylinder-geometry.ts:133](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/cylinder-geometry.ts#L133)
+Defined in: [shape/cylinder-geometry.ts:133](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/cylinder-geometry.ts#L133)
 
 局部坐标系下的射线-圆柱体相交检测。
 分两步检测射线与圆柱体的相交：
@@ -344,7 +344,7 @@ Defined in: [shape/cylinder-geometry.ts:133](https://github.com/mrjordia/wuli.js
 
 > **updateMass**(): `void`
 
-Defined in: [shape/cylinder-geometry.ts:51](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/cylinder-geometry.ts#L51)
+Defined in: [shape/cylinder-geometry.ts:51](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/cylinder-geometry.ts#L51)
 
 更新圆柱体的物理质量属性。
 基于均匀密度假设计算圆柱体的体积和转动惯量系数：

@@ -15,13 +15,15 @@ import { Nullable } from "../common/nullable";
 /**
  * 3D 对象接口，用于和外部渲染引擎（如 Three.js,babylon.js...）进行数据交互
  * @property {any} userData - 自定义数据容器，用于关联刚体对象
- * @property {string} uuid - 唯一标识，用于区分不同的3D对象
+ * @property {string|number} id - 唯一标识，用于区分不同的3D对象
+ * @property {string|number} uuid - （备用）唯一标识，用于区分不同的3D对象
  * @property {{ x: number, y: number, z: number }} position - 世界空间位置
  * @property {{ x: number, y: number, z: number, w: number }} quaternion - 四元数表示的旋转
  */
 interface IObject3D {
 	userData: any,
-	uuid: string,
+	id?: number | string,
+	uuid?: number | string,
 	position: { x: number, y: number, z: number },
 	quaternion: { x: number, y: number, z: number, w: number }
 }
@@ -49,6 +51,7 @@ export default class RigidBody {
 	private _type: RIGID_BODY_TYPE;
 	private _shapeList: Nullable<Shape>;
 	private _isTerrain = false;
+	private _objectFilter: { (a: IObject3D, b: IObject3D): boolean };
 
 	/**
 	 * 旋转因子，用于缩放各轴的转动惯量。
@@ -124,6 +127,7 @@ export default class RigidBody {
 		this._autoSleep = config.autoSleep;
 		this._linearDamping = config.linearDamping;
 		this._angularDamping = config.angularDamping;
+		this._objectFilter = config.object3DFilter;
 	}
 
 	/**
@@ -434,7 +438,7 @@ export default class RigidBody {
 	 */
 	public addObject3D(...object3Ds: IObject3D[]): void {
 		for (let obj of object3Ds) {
-			const idx = this.object3Ds.findIndex((o) => o.uuid === obj.uuid);
+			const idx = this.object3Ds.findIndex((o) => this._objectFilter(o, obj));
 			if (idx < 0) {
 				this.object3Ds.push(obj);
 				obj.userData.rigidBody = this;
@@ -449,7 +453,7 @@ export default class RigidBody {
 	 */
 	public removeObject3D(...object3Ds: IObject3D[]): void {
 		for (let obj of object3Ds) {
-			const idx = this.object3Ds.findIndex((o) => o.uuid === obj.uuid);
+			const idx = this.object3Ds.findIndex((o) => this._objectFilter(o, obj));
 			if (idx < 0) continue;
 			this.object3Ds.splice(idx, 1);
 			obj.userData.rigidBody = null;

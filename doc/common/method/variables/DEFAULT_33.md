@@ -8,7 +8,7 @@
 
 > `const` **DEFAULT\_33**: `number`[]
 
-Defined in: [common/method.ts:8](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/common/method.ts#L8)
+Defined in: [common/method.ts:8](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/common/method.ts#L8)
 
 默认3x3单位矩阵（行主序）。
 用于初始化旋转/变换矩阵的基础值，无旋转、无缩放的恒等变换状态：

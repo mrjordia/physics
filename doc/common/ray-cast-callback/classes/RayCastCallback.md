@@ -6,7 +6,7 @@
 
 # Abstract Class: RayCastCallback
 
-Defined in: [common/ray-cast-callback.ts:9](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/common/ray-cast-callback.ts#L9)
+Defined in: [common/ray-cast-callback.ts:9](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/common/ray-cast-callback.ts#L9)
 
 射线检测回调抽象类。
 物理引擎射线检测的核心回调接口，定义射线与形状相交后的自定义处理逻辑；
@@ -32,7 +32,7 @@ Defined in: [common/ray-cast-callback.ts:9](https://github.com/mrjordia/wuli.js/
 
 > `abstract` **process**(`shape`, `hit?`): `void`
 
-Defined in: [common/ray-cast-callback.ts:21](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/common/ray-cast-callback.ts#L21)
+Defined in: [common/ray-cast-callback.ts:21](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/common/ray-cast-callback.ts#L21)
 
 射线相交处理抽象方法（必须实现）。
 核心用途：

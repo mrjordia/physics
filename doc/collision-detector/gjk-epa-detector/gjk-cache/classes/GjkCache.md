@@ -6,7 +6,7 @@
 
 # Class: GjkCache
 
-Defined in: [collision-detector/gjk-epa-detector/gjk-cache.ts:12](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/collision-detector/gjk-epa-detector/gjk-cache.ts#L12)
+Defined in: [collision-detector/gjk-epa-detector/gjk-cache.ts:12](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/gjk-epa-detector/gjk-cache.ts#L12)
 
 GJK（Gilbert-Johnson-Keerthi）算法缓存类。
 用于存储GJK算法迭代过程中的关键缓存数据，优化算法迭代效率；
@@ -31,7 +31,7 @@ GJK算法是用于检测两个凸几何体是否碰撞的经典算法，该类�
 
 > **prevClosestDir**: [`Vec3`](../../../../common/vec3/classes/Vec3.md)
 
-Defined in: [collision-detector/gjk-epa-detector/gjk-cache.ts:18](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/collision-detector/gjk-epa-detector/gjk-cache.ts#L18)
+Defined in: [collision-detector/gjk-epa-detector/gjk-cache.ts:18](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/gjk-epa-detector/gjk-cache.ts#L18)
 
 上一次迭代的最近方向向量（缓存核心数据）。
 存储GJK算法上一次迭代中计算出的指向原点的最近方向向量，
@@ -43,7 +43,7 @@ Defined in: [collision-detector/gjk-epa-detector/gjk-cache.ts:18](https://github
 
 > **clear**(): `void`
 
-Defined in: [collision-detector/gjk-epa-detector/gjk-cache.ts:28](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/collision-detector/gjk-epa-detector/gjk-cache.ts#L28)
+Defined in: [collision-detector/gjk-epa-detector/gjk-cache.ts:28](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/gjk-epa-detector/gjk-cache.ts#L28)
 
 清空GJK缓存数据，重置为初始状态。
 核心逻辑：

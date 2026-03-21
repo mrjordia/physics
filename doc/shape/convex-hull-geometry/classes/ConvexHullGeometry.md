@@ -6,7 +6,7 @@
 
 # Class: ConvexHullGeometry
 
-Defined in: [shape/convex-hull-geometry.ts:14](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/convex-hull-geometry.ts#L14)
+Defined in: [shape/convex-hull-geometry.ts:14](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/convex-hull-geometry.ts#L14)
 
 凸包几何体类。
 实现基于顶点集的凸包几何体，支持任意凸多边形/多面体的碰撞体定义，
@@ -23,7 +23,7 @@ Defined in: [shape/convex-hull-geometry.ts:14](https://github.com/mrjordia/wuli.
 
 > **new ConvexHullGeometry**(`vertices`): `ConvexHullGeometry`
 
-Defined in: [shape/convex-hull-geometry.ts:40](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/convex-hull-geometry.ts#L40)
+Defined in: [shape/convex-hull-geometry.ts:40](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/convex-hull-geometry.ts#L40)
 
 构造函数：创建凸包几何体实例。
 初始化凸包顶点集，将输入的普通对象顶点转换为Vec3类型存储，
@@ -52,7 +52,7 @@ Defined in: [shape/convex-hull-geometry.ts:40](https://github.com/mrjordia/wuli.
 
 > **aabbComputed**: [`Aabb`](../../../common/aabb/classes/Aabb.md)
 
-Defined in: [shape/geometry.ts:26](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/geometry.ts#L26)
+Defined in: [shape/geometry.ts:26](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/geometry.ts#L26)
 
 预计算的AABB缓存（用于临时计算，避免频繁创建新Aabb实例）
 
@@ -66,7 +66,7 @@ Defined in: [shape/geometry.ts:26](https://github.com/mrjordia/wuli.js/blob/3509
 
 > **gjkMargin**: `number`
 
-Defined in: [shape/convex-geometry.ts:20](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/convex-geometry.ts#L20)
+Defined in: [shape/convex-geometry.ts:20](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/convex-geometry.ts#L20)
 
 GJK 算法的边缘容差（碰撞检测margin）。 用于解决 GJK 算法中几何体边缘的精度问题，避免因浮点误差导致的碰撞检测失效，
 该值通常为极小的正数（如 0.001）。
@@ -87,7 +87,7 @@ GJK 算法的边缘容差（碰撞检测margin）。 用于解决 GJK 算法中�
 
 > **inertiaCoeff**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [shape/geometry.ts:24](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/geometry.ts#L24)
+Defined in: [shape/geometry.ts:24](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/geometry.ts#L24)
 
 惯性张量系数（3x3矩阵，Float64Array存储，按行优先排列）。
 惯性张量的基础系数，不同几何体有不同的系数矩阵，
@@ -104,7 +104,7 @@ Defined in: [shape/geometry.ts:24](https://github.com/mrjordia/wuli.js/blob/3509
 
 > **numVertices**: `number`
 
-Defined in: [shape/convex-hull-geometry.ts:19](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/convex-hull-geometry.ts#L19)
+Defined in: [shape/convex-hull-geometry.ts:19](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/convex-hull-geometry.ts#L19)
 
 凸包顶点数量。
 构成凸包的顶点总数，由构造函数传入的顶点数组长度决定
@@ -115,7 +115,7 @@ Defined in: [shape/convex-hull-geometry.ts:19](https://github.com/mrjordia/wuli.
 
 > **tmpVertices**: [`Vec3`](../../../common/vec3/classes/Vec3.md)[]
 
-Defined in: [shape/convex-hull-geometry.ts:31](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/convex-hull-geometry.ts#L31)
+Defined in: [shape/convex-hull-geometry.ts:31](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/convex-hull-geometry.ts#L31)
 
 凸包临时顶点缓存。
 用于临时计算的顶点缓存，避免频繁创建Vec3对象以优化性能
@@ -126,7 +126,7 @@ Defined in: [shape/convex-hull-geometry.ts:31](https://github.com/mrjordia/wuli.
 
 > `readonly` **type**: [`GEOMETRY_TYPE`](../../../constant/enumerations/GEOMETRY_TYPE.md)
 
-Defined in: [shape/geometry.ts:15](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/geometry.ts#L15)
+Defined in: [shape/geometry.ts:15](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/geometry.ts#L15)
 
 几何体类型标识（如SPHERE/BOX/CAPSULE等），只读不可修改
 
@@ -140,7 +140,7 @@ Defined in: [shape/geometry.ts:15](https://github.com/mrjordia/wuli.js/blob/3509
 
 > **vertices**: [`Vec3`](../../../common/vec3/classes/Vec3.md)[]
 
-Defined in: [shape/convex-hull-geometry.ts:25](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/convex-hull-geometry.ts#L25)
+Defined in: [shape/convex-hull-geometry.ts:25](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/convex-hull-geometry.ts#L25)
 
 凸包原始顶点集（局部坐标系）。
 存储构成凸包的所有顶点，每个顶点为Vec3类型，只读不修改
@@ -151,7 +151,7 @@ Defined in: [shape/convex-hull-geometry.ts:25](https://github.com/mrjordia/wuli.
 
 > **volume**: `number` = `0`
 
-Defined in: [shape/geometry.ts:17](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/geometry.ts#L17)
+Defined in: [shape/geometry.ts:17](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/geometry.ts#L17)
 
 几何体体积（m³），用于结合密度计算质量
 
@@ -165,7 +165,7 @@ Defined in: [shape/geometry.ts:17](https://github.com/mrjordia/wuli.js/blob/3509
 
 > **computeAabb**(`_aabb`, `_tf`): `void`
 
-Defined in: [shape/convex-hull-geometry.ts:120](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/convex-hull-geometry.ts#L120)
+Defined in: [shape/convex-hull-geometry.ts:120](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/convex-hull-geometry.ts#L120)
 
 计算凸包在指定变换下的世界坐标系AABB。
 核心逻辑：
@@ -201,7 +201,7 @@ Defined in: [shape/convex-hull-geometry.ts:120](https://github.com/mrjordia/wuli
 
 > **computeLocalSupportingVertex**(`_dir`, `_out`): `void`
 
-Defined in: [shape/convex-hull-geometry.ts:162](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/convex-hull-geometry.ts#L162)
+Defined in: [shape/convex-hull-geometry.ts:162](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/convex-hull-geometry.ts#L162)
 
 计算局部坐标系下沿指定方向的支撑顶点。
 凸包支撑顶点计算核心逻辑：
@@ -237,7 +237,7 @@ Defined in: [shape/convex-hull-geometry.ts:162](https://github.com/mrjordia/wuli
 
 > **rayCast**(`begin`, `end`, `transform`, `hit`): `boolean`
 
-Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/convex-geometry.ts#L44)
+Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/convex-geometry.ts#L44)
 
 世界坐标系下的射线检测（通用实现，无需子类重写）。
 通用射线检测逻辑，核心步骤：
@@ -282,7 +282,7 @@ Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/wuli.js/bl
 
 > **rayCastLocal**(`beginX`, `beginY`, `beginZ`, `endX`, `endY`, `endZ`, `hit`): `boolean`
 
-Defined in: [shape/geometry.ts:69](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/geometry.ts#L69)
+Defined in: [shape/geometry.ts:69](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/geometry.ts#L69)
 
 本地坐标系下的射线检测（子类可重写）。
 基础实现返回false，子类需根据自身几何形状重写此方法，
@@ -348,7 +348,7 @@ Defined in: [shape/geometry.ts:69](https://github.com/mrjordia/wuli.js/blob/3509
 
 > **updateMass**(): `void`
 
-Defined in: [shape/convex-hull-geometry.ts:65](https://github.com/mrjordia/wuli.js/blob/3509599867d77e0e3754230f539293beafd55570/src/shape/convex-hull-geometry.ts#L65)
+Defined in: [shape/convex-hull-geometry.ts:65](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/convex-hull-geometry.ts#L65)
 
 更新凸包的物理质量属性。
 基于轴对齐包围盒近似计算凸包的体积和转动惯量系数：

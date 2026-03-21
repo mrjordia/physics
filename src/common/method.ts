@@ -897,9 +897,9 @@ export default class Method {
 	 * @param {Float64Array} outMat3 输出3x3旋转矩阵（行优先） - 存储对应的旋转矩阵，需长度为9
 	 * @throws {RangeError} 当输出数组长度不足时抛出
 	 */
-	public static setRotFromTwoVec3(axis1X: number, axis1Y: number, axis1Z: number, axis2X: number, axis2Y: number, axis2Z: number, outQuat: Float64Array, outMat3: Float64Array): void {
-		if (outQuat.length < 4 || outMat3.length < 9) {
-			throw new RangeError("输出数组长度不足：outQuat需至少4个元素，outMat3需至少9个元素");
+	public static setRotFromTwoVec3(axis1X: number, axis1Y: number, axis1Z: number, axis2X: number, axis2Y: number, axis2Z: number, outQuat: Float64Array, outMat3?: Float64Array): void {
+		if (outQuat.length < 4) {
+			throw new RangeError("输出数组长度不足：outQuat需至少4个元素");
 		}
 
 		const ot = outMat3;
@@ -923,7 +923,7 @@ export default class Method {
 		// 将计算结果写入输出四元数
 		Method.setElements(oq, 0, tv0[0], tv0[1], tv0[2], tv0[3]);
 		// 四元数转换为旋转矩阵
-		Method.quatToMat3(tv0[0], tv0[1], tv0[2], tv0[3], ot);
+		if (ot) Method.quatToMat3(tv0[0], tv0[1], tv0[2], tv0[3], ot);
 	}
 
 	/**

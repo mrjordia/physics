@@ -254,3 +254,7 @@ export * from './broad-phase/bvh-broad-phase/bvh-proxy';
 export * from './broad-phase/bvh-broad-phase/bvh-strategy';
 /** BVH树（二叉体积层次树，核心数据结构） */
 export * from './broad-phase/bvh-broad-phase/bvh-tree';
+
+// ========================= 杂项 =========================
+/** 角色控制器（未完成） */
+export * from './misc/character-controller';

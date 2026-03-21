@@ -2,6 +2,7 @@ import Mat3 from "../common/mat3";
 import { RIGID_BODY_TYPE } from "../constant";
 import Vec3 from "../common/vec3";
 import Method from "../common/method";
+import { IObject3D } from "./rigid-body";
 
 /**
  * 刚体配置项接口（初始化入参类型）。
@@ -55,6 +56,22 @@ interface IRigidBodyConfigOptions {
      * 默认为空字符串
      */
     name?: string;
+
+    /**
+     * 三维对象过滤器函数类型（可选）。
+     * 用于对两个 IObject3D 类型的三维对象进行条件过滤，返回布尔值表示过滤结果，默认值：
+     * ((a: IObject3D, b: IObject3D) => {
+     *     if (a.id !== undefined && a.id !== null) {
+     *         return a.id === b.id;
+     *     } else {
+     *         return a.uuid === b.uuid;
+     *     }
+     * });
+     * @param a - 第一个待比较的三维对象（基准对象）
+     * @param b - 第二个待比较的三维对象（对比对象）
+     * @returns 布尔值：true 表示符合过滤条件，false 表示不符合
+     */
+    object3DFilter?: { (a: IObject3D, b: IObject3D): boolean }
 }
 
 /**
@@ -130,51 +147,67 @@ export default class RigidBodyConfig {
     public name: string;
 
     /**
+     * 三维对象过滤器函数类型（可选）。
+     * 用于对两个 IObject3D 类型的三维对象进行条件过滤，返回布尔值表示过滤结果，默认值：
+     * ((a: IObject3D, b: IObject3D) => {
+     *     if (a.id !== undefined && a.id !== null) {
+     *         return a.id === b.id;
+     *     } else {
+     *         return a.uuid === b.uuid;
+     *     }
+     * });
+     * @param a - 第一个待比较的三维对象（基准对象）
+     * @param b - 第二个待比较的三维对象（对比对象）
+     * @returns 布尔值：true 表示符合过滤条件，false 表示不符合
+     */
+    public object3DFilter: { (a: IObject3D, b: IObject3D): boolean }
+
+    /**
      * 构造函数：创建刚体配置实例
      * @param {IRigidBodyConfigOptions} [optional={}] 可选配置参数，未传字段使用默认值
      */
     constructor(optional: IRigidBodyConfigOptions = {}) {
-        // 初始化位置（默认原点）
-        this.position = optional.position 
-            ? new Vec3(optional.position.x, optional.position.y, optional.position.z) 
+        this.position = optional.position
+            ? new Vec3(optional.position.x, optional.position.y, optional.position.z)
             : new Vec3();
-        
-        // 初始化旋转矩阵（默认单位矩阵），传入四元数则转换为矩阵
+
         this.rotation = new Mat3();
         if (optional.rotation) {
             Method.quatToMat3(
-                optional.rotation.x, 
-                optional.rotation.y, 
-                optional.rotation.z, 
-                optional.rotation.w, 
+                optional.rotation.x,
+                optional.rotation.y,
+                optional.rotation.z,
+                optional.rotation.w,
                 this.rotation.elements
             );
         }
 
-        // 初始化线速度（默认静止）
-        this.linearVelocity = optional.linearVelocity 
-            ? new Vec3(optional.linearVelocity.x, optional.linearVelocity.y, optional.linearVelocity.z) 
+        this.linearVelocity = optional.linearVelocity
+            ? new Vec3(optional.linearVelocity.x, optional.linearVelocity.y, optional.linearVelocity.z)
             : new Vec3();
 
-        // 初始化角速度（默认无旋转）
-        this.angularVelocity = optional.angularVelocity 
-            ? new Vec3(optional.angularVelocity.x, optional.angularVelocity.y, optional.angularVelocity.z) 
+        this.angularVelocity = optional.angularVelocity
+            ? new Vec3(optional.angularVelocity.x, optional.angularVelocity.y, optional.angularVelocity.z)
             : new Vec3();
 
-        // 初始化刚体类型（默认动态）
         this.type = optional.type || RIGID_BODY_TYPE.DYNAMIC;
-        
-        // 初始化自动休眠（默认启用）
+
         this.autoSleep = optional.autoSleep !== undefined ? optional.autoSleep : true;
-        
-        // 初始化线性阻尼（默认0）
+
         this.linearDamping = optional.linearDamping || 0;
-        
-        // 初始化角阻尼（默认0）
+
         this.angularDamping = optional.angularDamping || 0;
-        
-        // 初始化名称（默认空）
+
         this.name = optional.name || '';
+
+        this.object3DFilter = optional.object3DFilter ??
+            ((a: IObject3D, b: IObject3D) => {
+                if (a.id !== undefined && a.id !== null) {
+                    return a.id === b.id;
+                } else {
+                    return a.uuid === b.uuid;
+                }
+            });
     }
 }
 

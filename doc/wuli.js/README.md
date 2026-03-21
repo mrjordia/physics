@@ -156,6 +156,12 @@ Re-exports [CapsuleGeometry](../shape/capsule-geometry/classes/CapsuleGeometry.m
 
 ***
 
+### CharacterController
+
+Re-exports [CharacterController](../misc/character-controller/classes/CharacterController.md)
+
+***
+
 ### CollisionMatrix
 
 Re-exports [CollisionMatrix](../collision-detector/collision-matrix/classes/CollisionMatrix.md)
@@ -393,6 +399,12 @@ Re-exports [GjkEpa](../collision-detector/gjk-epa-detector/gjk-epa/classes/GjkEp
 ### GjkEpaDetector
 
 Re-exports [GjkEpaDetector](../collision-detector/gjk-epa-detector/gjk-epa-detector/classes/GjkEpaDetector.md)
+
+***
+
+### ICharacterControllerOptions
+
+Re-exports [ICharacterControllerOptions](../misc/character-controller/interfaces/ICharacterControllerOptions.md)
 
 ***
 

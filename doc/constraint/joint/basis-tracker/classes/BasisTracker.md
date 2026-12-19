@@ -1,12 +1,12 @@
-[**wuli.js API文档**](../../../../README.md)
+[**@fubojiao/physics API文档**](../../../../README.md)
 
 ***
 
-[wuli.js API文档](../../../../modules.md) / [constraint/joint/basis-tracker](../README.md) / BasisTracker
+[@fubojiao/physics API文档](../../../../modules.md) / [constraint/joint/basis-tracker](../README.md) / BasisTracker
 
 # Class: BasisTracker
 
-Defined in: [constraint/joint/basis-tracker.ts:8](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/basis-tracker.ts#L8)
+Defined in: [constraint/joint/basis-tracker.ts:8](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/basis-tracker.ts#L8)
 
 基向量追踪器类。
 用于追踪关节关联刚体的基向量（坐标系）变化，存储3x3基向量矩阵的9个元素，
@@ -18,7 +18,7 @@ Defined in: [constraint/joint/basis-tracker.ts:8](https://github.com/mrjordia/wu
 
 > **new BasisTracker**(`joint`): `BasisTracker`
 
-Defined in: [constraint/joint/basis-tracker.ts:34](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/basis-tracker.ts#L34)
+Defined in: [constraint/joint/basis-tracker.ts:34](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/basis-tracker.ts#L34)
 
 构造函数：初始化基向量追踪器。
 核心初始化逻辑：
@@ -43,7 +43,7 @@ Defined in: [constraint/joint/basis-tracker.ts:34](https://github.com/mrjordia/w
 
 > **elements**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/basis-tracker.ts:25](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/basis-tracker.ts#L25)
+Defined in: [constraint/joint/basis-tracker.ts:25](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/basis-tracker.ts#L25)
 
 3x3基向量矩阵的元素数组（Float64Array类型）。
 长度为9的浮点数组，按行优先顺序存储基向量矩阵：
@@ -60,7 +60,7 @@ Defined in: [constraint/joint/basis-tracker.ts:25](https://github.com/mrjordia/w
 
 > **joint**: [`Joint`](../../joint/classes/Joint.md)
 
-Defined in: [constraint/joint/basis-tracker.ts:13](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/basis-tracker.ts#L13)
+Defined in: [constraint/joint/basis-tracker.ts:13](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/basis-tracker.ts#L13)
 
 当前追踪器绑定的关节实例。
 关联的目标关节，追踪器基于该关节的刚体状态更新基向量数据

@@ -1,14 +1,14 @@
-[**wuli.js API文档**](../../README.md)
+[**@fubojiao/physics API文档**](../../README.md)
 
 ***
 
-[wuli.js API文档](../../modules.md) / [constant](../README.md) / CONSTANT
+[@fubojiao/physics API文档](../../modules.md) / [constant](../README.md) / CONSTANT
 
 # Variable: CONSTANT
 
 > `const` **CONSTANT**: `object`
 
-Defined in: [constant.ts:177](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L177)
+Defined in: [constant.ts:177](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L177)
 
 物理引擎核心常量配置。
 包含物理引擎的所有全局配置参数、阈值、默认值，

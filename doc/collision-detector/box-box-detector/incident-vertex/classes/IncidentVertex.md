@@ -1,12 +1,12 @@
-[**wuli.js API文档**](../../../../README.md)
+[**@fubojiao/physics API文档**](../../../../README.md)
 
 ***
 
-[wuli.js API文档](../../../../modules.md) / [collision-detector/box-box-detector/incident-vertex](../README.md) / IncidentVertex
+[@fubojiao/physics API文档](../../../../modules.md) / [collision-detector/box-box-detector/incident-vertex](../README.md) / IncidentVertex
 
 # Class: IncidentVertex
 
-Defined in: [collision-detector/box-box-detector/incident-vertex.ts:5](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/box-box-detector/incident-vertex.ts#L5)
+Defined in: [collision-detector/box-box-detector/incident-vertex.ts:5](https://github.com/mrjordia/physics/blob/main/src/collision-detector/box-box-detector/incident-vertex.ts#L5)
 
 入射顶点（IncidentVertex）类。
 用于表示碰撞检测中接触点的入射顶点数据，存储顶点的二维坐标和三维法向量信息
@@ -27,7 +27,7 @@ Defined in: [collision-detector/box-box-detector/incident-vertex.ts:5](https://g
 
 > **elements**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [collision-detector/box-box-detector/incident-vertex.ts:15](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/box-box-detector/incident-vertex.ts#L15)
+Defined in: [collision-detector/box-box-detector/incident-vertex.ts:15](https://github.com/mrjordia/physics/blob/main/src/collision-detector/box-box-detector/incident-vertex.ts#L15)
 
 顶点数据存储数组，采用Float64Array保证高精度计算。
 数组结构（索引对应含义）：

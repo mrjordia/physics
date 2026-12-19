@@ -1,8 +1,8 @@
-[**wuli.js API文档**](../../README.md)
+[**@fubojiao/physics API文档**](../../README.md)
 
 ***
 
-[wuli.js API文档](../../modules.md) / common/ray-cast-callback
+[@fubojiao/physics API文档](../../modules.md) / common/ray-cast-callback
 
 # common/ray-cast-callback
 

@@ -1,8 +1,8 @@
-[**wuli.js API文档**](../../../README.md)
+[**@fubojiao/physics API文档**](../../../README.md)
 
 ***
 
-[wuli.js API文档](../../../modules.md) / collision-detector/box-box-detector/box-box-detector
+[@fubojiao/physics API文档](../../../modules.md) / collision-detector/box-box-detector/box-box-detector
 
 # collision-detector/box-box-detector/box-box-detector
 

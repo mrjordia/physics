@@ -1,8 +1,8 @@
-[**wuli.js API文档**](../../../README.md)
+[**@fubojiao/physics API文档**](../../../README.md)
 
 ***
 
-[wuli.js API文档](../../../modules.md) / constraint/contact/manifold-point
+[@fubojiao/physics API文档](../../../modules.md) / constraint/contact/manifold-point
 
 # constraint/contact/manifold-point
 

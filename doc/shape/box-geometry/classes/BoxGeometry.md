@@ -1,12 +1,12 @@
-[**wuli.js API文档**](../../../README.md)
+[**@fubojiao/physics API文档**](../../../README.md)
 
 ***
 
-[wuli.js API文档](../../../modules.md) / [shape/box-geometry](../README.md) / BoxGeometry
+[@fubojiao/physics API文档](../../../modules.md) / [shape/box-geometry](../README.md) / BoxGeometry
 
 # Class: BoxGeometry
 
-Defined in: [shape/box-geometry.ts:15](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/box-geometry.ts#L15)
+Defined in: [shape/box-geometry.ts:15](https://github.com/mrjordia/physics/blob/main/src/shape/box-geometry.ts#L15)
 
 立方体凸几何体类。
 实现基于轴向立方体的凸几何体，是物理引擎中最常用的基础碰撞体之一。
@@ -23,7 +23,7 @@ Defined in: [shape/box-geometry.ts:15](https://github.com/mrjordia/wuli.js/blob/
 
 > **new BoxGeometry**(`width?`, `height?`, `depth?`): `BoxGeometry`
 
-Defined in: [shape/box-geometry.ts:38](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/box-geometry.ts#L38)
+Defined in: [shape/box-geometry.ts:38](https://github.com/mrjordia/physics/blob/main/src/shape/box-geometry.ts#L38)
 
 构造函数：创建立方体几何体实例。
 初始化立方体半尺寸和轴向量，自动计算物理质量属性，并限制GJK容差不超过
@@ -63,7 +63,7 @@ Defined in: [shape/box-geometry.ts:38](https://github.com/mrjordia/wuli.js/blob/
 
 > **aabbComputed**: [`Aabb`](../../../common/aabb/classes/Aabb.md)
 
-Defined in: [shape/geometry.ts:26](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/geometry.ts#L26)
+Defined in: [shape/geometry.ts:26](https://github.com/mrjordia/physics/blob/main/src/shape/geometry.ts#L26)
 
 预计算的AABB缓存（用于临时计算，避免频繁创建新Aabb实例）
 
@@ -77,7 +77,7 @@ Defined in: [shape/geometry.ts:26](https://github.com/mrjordia/wuli.js/blob/69b3
 
 > **gjkMargin**: `number`
 
-Defined in: [shape/convex-geometry.ts:20](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/convex-geometry.ts#L20)
+Defined in: [shape/convex-geometry.ts:20](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L20)
 
 GJK 算法的边缘容差（碰撞检测margin）。 用于解决 GJK 算法中几何体边缘的精度问题，避免因浮点误差导致的碰撞检测失效，
 该值通常为极小的正数（如 0.001）。
@@ -98,7 +98,7 @@ GJK 算法的边缘容差（碰撞检测margin）。 用于解决 GJK 算法中�
 
 > **inertiaCoeff**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [shape/geometry.ts:24](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/geometry.ts#L24)
+Defined in: [shape/geometry.ts:24](https://github.com/mrjordia/physics/blob/main/src/shape/geometry.ts#L24)
 
 惯性张量系数（3x3矩阵，Float64Array存储，按行优先排列）。
 惯性张量的基础系数，不同几何体有不同的系数矩阵，
@@ -115,7 +115,7 @@ Defined in: [shape/geometry.ts:24](https://github.com/mrjordia/wuli.js/blob/69b3
 
 > **size**: `Float64Array`
 
-Defined in: [shape/box-geometry.ts:28](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/box-geometry.ts#L28)
+Defined in: [shape/box-geometry.ts:28](https://github.com/mrjordia/physics/blob/main/src/shape/box-geometry.ts#L28)
 
 立方体尺寸与轴向量数据（紧凑存储的 Float64Array）。
 数组内存布局（共12个元素）：
@@ -134,7 +134,7 @@ Defined in: [shape/box-geometry.ts:28](https://github.com/mrjordia/wuli.js/blob/
 
 > `readonly` **type**: [`GEOMETRY_TYPE`](../../../constant/enumerations/GEOMETRY_TYPE.md)
 
-Defined in: [shape/geometry.ts:15](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/geometry.ts#L15)
+Defined in: [shape/geometry.ts:15](https://github.com/mrjordia/physics/blob/main/src/shape/geometry.ts#L15)
 
 几何体类型标识（如SPHERE/BOX/CAPSULE等），只读不可修改
 
@@ -148,7 +148,7 @@ Defined in: [shape/geometry.ts:15](https://github.com/mrjordia/wuli.js/blob/69b3
 
 > **volume**: `number` = `0`
 
-Defined in: [shape/geometry.ts:17](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/geometry.ts#L17)
+Defined in: [shape/geometry.ts:17](https://github.com/mrjordia/physics/blob/main/src/shape/geometry.ts#L17)
 
 几何体体积（m³），用于结合密度计算质量
 
@@ -164,7 +164,7 @@ Defined in: [shape/geometry.ts:17](https://github.com/mrjordia/wuli.js/blob/69b3
 
 > **get** **halfDepth**(): `number`
 
-Defined in: [shape/box-geometry.ts:71](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/box-geometry.ts#L71)
+Defined in: [shape/box-geometry.ts:71](https://github.com/mrjordia/physics/blob/main/src/shape/box-geometry.ts#L71)
 
 获取立方体Z轴半深度
 
@@ -182,7 +182,7 @@ Z轴半深度值（size[2]）
 
 > **get** **halfHeight**(): `number`
 
-Defined in: [shape/box-geometry.ts:63](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/box-geometry.ts#L63)
+Defined in: [shape/box-geometry.ts:63](https://github.com/mrjordia/physics/blob/main/src/shape/box-geometry.ts#L63)
 
 获取立方体Y轴半高度
 
@@ -200,7 +200,7 @@ Y轴半高度值（size[1]）
 
 > **get** **halfWidth**(): `number`
 
-Defined in: [shape/box-geometry.ts:55](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/box-geometry.ts#L55)
+Defined in: [shape/box-geometry.ts:55](https://github.com/mrjordia/physics/blob/main/src/shape/box-geometry.ts#L55)
 
 获取立方体X轴半宽度
 
@@ -216,7 +216,7 @@ X轴半宽度值（size[0]）
 
 > **computeAabb**(`_aabb`, `_tf`): `void`
 
-Defined in: [shape/box-geometry.ts:116](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/box-geometry.ts#L116)
+Defined in: [shape/box-geometry.ts:116](https://github.com/mrjordia/physics/blob/main/src/shape/box-geometry.ts#L116)
 
 计算几何体在指定变换下的AABB包围盒。
 抽象方法，子类需实现以适配不同几何体的AABB计算逻辑：
@@ -247,7 +247,7 @@ Defined in: [shape/box-geometry.ts:116](https://github.com/mrjordia/wuli.js/blob
 
 > **computeLocalSupportingVertex**(`_dir`, `_out`): `void`
 
-Defined in: [shape/box-geometry.ts:143](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/box-geometry.ts#L143)
+Defined in: [shape/box-geometry.ts:143](https://github.com/mrjordia/physics/blob/main/src/shape/box-geometry.ts#L143)
 
 计算局部坐标系下沿指定方向的支撑顶点（抽象方法）。
 支撑顶点是凸几何体在指定方向上的最远顶点，是 GJK/EPA 算法的核心接口，
@@ -277,7 +277,7 @@ Defined in: [shape/box-geometry.ts:143](https://github.com/mrjordia/wuli.js/blob
 
 > **getHalfExtentsTo**(`halfExtents`): `object`
 
-Defined in: [shape/box-geometry.ts:84](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/box-geometry.ts#L84)
+Defined in: [shape/box-geometry.ts:84](https://github.com/mrjordia/physics/blob/main/src/shape/box-geometry.ts#L84)
 
 将立方体半尺寸写入目标对象。
 复用传入的对象存储半尺寸数据，避免创建新对象以提升性能。
@@ -330,7 +330,7 @@ Z轴半尺寸输出字段
 
 > **rayCast**(`begin`, `end`, `transform`, `hit`): `boolean`
 
-Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/convex-geometry.ts#L44)
+Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L44)
 
 世界坐标系下的射线检测（通用实现，无需子类重写）。
 通用射线检测逻辑，核心步骤：
@@ -375,7 +375,7 @@ Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/wuli.js/bl
 
 > **rayCastLocal**(`beginX`, `beginY`, `beginZ`, `endX`, `endY`, `endZ`, `hit`): `boolean`
 
-Defined in: [shape/box-geometry.ts:168](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/box-geometry.ts#L168)
+Defined in: [shape/box-geometry.ts:168](https://github.com/mrjordia/physics/blob/main/src/shape/box-geometry.ts#L168)
 
 局部坐标系下的射线-立方体相交检测。
 采用Slab算法实现高精度射线检测，支持处理射线平行于坐标轴的边界情况，
@@ -441,7 +441,7 @@ Defined in: [shape/box-geometry.ts:168](https://github.com/mrjordia/wuli.js/blob
 
 > **updateMass**(): `void`
 
-Defined in: [shape/box-geometry.ts:98](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/shape/box-geometry.ts#L98)
+Defined in: [shape/box-geometry.ts:98](https://github.com/mrjordia/physics/blob/main/src/shape/box-geometry.ts#L98)
 
 更新立方体的物理质量属性。
 计算立方体的体积和转动惯量系数：

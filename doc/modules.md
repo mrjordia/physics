@@ -1,11 +1,12 @@
-[**wuli.js API文档**](README.md)
+[**@fubojiao/physics API文档**](README.md)
 
 ***
 
-# wuli.js API文档
+# @fubojiao/physics API文档
 
 ## Modules
 
+- [@fubojiao/physics](@fubojiao/physics/README.md)
 - [broad-phase/broad-phase](broad-phase/broad-phase/README.md)
 - [broad-phase/broad-phase-proxy-callback](broad-phase/broad-phase-proxy-callback/README.md)
 - [broad-phase/brute-force-broad-phase](broad-phase/brute-force-broad-phase/README.md)
@@ -101,6 +102,11 @@
 - [constraint/solver/pgs-contact-constraint-solver](constraint/solver/pgs-contact-constraint-solver/README.md)
 - [constraint/solver/pgs-joint-constraint-solver](constraint/solver/pgs-joint-constraint-solver/README.md)
 - [misc/character-controller](misc/character-controller/README.md)
+- [misc/character/character-body](misc/character/character-body/README.md)
+- [misc/character/character-controller](misc/character/character-controller/README.md)
+- [misc/character/character-controller-config](misc/character/character-controller-config/README.md)
+- [misc/character/character-ground-sensor](misc/character/character-ground-sensor/README.md)
+- [misc/character/character-math](misc/character/character-math/README.md)
 - [rigid-body/mass-data](rigid-body/mass-data/README.md)
 - [rigid-body/rigid-body](rigid-body/rigid-body/README.md)
 - [rigid-body/rigid-body-config](rigid-body/rigid-body-config/README.md)
@@ -119,4 +125,3 @@
 - [shape/sphere-geometry](shape/sphere-geometry/README.md)
 - [shape/terrain-geometry](shape/terrain-geometry/README.md)
 - [world](world/README.md)
-- [wuli.js](wuli.js/README.md)

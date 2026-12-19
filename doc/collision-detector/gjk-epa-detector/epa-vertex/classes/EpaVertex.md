@@ -1,12 +1,12 @@
-[**wuli.js API文档**](../../../../README.md)
+[**@fubojiao/physics API文档**](../../../../README.md)
 
 ***
 
-[wuli.js API文档](../../../../modules.md) / [collision-detector/gjk-epa-detector/epa-vertex](../README.md) / EpaVertex
+[@fubojiao/physics API文档](../../../../modules.md) / [collision-detector/gjk-epa-detector/epa-vertex](../README.md) / EpaVertex
 
 # Class: EpaVertex
 
-Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:11](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L11)
+Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:11](https://github.com/mrjordia/physics/blob/main/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L11)
 
 EPA顶点类。
 用于表示EPA算法中扩展多面体的顶点数据结构，存储顶点的核心几何信息和拓扑关联关系；
@@ -28,7 +28,7 @@ EPA算法是GJK算法的扩展，用于计算两个凸几何体之间的精确�
 
 > **next**: [`Nullable`](../../../../common/nullable/type-aliases/Nullable.md)\<`EpaVertex`\>
 
-Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:22](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L22)
+Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:22](https://github.com/mrjordia/physics/blob/main/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L22)
 
 顶点在边环中的下一个顶点引用（拓扑关联）
 
@@ -38,7 +38,7 @@ Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:22](https://githu
 
 > **randId**: `number`
 
-Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:13](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L13)
+Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:13](https://github.com/mrjordia/physics/blob/main/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L13)
 
 顶点随机ID，用于调试/标识，避免顶点重复或混淆（取整随机数）
 
@@ -48,7 +48,7 @@ Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:13](https://githu
 
 > **tmpEdgeLoopNext**: [`Nullable`](../../../../common/nullable/type-aliases/Nullable.md)\<`EpaVertex`\>
 
-Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:24](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L24)
+Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:24](https://github.com/mrjordia/physics/blob/main/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L24)
 
 临时边环的下一个顶点引用（算法过程中临时使用）
 
@@ -58,7 +58,7 @@ Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:24](https://githu
 
 > **tmpEdgeLoopOuterTriangle**: [`Nullable`](../../../../common/nullable/type-aliases/Nullable.md)\<[`EpaTriangle`](../../epa-triangle/classes/EpaTriangle.md)\>
 
-Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:26](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L26)
+Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:26](https://github.com/mrjordia/physics/blob/main/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L26)
 
 临时边环所属的外部三角形引用（算法过程中临时拓扑关联）
 
@@ -68,7 +68,7 @@ Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:26](https://githu
 
 > **v**: [`Vec3`](../../../../common/vec3/classes/Vec3.md)
 
-Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:15](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L15)
+Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:15](https://github.com/mrjordia/physics/blob/main/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L15)
 
 顶点在Minkowski差空间中的坐标（核心几何属性）
 
@@ -78,7 +78,7 @@ Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:15](https://githu
 
 > **w1**: [`Vec3`](../../../../common/vec3/classes/Vec3.md)
 
-Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:17](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L17)
+Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:17](https://github.com/mrjordia/physics/blob/main/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L17)
 
 该顶点对应的第一个凸几何体的支撑点坐标（世界坐标系）
 
@@ -88,7 +88,7 @@ Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:17](https://githu
 
 > **w2**: [`Vec3`](../../../../common/vec3/classes/Vec3.md)
 
-Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:19](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L19)
+Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:19](https://github.com/mrjordia/physics/blob/main/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L19)
 
 该顶点对应的第二个凸几何体的支撑点坐标（世界坐标系）
 
@@ -98,7 +98,7 @@ Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:19](https://githu
 
 > **init**(`v`, `w1`, `w2`): `EpaVertex`
 
-Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:39](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L39)
+Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:39](https://github.com/mrjordia/physics/blob/main/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L39)
 
 初始化EPA顶点的核心数据。
 核心逻辑：
@@ -138,7 +138,7 @@ Minkowski差空间中的顶点坐标
 
 > **removeReferences**(): `void`
 
-Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:60](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L60)
+Defined in: [collision-detector/gjk-epa-detector/epa-vertex.ts:60](https://github.com/mrjordia/physics/blob/main/src/collision-detector/gjk-epa-detector/epa-vertex.ts#L60)
 
 移除顶点的所有拓扑关联引用。
 核心作用：

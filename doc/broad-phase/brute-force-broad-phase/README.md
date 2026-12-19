@@ -1,8 +1,8 @@
-[**wuli.js API文档**](../../README.md)
+[**@fubojiao/physics API文档**](../../README.md)
 
 ***
 
-[wuli.js API文档](../../modules.md) / broad-phase/brute-force-broad-phase
+[@fubojiao/physics API文档](../../modules.md) / broad-phase/brute-force-broad-phase
 
 # broad-phase/brute-force-broad-phase
 

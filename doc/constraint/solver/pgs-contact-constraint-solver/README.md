@@ -1,8 +1,8 @@
-[**wuli.js API文档**](../../../README.md)
+[**@fubojiao/physics API文档**](../../../README.md)
 
 ***
 
-[wuli.js API文档](../../../modules.md) / constraint/solver/pgs-contact-constraint-solver
+[@fubojiao/physics API文档](../../../modules.md) / constraint/solver/pgs-contact-constraint-solver
 
 # constraint/solver/pgs-contact-constraint-solver
 

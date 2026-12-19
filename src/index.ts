@@ -2,7 +2,7 @@
  * 物理引擎核心模块导出（聚合所有公开API）。
  * 轻量级3D物理引擎的顶层导出文件，整合所有核心模块、工具类、约束/碰撞检测/宽相位实现，
  * 对外暴露统一的物理引擎API，便于业务层按需导入使用。
- * @module wuli.js
+ * @module @fubojiao/physics
  */
 
 // ========================= 核心基础模块 =========================
@@ -256,5 +256,5 @@ export * from './broad-phase/bvh-broad-phase/bvh-strategy';
 export * from './broad-phase/bvh-broad-phase/bvh-tree';
 
 // ========================= 杂项 =========================
-/** 角色控制器（未完成） */
+/** 角色控制器（胶囊刚体容器、移动/跳跃状态机与事件回调） */
 export * from './misc/character-controller';

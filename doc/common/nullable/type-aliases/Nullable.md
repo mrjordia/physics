@@ -1,14 +1,14 @@
-[**wuli.js API文档**](../../../README.md)
+[**@fubojiao/physics API文档**](../../../README.md)
 
 ***
 
-[wuli.js API文档](../../../modules.md) / [common/nullable](../README.md) / Nullable
+[@fubojiao/physics API文档](../../../modules.md) / [common/nullable](../README.md) / Nullable
 
 # Type Alias: Nullable\<T\>
 
 > **Nullable**\<`T`\> = `T` \| `null` \| `undefined`
 
-Defined in: [common/nullable.ts:7](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/common/nullable.ts#L7)
+Defined in: [common/nullable.ts:7](https://github.com/mrjordia/physics/blob/main/src/common/nullable.ts#L7)
 
 通用可空类型别名。
 扩展基础类型，支持 `null` 和 `undefined` 两种空值状态

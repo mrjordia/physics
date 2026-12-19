@@ -1,8 +1,8 @@
-[**wuli.js API文档**](../../../../README.md)
+[**@fubojiao/physics API文档**](../../../../README.md)
 
 ***
 
-[wuli.js API文档](../../../../modules.md) / constraint/solver/direct/boundary
+[@fubojiao/physics API文档](../../../../modules.md) / constraint/solver/direct/boundary
 
 # constraint/solver/direct/boundary
 

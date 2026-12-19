@@ -1,12 +1,12 @@
-[**wuli.js API文档**](../../../README.md)
+[**@fubojiao/physics API文档**](../../../README.md)
 
 ***
 
-[wuli.js API文档](../../../modules.md) / [collision-detector/cached-detector-data](../README.md) / CachedDetectorData
+[@fubojiao/physics API文档](../../../modules.md) / [collision-detector/cached-detector-data](../README.md) / CachedDetectorData
 
 # Class: CachedDetectorData
 
-Defined in: [collision-detector/cached-detector-data.ts:9](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/cached-detector-data.ts#L9)
+Defined in: [collision-detector/cached-detector-data.ts:9](https://github.com/mrjordia/physics/blob/main/src/collision-detector/cached-detector-data.ts#L9)
 
 碰撞检测器缓存数据类。
 物理引擎碰撞检测器的缓存容器，用于存储检测器运行过程中可复用的中间数据，
@@ -29,7 +29,7 @@ Defined in: [collision-detector/cached-detector-data.ts:9](https://github.com/mr
 
 > `optional` **gjkCache**: [`GjkCache`](../../gjk-epa-detector/gjk-cache/classes/GjkCache.md)
 
-Defined in: [collision-detector/cached-detector-data.ts:15](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/cached-detector-data.ts#L15)
+Defined in: [collision-detector/cached-detector-data.ts:15](https://github.com/mrjordia/physics/blob/main/src/collision-detector/cached-detector-data.ts#L15)
 
 GJK-EPA算法缓存数据。
 可选属性，存储GJK-EPA碰撞检测算法的中间缓存数据（如最近的单纯形、顶点索引等），
@@ -41,7 +41,7 @@ GJK-EPA算法缓存数据。
 
 > **clear**(): `void`
 
-Defined in: [collision-detector/cached-detector-data.ts:24](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/collision-detector/cached-detector-data.ts#L24)
+Defined in: [collision-detector/cached-detector-data.ts:24](https://github.com/mrjordia/physics/blob/main/src/collision-detector/cached-detector-data.ts#L24)
 
 清空所有缓存数据。
 核心逻辑：

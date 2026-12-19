@@ -1,12 +1,12 @@
-[**wuli.js API文档**](../../README.md)
+[**@fubojiao/physics API文档**](../../README.md)
 
 ***
 
-[wuli.js API文档](../../modules.md) / [constant](../README.md) / RIGID\_BODY\_TYPE
+[@fubojiao/physics API文档](../../modules.md) / [constant](../README.md) / RIGID\_BODY\_TYPE
 
 # Enumeration: RIGID\_BODY\_TYPE
 
-Defined in: [constant.ts:64](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L64)
+Defined in: [constant.ts:64](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L64)
 
 刚体类型枚举。
 标识刚体的物理行为类型
@@ -17,7 +17,7 @@ Defined in: [constant.ts:64](https://github.com/mrjordia/wuli.js/blob/69b3b0e805
 
 > **DYNAMIC**: `3000`
 
-Defined in: [constant.ts:66](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L66)
+Defined in: [constant.ts:66](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L66)
 
 动态刚体（受重力/力影响，可移动）
 
@@ -27,7 +27,7 @@ Defined in: [constant.ts:66](https://github.com/mrjordia/wuli.js/blob/69b3b0e805
 
 > **KINEMATIC**: `3002`
 
-Defined in: [constant.ts:70](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L70)
+Defined in: [constant.ts:70](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L70)
 
 运动学刚体（由代码控制运动，无质量，可推动动态刚体）
 
@@ -37,6 +37,6 @@ Defined in: [constant.ts:70](https://github.com/mrjordia/wuli.js/blob/69b3b0e805
 
 > **STATIC**: `3001`
 
-Defined in: [constant.ts:68](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L68)
+Defined in: [constant.ts:68](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L68)
 
 静态刚体（固定不动，无质量）

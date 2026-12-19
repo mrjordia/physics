@@ -1,8 +1,8 @@
-[**wuli.js API文档**](../../README.md)
+[**@fubojiao/physics API文档**](../../README.md)
 
 ***
 
-[wuli.js API文档](../../modules.md) / collision-detector/cached-detector-data
+[@fubojiao/physics API文档](../../modules.md) / collision-detector/cached-detector-data
 
 # collision-detector/cached-detector-data
 

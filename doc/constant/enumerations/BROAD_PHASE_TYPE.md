@@ -1,12 +1,12 @@
-[**wuli.js API文档**](../../README.md)
+[**@fubojiao/physics API文档**](../../README.md)
 
 ***
 
-[wuli.js API文档](../../modules.md) / [constant](../README.md) / BROAD\_PHASE\_TYPE
+[@fubojiao/physics API文档](../../modules.md) / [constant](../README.md) / BROAD\_PHASE\_TYPE
 
 # Enumeration: BROAD\_PHASE\_TYPE
 
-Defined in: [constant.ts:77](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L77)
+Defined in: [constant.ts:77](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L77)
 
 宽相位检测类型枚举。
 标识宽相位碰撞检测的实现类型
@@ -17,7 +17,7 @@ Defined in: [constant.ts:77](https://github.com/mrjordia/wuli.js/blob/69b3b0e805
 
 > **BRUTE\_FORCE**: `5001`
 
-Defined in: [constant.ts:81](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L81)
+Defined in: [constant.ts:81](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L81)
 
 暴力检测（遍历所有代理对，性能低）
 
@@ -27,7 +27,7 @@ Defined in: [constant.ts:81](https://github.com/mrjordia/wuli.js/blob/69b3b0e805
 
 > **BVH**: `5002`
 
-Defined in: [constant.ts:83](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L83)
+Defined in: [constant.ts:83](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L83)
 
 BVH检测（二叉体积层次树，高性能）
 
@@ -37,6 +37,6 @@ BVH检测（二叉体积层次树，高性能）
 
 > **NULL**: `5000`
 
-Defined in: [constant.ts:79](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L79)
+Defined in: [constant.ts:79](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L79)
 
 空类型（无效）

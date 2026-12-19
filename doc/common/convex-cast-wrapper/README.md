@@ -1,8 +1,8 @@
-[**wuli.js API文档**](../../README.md)
+[**@fubojiao/physics API文档**](../../README.md)
 
 ***
 
-[wuli.js API文档](../../modules.md) / common/convex-cast-wrapper
+[@fubojiao/physics API文档](../../modules.md) / common/convex-cast-wrapper
 
 # common/convex-cast-wrapper
 

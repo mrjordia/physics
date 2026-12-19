@@ -1,12 +1,12 @@
-[**wuli.js API文档**](../../README.md)
+[**@fubojiao/physics API文档**](../../README.md)
 
 ***
 
-[wuli.js API文档](../../modules.md) / [constant](../README.md) / CONSTRAINT\_SOLVER\_TYPE
+[@fubojiao/physics API文档](../../modules.md) / [constant](../README.md) / CONSTRAINT\_SOLVER\_TYPE
 
 # Enumeration: CONSTRAINT\_SOLVER\_TYPE
 
-Defined in: [constant.ts:165](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L165)
+Defined in: [constant.ts:165](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L165)
 
 约束求解器类型枚举。
 约束求解器的实现类型
@@ -17,7 +17,7 @@ Defined in: [constant.ts:165](https://github.com/mrjordia/wuli.js/blob/69b3b0e80
 
 > **DIRECT**: `1`
 
-Defined in: [constant.ts:169](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L169)
+Defined in: [constant.ts:169](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L169)
 
 直接求解器（MLCP，高精度，性能低）
 
@@ -27,6 +27,6 @@ Defined in: [constant.ts:169](https://github.com/mrjordia/wuli.js/blob/69b3b0e80
 
 > **ITERATIVE**: `0`
 
-Defined in: [constant.ts:167](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L167)
+Defined in: [constant.ts:167](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L167)
 
 迭代求解器（PGS/GS，性能好，近似解）

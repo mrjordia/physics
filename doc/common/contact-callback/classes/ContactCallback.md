@@ -1,17 +1,21 @@
-[**wuli.js API文档**](../../../README.md)
+[**@fubojiao/physics API文档**](../../../README.md)
 
 ***
 
-[wuli.js API文档](../../../modules.md) / [common/contact-callback](../README.md) / ContactCallback
+[@fubojiao/physics API文档](../../../modules.md) / [common/contact-callback](../README.md) / ContactCallback
 
 # Abstract Class: ContactCallback
 
-Defined in: [common/contact-callback.ts:9](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/common/contact-callback.ts#L9)
+Defined in: [common/contact-callback.ts:9](https://github.com/mrjordia/physics/blob/main/src/common/contact-callback.ts#L9)
 
 碰撞接触回调抽象类。
 物理引擎中碰撞接触事件的核心回调接口，定义了碰撞生命周期的四个关键阶段，
 需由业务层实现具体逻辑（如碰撞音效、伤害计算、触发机关等）；
 所有方法均为抽象方法，必须全部实现后才能实例化。
+
+## Extended by
+
+- [`CharacterGroundSensor`](../../../misc/character/character-ground-sensor/classes/CharacterGroundSensor.md)
 
 ## Constructors
 
@@ -29,7 +33,7 @@ Defined in: [common/contact-callback.ts:9](https://github.com/mrjordia/wuli.js/b
 
 > `abstract` **beginContact**(`c`): `void`
 
-Defined in: [common/contact-callback.ts:18](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/common/contact-callback.ts#L18)
+Defined in: [common/contact-callback.ts:18](https://github.com/mrjordia/physics/blob/main/src/common/contact-callback.ts#L18)
 
 碰撞开始回调。
 当两个碰撞体**首次产生接触**时触发，仅执行一次；
@@ -53,7 +57,7 @@ Defined in: [common/contact-callback.ts:18](https://github.com/mrjordia/wuli.js/
 
 > `abstract` **endContact**(`c`): `void`
 
-Defined in: [common/contact-callback.ts:45](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/common/contact-callback.ts#L45)
+Defined in: [common/contact-callback.ts:45](https://github.com/mrjordia/physics/blob/main/src/common/contact-callback.ts#L45)
 
 碰撞结束回调。
 当两个碰撞体**完全分离**时触发，仅执行一次；
@@ -77,7 +81,7 @@ Defined in: [common/contact-callback.ts:45](https://github.com/mrjordia/wuli.js/
 
 > `abstract` **postSolve**(`c`): `void`
 
-Defined in: [common/contact-callback.ts:36](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/common/contact-callback.ts#L36)
+Defined in: [common/contact-callback.ts:36](https://github.com/mrjordia/physics/blob/main/src/common/contact-callback.ts#L36)
 
 碰撞后求解回调。
 在物理引擎**求解碰撞约束后**触发（每帧执行）；
@@ -101,7 +105,7 @@ Defined in: [common/contact-callback.ts:36](https://github.com/mrjordia/wuli.js/
 
 > `abstract` **preSolve**(`c`): `void`
 
-Defined in: [common/contact-callback.ts:27](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/common/contact-callback.ts#L27)
+Defined in: [common/contact-callback.ts:27](https://github.com/mrjordia/physics/blob/main/src/common/contact-callback.ts#L27)
 
 碰撞预求解回调。
 在物理引擎**求解碰撞约束前**触发（每帧执行）；

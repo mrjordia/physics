@@ -1,12 +1,12 @@
-[**wuli.js API文档**](../../README.md)
+[**@fubojiao/physics API文档**](../../README.md)
 
 ***
 
-[wuli.js API文档](../../modules.md) / [constant](../README.md) / SIMULATE\_STATE
+[@fubojiao/physics API文档](../../modules.md) / [constant](../README.md) / SIMULATE\_STATE
 
 # Enumeration: SIMULATE\_STATE
 
-Defined in: [constant.ts:5](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L5)
+Defined in: [constant.ts:5](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L5)
 
 物理引擎模拟状态枚举。
 控制物理世界模拟的运行状态
@@ -17,7 +17,7 @@ Defined in: [constant.ts:5](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056
 
 > **IMMEDIATELY**: `4002`
 
-Defined in: [constant.ts:11](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L11)
+Defined in: [constant.ts:11](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L11)
 
 立即执行一次物理步进（单次step）
 
@@ -27,7 +27,7 @@ Defined in: [constant.ts:11](https://github.com/mrjordia/wuli.js/blob/69b3b0e805
 
 > **START**: `4000`
 
-Defined in: [constant.ts:7](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L7)
+Defined in: [constant.ts:7](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L7)
 
 启动物理模拟（定时执行step）
 
@@ -37,6 +37,6 @@ Defined in: [constant.ts:7](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056
 
 > **STOP**: `4001`
 
-Defined in: [constant.ts:9](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constant.ts#L9)
+Defined in: [constant.ts:9](https://github.com/mrjordia/physics/blob/main/src/constant.ts#L9)
 
 停止物理模拟

@@ -1,12 +1,12 @@
-[**wuli.js API文档**](../../../../README.md)
+[**@fubojiao/physics API文档**](../../../../README.md)
 
 ***
 
-[wuli.js API文档](../../../../modules.md) / [constraint/joint/universal-joint](../README.md) / UniversalJoint
+[@fubojiao/physics API文档](../../../../modules.md) / [constraint/joint/universal-joint](../README.md) / UniversalJoint
 
 # Class: UniversalJoint
 
-Defined in: [constraint/joint/universal-joint.ts:19](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L19)
+Defined in: [constraint/joint/universal-joint.ts:19](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L19)
 
 万向节实现类。
 继承自Joint基类，是万向节（Universal Joint）的具体实现，
@@ -25,7 +25,7 @@ Defined in: [constraint/joint/universal-joint.ts:19](https://github.com/mrjordia
 
 > **new UniversalJoint**(`config`): `UniversalJoint`
 
-Defined in: [constraint/joint/universal-joint.ts:78](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L78)
+Defined in: [constraint/joint/universal-joint.ts:78](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L78)
 
 构造函数：初始化万向节。
 核心初始化逻辑：
@@ -56,7 +56,7 @@ Defined in: [constraint/joint/universal-joint.ts:78](https://github.com/mrjordia
 
 > **allowCollision**: `boolean`
 
-Defined in: [constraint/joint/joint.ts:66](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L66)
+Defined in: [constraint/joint/joint.ts:66](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L66)
 
 是否允许关联刚体碰撞。
 关节约束下两个刚体的碰撞开关，默认继承JointConfig的配置；禁用可避免锚点处的穿透和异常碰撞反馈
@@ -71,7 +71,7 @@ Defined in: [constraint/joint/joint.ts:66](https://github.com/mrjordia/wuli.js/b
 
 > **anchor1**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:114](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L114)
+Defined in: [constraint/joint/joint.ts:114](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L114)
 
 第一个刚体锚点的世界坐标（3维向量）。
 rigidBody1锚点在世界坐标系中的位置，由relativeAnchor1经坐标变换得到，实时同步刚体运动
@@ -86,7 +86,7 @@ rigidBody1锚点在世界坐标系中的位置，由relativeAnchor1经坐标变�
 
 > **anchor2**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:120](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L120)
+Defined in: [constraint/joint/joint.ts:120](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L120)
 
 第二个刚体锚点的世界坐标（3维向量）。
 rigidBody2锚点在世界坐标系中的位置，由relativeAnchor2经坐标变换得到，实时同步刚体运动
@@ -101,7 +101,7 @@ rigidBody2锚点在世界坐标系中的位置，由relativeAnchor2经坐标变�
 
 > **angle**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/universal-joint.ts:32](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L32)
+Defined in: [constraint/joint/universal-joint.ts:32](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L32)
 
 角度数组。
 存储万向节的旋转角度（3维），各索引含义：
@@ -115,7 +115,7 @@ Defined in: [constraint/joint/universal-joint.ts:32](https://github.com/mrjordia
 
 > **appliedForce**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:150](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L150)
+Defined in: [constraint/joint/joint.ts:150](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L150)
 
 关节当前承受的合外力（3维向量）。
 存储关节约束施加到刚体上的合外力，用于判断是否触发breakForce断裂阈值
@@ -130,7 +130,7 @@ Defined in: [constraint/joint/joint.ts:150](https://github.com/mrjordia/wuli.js/
 
 > **appliedTorque**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:156](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L156)
+Defined in: [constraint/joint/joint.ts:156](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L156)
 
 关节当前承受的合外力矩（3维向量）。
 存储关节约束施加到刚体上的合外力矩，用于判断是否触发breakTorque断裂阈值
@@ -145,7 +145,7 @@ Defined in: [constraint/joint/joint.ts:156](https://github.com/mrjordia/wuli.js/
 
 > **axisX**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/universal-joint.ts:55](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L55)
+Defined in: [constraint/joint/universal-joint.ts:55](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L55)
 
 X轴方向的旋转轴向量。
 万向节第一个旋转轴的世界空间向量，用于约束计算
@@ -156,7 +156,7 @@ X轴方向的旋转轴向量。
 
 > **axisY**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/universal-joint.ts:61](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L61)
+Defined in: [constraint/joint/universal-joint.ts:61](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L61)
 
 Y轴方向的约束轴向量。
 用于限制第三个旋转自由度的约束轴向量，需保持正交
@@ -167,7 +167,7 @@ Y轴方向的约束轴向量。
 
 > **axisZ**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/universal-joint.ts:67](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L67)
+Defined in: [constraint/joint/universal-joint.ts:67](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L67)
 
 Z轴方向的旋转轴向量。
 万向节第二个旋转轴的世界空间向量，用于约束计算
@@ -178,7 +178,7 @@ Z轴方向的旋转轴向量。
 
 > **basis1**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:132](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L132)
+Defined in: [constraint/joint/joint.ts:132](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L132)
 
 第一个刚体基向量矩阵的世界坐标（9维数组）。
 rigidBody1本地基向量矩阵变换到世界坐标系的结果，实时同步刚体旋转
@@ -193,7 +193,7 @@ rigidBody1本地基向量矩阵变换到世界坐标系的结果，实时同步�
 
 > **basis2**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:144](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L144)
+Defined in: [constraint/joint/joint.ts:144](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L144)
 
 第二个刚体基向量矩阵的世界坐标（9维数组）。
 rigidBody2本地基向量矩阵变换到世界坐标系的结果，实时同步刚体旋转
@@ -208,7 +208,7 @@ rigidBody2本地基向量矩阵变换到世界坐标系的结果，实时同步�
 
 > **breakForce**: `number`
 
-Defined in: [constraint/joint/joint.ts:72](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L72)
+Defined in: [constraint/joint/joint.ts:72](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L72)
 
 关节断裂的力阈值。
 触发关节断裂的合外力平方阈值，默认0（永不因受力断裂）；当appliedForce的模长平方超过该值时，关节会被从世界中移除
@@ -223,7 +223,7 @@ Defined in: [constraint/joint/joint.ts:72](https://github.com/mrjordia/wuli.js/b
 
 > **breakTorque**: `number`
 
-Defined in: [constraint/joint/joint.ts:78](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L78)
+Defined in: [constraint/joint/joint.ts:78](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L78)
 
 关节断裂的力矩阈值。
 触发关节断裂的合外力矩平方阈值，默认0（永不因力矩断裂）；当appliedTorque的模长平方超过该值时，关节会被从世界中移除
@@ -238,7 +238,7 @@ Defined in: [constraint/joint/joint.ts:78](https://github.com/mrjordia/wuli.js/b
 
 > **impulses**: [`JointImpulse`](../../joint-impulse/classes/JointImpulse.md)[]
 
-Defined in: [constraint/joint/joint.ts:174](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L174)
+Defined in: [constraint/joint/joint.ts:174](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L174)
 
 关节约束冲量数组。
 长度为SETTING_MAX_JACOBIAN_ROWS的冲量数组，每个元素对应单行约束的速度/驱动/位置冲量，预分配内存提升求解效率
@@ -253,7 +253,7 @@ Defined in: [constraint/joint/joint.ts:174](https://github.com/mrjordia/wuli.js/
 
 > **linearError**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/universal-joint.ts:49](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L49)
+Defined in: [constraint/joint/universal-joint.ts:49](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L49)
 
 线性误差数组。
 存储关节锚点的线性偏移误差（X/Y/Z轴），所有分量需约束为0，
@@ -265,7 +265,7 @@ Defined in: [constraint/joint/universal-joint.ts:49](https://github.com/mrjordia
 
 > **link1**: [`JointLink`](../../joint-link/classes/JointLink.md)
 
-Defined in: [constraint/joint/joint.ts:30](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L30)
+Defined in: [constraint/joint/joint.ts:30](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L30)
 
 关联第一个刚体的链表节点。
 用于将当前关节挂载到rigidBody1的关节链表中，通过双向链表实现刚体关联关节的高效遍历
@@ -280,7 +280,7 @@ Defined in: [constraint/joint/joint.ts:30](https://github.com/mrjordia/wuli.js/b
 
 > **link2**: [`JointLink`](../../joint-link/classes/JointLink.md)
 
-Defined in: [constraint/joint/joint.ts:36](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L36)
+Defined in: [constraint/joint/joint.ts:36](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L36)
 
 关联第二个刚体的链表节点。
 用于将当前关节挂载到rigidBody2的关节链表中，与link1配合实现两个刚体的关节关联管理
@@ -295,7 +295,7 @@ Defined in: [constraint/joint/joint.ts:36](https://github.com/mrjordia/wuli.js/b
 
 > **localAnchor1**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:90](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L90)
+Defined in: [constraint/joint/joint.ts:90](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L90)
 
 第一个刚体的本地锚点（3维向量）。
 相对于rigidBody1本地坐标系的关节锚点，长度为3的浮点数组，存储x/y/z坐标，由JointConfig初始化
@@ -310,7 +310,7 @@ Defined in: [constraint/joint/joint.ts:90](https://github.com/mrjordia/wuli.js/b
 
 > **localAnchor2**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:96](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L96)
+Defined in: [constraint/joint/joint.ts:96](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L96)
 
 第二个刚体的本地锚点（3维向量）。
 相对于rigidBody2本地坐标系的关节锚点，长度为3的浮点数组，存储x/y/z坐标，由JointConfig初始化
@@ -325,7 +325,7 @@ Defined in: [constraint/joint/joint.ts:96](https://github.com/mrjordia/wuli.js/b
 
 > **localBasis1**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:126](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L126)
+Defined in: [constraint/joint/joint.ts:126](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L126)
 
 第一个刚体的本地基向量矩阵（9维数组）。
 相对于rigidBody1本地坐标系的3x3基向量矩阵，存储X/Y/Z轴方向，用于约束的方向计算
@@ -340,7 +340,7 @@ Defined in: [constraint/joint/joint.ts:126](https://github.com/mrjordia/wuli.js/
 
 > **localBasis2**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:138](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L138)
+Defined in: [constraint/joint/joint.ts:138](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L138)
 
 第二个刚体的本地基向量矩阵（9维数组）。
 相对于rigidBody2本地坐标系的3x3基向量矩阵，存储X/Y/Z轴方向，用于约束的方向计算
@@ -355,7 +355,7 @@ Defined in: [constraint/joint/joint.ts:138](https://github.com/mrjordia/wuli.js/
 
 > **next**: [`Nullable`](../../../../common/nullable/type-aliases/Nullable.md)\<[`Joint`](../../joint/classes/Joint.md)\>
 
-Defined in: [constraint/joint/joint.ts:168](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L168)
+Defined in: [constraint/joint/joint.ts:168](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L168)
 
 物理世界中关节链表的后继节点。
 用于构建世界级的关节双向链表，高效遍历所有关节实例
@@ -370,7 +370,7 @@ Defined in: [constraint/joint/joint.ts:168](https://github.com/mrjordia/wuli.js/
 
 > **positionCorrectionAlgorithm**: `number` = `CONSTANT.SETTING_DEFAULT_JOINT_POSITION_CORRECTION_ALGORITHM`
 
-Defined in: [constraint/joint/joint.ts:181](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L181)
+Defined in: [constraint/joint/joint.ts:181](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L181)
 
 位置修正算法类型。
 指定关节位置误差的修正算法，默认值为SETTING_DEFAULT_JOINT_POSITION_CORRECTION_ALGORITHM，
@@ -386,7 +386,7 @@ Defined in: [constraint/joint/joint.ts:181](https://github.com/mrjordia/wuli.js/
 
 > **prev**: [`Nullable`](../../../../common/nullable/type-aliases/Nullable.md)\<[`Joint`](../../joint/classes/Joint.md)\>
 
-Defined in: [constraint/joint/joint.ts:162](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L162)
+Defined in: [constraint/joint/joint.ts:162](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L162)
 
 物理世界中关节链表的前驱节点。
 用于构建世界级的关节双向链表，高效遍历所有关节实例
@@ -401,7 +401,7 @@ Defined in: [constraint/joint/joint.ts:162](https://github.com/mrjordia/wuli.js/
 
 > **relativeAnchor1**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:102](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L102)
+Defined in: [constraint/joint/joint.ts:102](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L102)
 
 第一个刚体的相对锚点（3维向量）。
 rigidBody1本地坐标系到锚点的相对位置，由localAnchor1经坐标变换得到，用于约束求解中的位置计算
@@ -416,7 +416,7 @@ rigidBody1本地坐标系到锚点的相对位置，由localAnchor1经坐标变�
 
 > **relativeAnchor2**: `Float64Array`\<`ArrayBuffer`\>
 
-Defined in: [constraint/joint/joint.ts:108](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L108)
+Defined in: [constraint/joint/joint.ts:108](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L108)
 
 第二个刚体的相对锚点（3维向量）。
 rigidBody2本地坐标系到锚点的相对位置，由localAnchor2经坐标变换得到，用于约束求解中的位置计算
@@ -431,7 +431,7 @@ rigidBody2本地坐标系到锚点的相对位置，由localAnchor2经坐标变�
 
 > `readonly` **rigidBody1**: [`RigidBody`](../../../../rigid-body/rigid-body/classes/RigidBody.md)
 
-Defined in: [constraint/joint/joint.ts:54](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L54)
+Defined in: [constraint/joint/joint.ts:54](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L54)
 
 关节关联的第一个刚体（只读）。
 关节约束的第一个目标刚体，由JointConfig初始化赋值且不可修改，是约束求解的核心刚体对象之一
@@ -446,7 +446,7 @@ Defined in: [constraint/joint/joint.ts:54](https://github.com/mrjordia/wuli.js/b
 
 > `readonly` **rigidBody2**: [`RigidBody`](../../../../rigid-body/rigid-body/classes/RigidBody.md)
 
-Defined in: [constraint/joint/joint.ts:60](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L60)
+Defined in: [constraint/joint/joint.ts:60](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L60)
 
 关节关联的第二个刚体（只读）。
 关节约束的第二个目标刚体，由JointConfig初始化赋值且不可修改；若为静态刚体则作为关节的固定端
@@ -461,7 +461,7 @@ Defined in: [constraint/joint/joint.ts:60](https://github.com/mrjordia/wuli.js/b
 
 > **singular**: `boolean`[]
 
-Defined in: [constraint/joint/universal-joint.ts:42](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L42)
+Defined in: [constraint/joint/universal-joint.ts:42](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L42)
 
 奇异状态标记数组。
 标记各旋转轴是否处于奇异状态（计算失效），各索引含义：
@@ -476,7 +476,7 @@ Defined in: [constraint/joint/universal-joint.ts:42](https://github.com/mrjordia
 
 > **solver**: [`Nullable`](../../../../common/nullable/type-aliases/Nullable.md)\<[`ConstraintSolver`](../../../solver/constraint-solver/classes/ConstraintSolver.md)\>
 
-Defined in: [constraint/joint/joint.ts:84](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L84)
+Defined in: [constraint/joint/joint.ts:84](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L84)
 
 关节约束求解器实例。
 根据JointConfig的solverType初始化（迭代式Pgs/直接式Direct），负责具体的约束冲量求解；可为null（未初始化时）
@@ -491,7 +491,7 @@ Defined in: [constraint/joint/joint.ts:84](https://github.com/mrjordia/wuli.js/b
 
 > `readonly` **type**: [`JOINT_TYPE`](../../../../constant/enumerations/JOINT_TYPE.md)
 
-Defined in: [constraint/joint/joint.ts:42](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L42)
+Defined in: [constraint/joint/joint.ts:42](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L42)
 
 关节类型（只读）。
 标识当前关节的具体类型（如球铰、铰链、滑块等），构造时赋值且不可修改，用于约束求解时的类型区分
@@ -506,7 +506,7 @@ Defined in: [constraint/joint/joint.ts:42](https://github.com/mrjordia/wuli.js/b
 
 > **world**: [`Nullable`](../../../../common/nullable/type-aliases/Nullable.md)\<[`World`](../../../../world/classes/World.md)\>
 
-Defined in: [constraint/joint/joint.ts:48](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L48)
+Defined in: [constraint/joint/joint.ts:48](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L48)
 
 关节所属的物理世界。
 关联的物理世界实例，可为null（未添加到世界时）；用于关节销毁、约束求解时的全局参数访问
@@ -521,7 +521,7 @@ Defined in: [constraint/joint/joint.ts:48](https://github.com/mrjordia/wuli.js/b
 
 > **buildLocalBasesFromX**(): `void`
 
-Defined in: [constraint/joint/joint.ts:230](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L230)
+Defined in: [constraint/joint/joint.ts:230](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L230)
 
 基于X轴构建本地基向量矩阵。
 以X轴为基准构建rigidBody1/rigidBody2的本地基向量矩阵，自动计算Y/Z轴方向，
@@ -541,7 +541,7 @@ Defined in: [constraint/joint/joint.ts:230](https://github.com/mrjordia/wuli.js/
 
 > **buildLocalBasesFromX1Z2**(): `void`
 
-Defined in: [constraint/joint/joint.ts:262](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L262)
+Defined in: [constraint/joint/joint.ts:262](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L262)
 
 基于刚体1的X轴和刚体2的Z轴构建本地基向量矩阵。
 混合两个刚体的不同轴构建基向量矩阵，解决跨刚体的约束方向对齐问题，
@@ -561,7 +561,7 @@ Defined in: [constraint/joint/joint.ts:262](https://github.com/mrjordia/wuli.js/
 
 > **buildLocalBasesFromXY**(): `void`
 
-Defined in: [constraint/joint/joint.ts:247](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L247)
+Defined in: [constraint/joint/joint.ts:247](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L247)
 
 基于X/Y轴构建本地基向量矩阵。
 以X/Y轴为基准构建rigidBody1/rigidBody2的本地基向量矩阵，通过叉乘计算Z轴方向，
@@ -581,7 +581,7 @@ Defined in: [constraint/joint/joint.ts:247](https://github.com/mrjordia/wuli.js/
 
 > **buildLocalBasesFromXY1X2**(): `void`
 
-Defined in: [constraint/joint/joint.ts:290](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L290)
+Defined in: [constraint/joint/joint.ts:290](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L290)
 
 基于刚体1的XY轴和刚体2的X轴构建本地基向量矩阵。
 适配非正交轴约束场景的基向量构建方法，保证约束方向的准确性，
@@ -601,7 +601,7 @@ Defined in: [constraint/joint/joint.ts:290](https://github.com/mrjordia/wuli.js/
 
 > **checkDestruction**(): `void`
 
-Defined in: [constraint/joint/joint.ts:472](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L472)
+Defined in: [constraint/joint/joint.ts:472](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L472)
 
 检查关节是否满足断裂条件。
 核心逻辑：
@@ -623,7 +623,7 @@ Defined in: [constraint/joint/joint.ts:472](https://github.com/mrjordia/wuli.js/
 
 > **computeEffectiveInertiaMoment**(`axisX`, `axisY`, `axisZ`): `number`
 
-Defined in: [constraint/joint/joint.ts:389](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L389)
+Defined in: [constraint/joint/joint.ts:389](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L389)
 
 计算指定轴的有效转动惯量。
 结合两个刚体的逆惯性张量、相对锚点位置计算有效转动惯量，是旋转约束冲量计算的核心参数
@@ -664,7 +664,7 @@ Defined in: [constraint/joint/joint.ts:389](https://github.com/mrjordia/wuli.js/
 
 > **computeEffectiveInertiaMoment2**(`axis1X`, `axis1Y`, `axis1Z`, `axis2X`, `axis2Y`, `axis2Z`): `number`
 
-Defined in: [constraint/joint/joint.ts:411](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L411)
+Defined in: [constraint/joint/joint.ts:411](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L411)
 
 计算两个指定轴的有效转动惯量（双轴场景）。
 适配双轴耦合约束场景的有效转动惯量计算，用于万向节、球铰等多轴旋转关节
@@ -723,7 +723,7 @@ Defined in: [constraint/joint/joint.ts:411](https://github.com/mrjordia/wuli.js/
 
 > **getAnchor1To**(`anchor`): `void`
 
-Defined in: [constraint/joint/joint.ts:498](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L498)
+Defined in: [constraint/joint/joint.ts:498](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L498)
 
 获取第一个刚体锚点的世界坐标。
 将anchor1的世界坐标赋值到传入的对象中，避免创建新数组，提升性能
@@ -760,7 +760,7 @@ Defined in: [constraint/joint/joint.ts:498](https://github.com/mrjordia/wuli.js/
 
 > **getAnchor2To**(`anchor`): `void`
 
-Defined in: [constraint/joint/joint.ts:507](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L507)
+Defined in: [constraint/joint/joint.ts:507](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L507)
 
 获取第二个刚体锚点的世界坐标。
 将anchor2的世界坐标赋值到传入的对象中，避免创建新数组，提升性能
@@ -797,7 +797,7 @@ Defined in: [constraint/joint/joint.ts:507](https://github.com/mrjordia/wuli.js/
 
 > **getAngle1**(): `number`
 
-Defined in: [constraint/joint/universal-joint.ts:320](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L320)
+Defined in: [constraint/joint/universal-joint.ts:320](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L320)
 
 获取绕第一个旋转轴的旋转角度。
 外部访问第一个旋转轴角度的快捷接口
@@ -814,7 +814,7 @@ Defined in: [constraint/joint/universal-joint.ts:320](https://github.com/mrjordi
 
 > **getAngle2**(): `number`
 
-Defined in: [constraint/joint/universal-joint.ts:329](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L329)
+Defined in: [constraint/joint/universal-joint.ts:329](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L329)
 
 获取绕第二个旋转轴的旋转角度。
 外部访问第二个旋转轴角度的快捷接口
@@ -831,7 +831,7 @@ Defined in: [constraint/joint/universal-joint.ts:329](https://github.com/mrjordi
 
 > **getAppliedForceTo**(`appliedForce`): `void`
 
-Defined in: [constraint/joint/joint.ts:554](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L554)
+Defined in: [constraint/joint/joint.ts:554](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L554)
 
 获取关节当前承受的合外力。
 将appliedForce的合外力值赋值到传入的对象中，用于外部监测关节受力状态
@@ -868,7 +868,7 @@ Defined in: [constraint/joint/joint.ts:554](https://github.com/mrjordia/wuli.js/
 
 > **getAppliedTorqueTo**(`appliedTorque`): `void`
 
-Defined in: [constraint/joint/joint.ts:563](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L563)
+Defined in: [constraint/joint/joint.ts:563](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L563)
 
 获取关节当前承受的合外力矩。
 将appliedTorque的合外力矩值赋值到传入的对象中，用于外部监测关节受力矩状态
@@ -905,7 +905,7 @@ Defined in: [constraint/joint/joint.ts:563](https://github.com/mrjordia/wuli.js/
 
 > **getAxis1To**(`axis`): `void`
 
-Defined in: [constraint/joint/universal-joint.ts:248](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L248)
+Defined in: [constraint/joint/universal-joint.ts:248](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L248)
 
 获取第一个旋转轴的世界空间向量。
 将basis1中的第一个旋转轴世界坐标赋值到输出对象，用于物理调试或可视化
@@ -938,7 +938,7 @@ Defined in: [constraint/joint/universal-joint.ts:248](https://github.com/mrjordi
 
 > **getAxis2To**(`axis`): `void`
 
-Defined in: [constraint/joint/universal-joint.ts:257](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L257)
+Defined in: [constraint/joint/universal-joint.ts:257](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L257)
 
 获取第二个旋转轴的世界空间向量。
 将basis2中的第二个旋转轴世界坐标赋值到输出对象，用于物理调试或可视化
@@ -971,7 +971,7 @@ Defined in: [constraint/joint/universal-joint.ts:257](https://github.com/mrjordi
 
 > **getBasis1To**(`basis`): `void`
 
-Defined in: [constraint/joint/joint.ts:534](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L534)
+Defined in: [constraint/joint/joint.ts:534](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L534)
 
 获取第一个刚体基向量矩阵的世界坐标。
 将basis1的世界坐标矩阵赋值到传入的Mat3对象中，用于外部访问基向量配置
@@ -998,7 +998,7 @@ Defined in: [constraint/joint/joint.ts:534](https://github.com/mrjordia/wuli.js/
 
 > **getBasis2To**(`basis`): `void`
 
-Defined in: [constraint/joint/joint.ts:544](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L544)
+Defined in: [constraint/joint/joint.ts:544](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L544)
 
 获取第二个刚体基向量矩阵的世界坐标。
 将basis2的世界坐标矩阵赋值到传入的Mat3对象中，用于外部访问基向量配置
@@ -1025,7 +1025,7 @@ Defined in: [constraint/joint/joint.ts:544](https://github.com/mrjordia/wuli.js/
 
 > **getErp**(`timeStep`, `isPositionPart`): `number`
 
-Defined in: [constraint/joint/joint.ts:369](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L369)
+Defined in: [constraint/joint/joint.ts:369](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L369)
 
 计算位置修正算法的ERP（Error Reduction Parameter）参数。
 ERP用于控制约束误差的修正速度：
@@ -1063,7 +1063,7 @@ ERP参数值（0~1）
 
 > **getInfo**(`info`, `timeStep`, `isPositionPart`): `void`
 
-Defined in: [constraint/joint/universal-joint.ts:102](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L102)
+Defined in: [constraint/joint/universal-joint.ts:102](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L102)
 
 构建万向节的约束求解器信息。
 核心逻辑：
@@ -1104,7 +1104,7 @@ Defined in: [constraint/joint/universal-joint.ts:102](https://github.com/mrjordi
 
 > **getLimitMotor1**(): [`RotationalLimitMotor`](../../rotational-limit-motor/classes/RotationalLimitMotor.md)
 
-Defined in: [constraint/joint/universal-joint.ts:302](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L302)
+Defined in: [constraint/joint/universal-joint.ts:302](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L302)
 
 获取第一个旋转轴的限位驱动实例。
 外部访问/修改第一个旋转轴限位/驱动参数的接口，修改会实时影响关节运动范围
@@ -1121,7 +1121,7 @@ Defined in: [constraint/joint/universal-joint.ts:302](https://github.com/mrjordi
 
 > **getLimitMotor2**(): [`RotationalLimitMotor`](../../rotational-limit-motor/classes/RotationalLimitMotor.md)
 
-Defined in: [constraint/joint/universal-joint.ts:311](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L311)
+Defined in: [constraint/joint/universal-joint.ts:311](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L311)
 
 获取第二个旋转轴的限位驱动实例。
 外部访问/修改第二个旋转轴限位/驱动参数的接口，修改会实时影响关节运动范围
@@ -1138,7 +1138,7 @@ Defined in: [constraint/joint/universal-joint.ts:311](https://github.com/mrjordi
 
 > **getLocalAnchor1To**(`localAnchor`): `void`
 
-Defined in: [constraint/joint/joint.ts:516](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L516)
+Defined in: [constraint/joint/joint.ts:516](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L516)
 
 获取第一个刚体的本地锚点坐标。
 将localAnchor1的坐标赋值到传入的对象中，用于外部访问本地锚点配置
@@ -1175,7 +1175,7 @@ Defined in: [constraint/joint/joint.ts:516](https://github.com/mrjordia/wuli.js/
 
 > **getLocalAnchor2To**(`localAnchor`): `void`
 
-Defined in: [constraint/joint/joint.ts:525](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L525)
+Defined in: [constraint/joint/joint.ts:525](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L525)
 
 获取第二个刚体的本地锚点坐标。
 将localAnchor2的坐标赋值到传入的对象中，用于外部访问本地锚点配置
@@ -1212,7 +1212,7 @@ Defined in: [constraint/joint/joint.ts:525](https://github.com/mrjordia/wuli.js/
 
 > **getLocalAxis1To**(`axis`): `void`
 
-Defined in: [constraint/joint/universal-joint.ts:266](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L266)
+Defined in: [constraint/joint/universal-joint.ts:266](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L266)
 
 获取第一个旋转轴的本地空间向量。
 将localBasis1中的第一个旋转轴本地坐标赋值到输出对象，用于配置调整
@@ -1245,7 +1245,7 @@ Defined in: [constraint/joint/universal-joint.ts:266](https://github.com/mrjordi
 
 > **getLocalAxis2To**(`axis`): `void`
 
-Defined in: [constraint/joint/universal-joint.ts:275](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L275)
+Defined in: [constraint/joint/universal-joint.ts:275](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L275)
 
 获取第二个旋转轴的本地空间向量。
 将localBasis2中的第二个旋转轴本地坐标赋值到输出对象，用于配置调整
@@ -1278,7 +1278,7 @@ Defined in: [constraint/joint/universal-joint.ts:275](https://github.com/mrjordi
 
 > **getPositionSolverInfo**(`info`): `void`
 
-Defined in: [constraint/joint/universal-joint.ts:238](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L238)
+Defined in: [constraint/joint/universal-joint.ts:238](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L238)
 
 构建位置约束求解器信息。
 调用父类基础初始化，再通过getInfo构建位置约束参数（isPositionPart=true），
@@ -1306,7 +1306,7 @@ Defined in: [constraint/joint/universal-joint.ts:238](https://github.com/mrjordi
 
 > **getSpringDamper1**(): [`SpringDamper`](../../spring-damper/classes/SpringDamper.md)
 
-Defined in: [constraint/joint/universal-joint.ts:284](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L284)
+Defined in: [constraint/joint/universal-joint.ts:284](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L284)
 
 获取第一个旋转轴的弹簧阻尼器实例。
 外部访问/修改第一个旋转轴弹性参数的接口，修改会实时影响关节物理特性
@@ -1323,7 +1323,7 @@ Defined in: [constraint/joint/universal-joint.ts:284](https://github.com/mrjordi
 
 > **getSpringDamper2**(): [`SpringDamper`](../../spring-damper/classes/SpringDamper.md)
 
-Defined in: [constraint/joint/universal-joint.ts:293](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L293)
+Defined in: [constraint/joint/universal-joint.ts:293](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L293)
 
 获取第二个旋转轴的弹簧阻尼器实例。
 外部访问/修改第二个旋转轴弹性参数的接口，修改会实时影响关节物理特性
@@ -1340,7 +1340,7 @@ Defined in: [constraint/joint/universal-joint.ts:293](https://github.com/mrjordi
 
 > **getType**(): [`JOINT_TYPE`](../../../../constant/enumerations/JOINT_TYPE.md)
 
-Defined in: [constraint/joint/joint.ts:489](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L489)
+Defined in: [constraint/joint/joint.ts:489](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L489)
 
 获取关节类型。
 只读访问关节类型，用于约束求解器区分不同关节的处理逻辑
@@ -1361,7 +1361,7 @@ Defined in: [constraint/joint/joint.ts:489](https://github.com/mrjordia/wuli.js/
 
 > **getVelocitySolverInfo**(`timeStep`, `info`): `void`
 
-Defined in: [constraint/joint/universal-joint.ts:227](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L227)
+Defined in: [constraint/joint/universal-joint.ts:227](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L227)
 
 构建速度约束求解器信息。
 调用父类基础初始化，再通过getInfo构建速度约束参数（isPositionPart=false），
@@ -1395,7 +1395,7 @@ Defined in: [constraint/joint/universal-joint.ts:227](https://github.com/mrjordi
 
 > **setSolverInfoRowAngular**(`row`, `diff`, `lm`, `mass`, `sd`, `timeStep`, `isPositionPart`): `void`
 
-Defined in: [constraint/joint/joint.ts:342](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L342)
+Defined in: [constraint/joint/joint.ts:342](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L342)
 
 配置旋转约束求解器单行信息。
 核心逻辑：
@@ -1462,7 +1462,7 @@ Defined in: [constraint/joint/joint.ts:342](https://github.com/mrjordia/wuli.js/
 
 > **setSolverInfoRowLinear**(`row`, `diff`, `lm`, `mass`, `sd`, `timeStep`, `isPositionPart`): `void`
 
-Defined in: [constraint/joint/joint.ts:314](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/joint.ts#L314)
+Defined in: [constraint/joint/joint.ts:314](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/joint.ts#L314)
 
 配置平移约束求解器单行信息。
 核心逻辑：
@@ -1528,7 +1528,7 @@ Defined in: [constraint/joint/joint.ts:314](https://github.com/mrjordia/wuli.js/
 
 > **syncAnchors**(): `void`
 
-Defined in: [constraint/joint/universal-joint.ts:194](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/constraint/joint/universal-joint.ts#L194)
+Defined in: [constraint/joint/universal-joint.ts:194](https://github.com/mrjordia/physics/blob/main/src/constraint/joint/universal-joint.ts#L194)
 
 同步锚点和基向量，计算角度/线性误差与奇异状态。
 核心逻辑（万向节物理核心计算步骤）：

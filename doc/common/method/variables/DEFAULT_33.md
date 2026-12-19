@@ -1,14 +1,14 @@
-[**wuli.js API文档**](../../../README.md)
+[**@fubojiao/physics API文档**](../../../README.md)
 
 ***
 
-[wuli.js API文档](../../../modules.md) / [common/method](../README.md) / DEFAULT\_33
+[@fubojiao/physics API文档](../../../modules.md) / [common/method](../README.md) / DEFAULT\_33
 
 # Variable: DEFAULT\_33
 
 > `const` **DEFAULT\_33**: `number`[]
 
-Defined in: [common/method.ts:8](https://github.com/mrjordia/wuli.js/blob/69b3b0e8056aa961dc6c34dd5b2b8963eb220a40/src/common/method.ts#L8)
+Defined in: [common/method.ts:8](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L8)
 
 默认3x3单位矩阵（行主序）。
 用于初始化旋转/变换矩阵的基础值，无旋转、无缩放的恒等变换状态：

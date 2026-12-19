@@ -1,8 +1,8 @@
-[**wuli.js API文档**](../../../README.md)
+[**@fubojiao/physics API文档**](../../../README.md)
 
 ***
 
-[wuli.js API文档](../../../modules.md) / constraint/joint/joint-solver-info-row
+[@fubojiao/physics API文档](../../../modules.md) / constraint/joint/joint-solver-info-row
 
 # constraint/joint/joint-solver-info-row
 

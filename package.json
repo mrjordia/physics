@@ -1,7 +1,7 @@
 {
   "name": "@fubojiao/physics",
-  "version": "1.2.0",
-  "description": "基于bullet的轻量TypeScript物理引擎",
+  "version": "1.2.1",
+  "description": "A lightweight TypeScript physics engine based on Bullet.",
   "type": "commonjs",
   "main": "dist/modules/index.js",
   "module": "dist/modules/index.mjs",
@@ -43,7 +43,8 @@
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "doc"
   ],
   "keywords": [
     "physics",

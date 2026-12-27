@@ -146,7 +146,7 @@ export default class RigidBodyConfig {
      */
     public name: string;
 
-    /**
+        /**
      * 三维对象过滤器函数类型（可选）。
      * 用于对两个 IObject3D 类型的三维对象进行条件过滤，返回布尔值表示过滤结果，默认值：
      * ((a: IObject3D, b: IObject3D) => {

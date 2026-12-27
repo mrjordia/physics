@@ -6,7 +6,7 @@
 
 # Interface: ICharacterControllerListener
 
-Defined in: misc/character/character-controller-config.ts:44
+Defined in: [misc/character/character-controller-config.ts:44](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L44)
 
 ## Methods
 
@@ -14,7 +14,7 @@ Defined in: misc/character/character-controller-config.ts:44
 
 > `optional` **onGroundChanged**(`event`): `void`
 
-Defined in: misc/character/character-controller-config.ts:45
+Defined in: [misc/character/character-controller-config.ts:45](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L45)
 
 #### Parameters
 
@@ -32,7 +32,7 @@ Defined in: misc/character/character-controller-config.ts:45
 
 > `optional` **onJump**(`event`): `void`
 
-Defined in: misc/character/character-controller-config.ts:47
+Defined in: [misc/character/character-controller-config.ts:47](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L47)
 
 #### Parameters
 
@@ -50,7 +50,7 @@ Defined in: misc/character/character-controller-config.ts:47
 
 > `optional` **onLand**(`event`): `void`
 
-Defined in: misc/character/character-controller-config.ts:48
+Defined in: [misc/character/character-controller-config.ts:48](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L48)
 
 #### Parameters
 
@@ -68,7 +68,7 @@ Defined in: misc/character/character-controller-config.ts:48
 
 > `optional` **onLocomotionChanged**(`event`): `void`
 
-Defined in: misc/character/character-controller-config.ts:46
+Defined in: [misc/character/character-controller-config.ts:46](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L46)
 
 #### Parameters
 

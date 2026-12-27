@@ -6,7 +6,7 @@
 
 # Enumeration: CHARACTER\_JUMP\_STATE
 
-Defined in: misc/character/character-controller-config.ts:11
+Defined in: [misc/character/character-controller-config.ts:11](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L11)
 
 ## Enumeration Members
 
@@ -14,7 +14,7 @@ Defined in: misc/character/character-controller-config.ts:11
 
 > **AIRBORNE**: `6102`
 
-Defined in: misc/character/character-controller-config.ts:14
+Defined in: [misc/character/character-controller-config.ts:14](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L14)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: misc/character/character-controller-config.ts:14
 
 > **NONE**: `6100`
 
-Defined in: misc/character/character-controller-config.ts:12
+Defined in: [misc/character/character-controller-config.ts:12](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L12)
 
 ***
 
@@ -30,4 +30,4 @@ Defined in: misc/character/character-controller-config.ts:12
 
 > **PREPARING**: `6101`
 
-Defined in: misc/character/character-controller-config.ts:13
+Defined in: [misc/character/character-controller-config.ts:13](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L13)

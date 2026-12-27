@@ -8,7 +8,7 @@
 
 > **normalizeQuaternionInto**(`out`, `x`, `y`, `z`, `w`): `void`
 
-Defined in: misc/character/character-math.ts:3
+Defined in: [misc/character/character-math.ts:3](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-math.ts#L3)
 
 ## Parameters
 

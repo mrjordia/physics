@@ -6,7 +6,7 @@
 
 # Enumeration: CHARACTER\_LOCOMOTION\_STATE
 
-Defined in: misc/character/character-controller-config.ts:5
+Defined in: [misc/character/character-controller-config.ts:5](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L5)
 
 ## Enumeration Members
 
@@ -14,7 +14,7 @@ Defined in: misc/character/character-controller-config.ts:5
 
 > **IDLE**: `6000`
 
-Defined in: misc/character/character-controller-config.ts:6
+Defined in: [misc/character/character-controller-config.ts:6](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L6)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: misc/character/character-controller-config.ts:6
 
 > **RUN**: `6002`
 
-Defined in: misc/character/character-controller-config.ts:8
+Defined in: [misc/character/character-controller-config.ts:8](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L8)
 
 ***
 
@@ -30,4 +30,4 @@ Defined in: misc/character/character-controller-config.ts:8
 
 > **WALK**: `6001`
 
-Defined in: misc/character/character-controller-config.ts:7
+Defined in: [misc/character/character-controller-config.ts:7](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L7)

@@ -6,7 +6,7 @@
 
 # Interface: ICharacterJumpEvent
 
-Defined in: misc/character/character-controller-config.ts:34
+Defined in: [misc/character/character-controller-config.ts:34](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L34)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: misc/character/character-controller-config.ts:34
 
 > **horizontalRetain**: `number`
 
-Defined in: misc/character/character-controller-config.ts:36
+Defined in: [misc/character/character-controller-config.ts:36](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L36)
 
 ***
 
@@ -22,4 +22,4 @@ Defined in: misc/character/character-controller-config.ts:36
 
 > **jumpSpeed**: `number`
 
-Defined in: misc/character/character-controller-config.ts:35
+Defined in: [misc/character/character-controller-config.ts:35](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L35)

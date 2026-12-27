@@ -8,7 +8,7 @@
 
 > **setYawQuaternion**(`yaw`, `out`): `void`
 
-Defined in: misc/character/character-math.ts:16
+Defined in: [misc/character/character-math.ts:16](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-math.ts#L16)
 
 ## Parameters
 

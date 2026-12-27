@@ -8,7 +8,7 @@
 
 > **readPositiveNumber**(`value`, `fallback`, `name`): `number`
 
-Defined in: misc/character/character-controller-config.ts:150
+Defined in: [misc/character/character-controller-config.ts:150](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L150)
 
 ## Parameters
 

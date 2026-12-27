@@ -6,7 +6,7 @@
 
 # Interface: ICharacterLocomotionChangedEvent
 
-Defined in: misc/character/character-controller-config.ts:28
+Defined in: [misc/character/character-controller-config.ts:28](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L28)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: misc/character/character-controller-config.ts:28
 
 > **current**: [`CHARACTER_LOCOMOTION_STATE`](../enumerations/CHARACTER_LOCOMOTION_STATE.md)
 
-Defined in: misc/character/character-controller-config.ts:30
+Defined in: [misc/character/character-controller-config.ts:30](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L30)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: misc/character/character-controller-config.ts:30
 
 > **power**: `number`
 
-Defined in: misc/character/character-controller-config.ts:31
+Defined in: [misc/character/character-controller-config.ts:31](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L31)
 
 ***
 
@@ -30,4 +30,4 @@ Defined in: misc/character/character-controller-config.ts:31
 
 > **previous**: [`CHARACTER_LOCOMOTION_STATE`](../enumerations/CHARACTER_LOCOMOTION_STATE.md)
 
-Defined in: misc/character/character-controller-config.ts:29
+Defined in: [misc/character/character-controller-config.ts:29](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L29)

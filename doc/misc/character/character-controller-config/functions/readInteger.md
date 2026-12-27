@@ -8,7 +8,7 @@
 
 > **readInteger**(`value`, `fallback`, `name`): `number`
 
-Defined in: misc/character/character-controller-config.ts:158
+Defined in: [misc/character/character-controller-config.ts:158](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L158)
 
 ## Parameters
 

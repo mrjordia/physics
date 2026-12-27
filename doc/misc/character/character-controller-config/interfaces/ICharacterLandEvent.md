@@ -6,7 +6,7 @@
 
 # Interface: ICharacterLandEvent
 
-Defined in: misc/character/character-controller-config.ts:39
+Defined in: [misc/character/character-controller-config.ts:39](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L39)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: misc/character/character-controller-config.ts:39
 
 > **impactSpeed**: `number`
 
-Defined in: misc/character/character-controller-config.ts:40
+Defined in: [misc/character/character-controller-config.ts:40](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L40)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: misc/character/character-controller-config.ts:40
 
 > **normal**: `object`
 
-Defined in: misc/character/character-controller-config.ts:41
+Defined in: [misc/character/character-controller-config.ts:41](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L41)
 
 #### x
 

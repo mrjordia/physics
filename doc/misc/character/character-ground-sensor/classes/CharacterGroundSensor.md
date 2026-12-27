@@ -6,7 +6,7 @@
 
 # Class: CharacterGroundSensor
 
-Defined in: misc/character/character-ground-sensor.ts:7
+Defined in: [misc/character/character-ground-sensor.ts:7](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L7)
 
 碰撞接触回调抽象类。
 物理引擎中碰撞接触事件的核心回调接口，定义了碰撞生命周期的四个关键阶段，
@@ -23,7 +23,7 @@ Defined in: misc/character/character-ground-sensor.ts:7
 
 > **new CharacterGroundSensor**(`maxSlopeAngle`): `CharacterGroundSensor`
 
-Defined in: misc/character/character-ground-sensor.ts:15
+Defined in: [misc/character/character-ground-sensor.ts:15](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L15)
 
 #### Parameters
 
@@ -47,7 +47,7 @@ Defined in: misc/character/character-ground-sensor.ts:15
 
 > **get** **contactCount**(): `number`
 
-Defined in: misc/character/character-ground-sensor.ts:24
+Defined in: [misc/character/character-ground-sensor.ts:24](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L24)
 
 ##### Returns
 
@@ -61,7 +61,7 @@ Defined in: misc/character/character-ground-sensor.ts:24
 
 > **get** **disposed**(): `boolean`
 
-Defined in: misc/character/character-ground-sensor.ts:32
+Defined in: [misc/character/character-ground-sensor.ts:32](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L32)
 
 ##### Returns
 
@@ -75,7 +75,7 @@ Defined in: misc/character/character-ground-sensor.ts:32
 
 > **get** **grounded**(): `boolean`
 
-Defined in: misc/character/character-ground-sensor.ts:20
+Defined in: [misc/character/character-ground-sensor.ts:20](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L20)
 
 ##### Returns
 
@@ -89,7 +89,7 @@ Defined in: misc/character/character-ground-sensor.ts:20
 
 > **get** **impactSpeed**(): `number`
 
-Defined in: misc/character/character-ground-sensor.ts:28
+Defined in: [misc/character/character-ground-sensor.ts:28](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L28)
 
 ##### Returns
 
@@ -101,7 +101,7 @@ Defined in: misc/character/character-ground-sensor.ts:28
 
 > **attach**(`shape`, `rigidBody`): `void`
 
-Defined in: misc/character/character-ground-sensor.ts:36
+Defined in: [misc/character/character-ground-sensor.ts:36](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L36)
 
 #### Parameters
 
@@ -123,7 +123,7 @@ Defined in: misc/character/character-ground-sensor.ts:36
 
 > **beginContact**(`contact`): `void`
 
-Defined in: misc/character/character-ground-sensor.ts:44
+Defined in: [misc/character/character-ground-sensor.ts:44](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L44)
 
 碰撞开始回调。
 当两个碰撞体**首次产生接触**时触发，仅执行一次；
@@ -149,7 +149,7 @@ Defined in: misc/character/character-ground-sensor.ts:44
 
 > **clear**(): `void`
 
-Defined in: misc/character/character-ground-sensor.ts:82
+Defined in: [misc/character/character-ground-sensor.ts:82](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L82)
 
 #### Returns
 
@@ -161,7 +161,7 @@ Defined in: misc/character/character-ground-sensor.ts:82
 
 > **consumeImpactSpeed**(): `number`
 
-Defined in: misc/character/character-ground-sensor.ts:72
+Defined in: [misc/character/character-ground-sensor.ts:72](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L72)
 
 #### Returns
 
@@ -173,7 +173,7 @@ Defined in: misc/character/character-ground-sensor.ts:72
 
 > **dispose**(): `void`
 
-Defined in: misc/character/character-ground-sensor.ts:87
+Defined in: [misc/character/character-ground-sensor.ts:87](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L87)
 
 #### Returns
 
@@ -185,7 +185,7 @@ Defined in: misc/character/character-ground-sensor.ts:87
 
 > **endContact**(`contact`): `void`
 
-Defined in: misc/character/character-ground-sensor.ts:55
+Defined in: [misc/character/character-ground-sensor.ts:55](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L55)
 
 碰撞结束回调。
 当两个碰撞体**完全分离**时触发，仅执行一次；
@@ -211,7 +211,7 @@ Defined in: misc/character/character-ground-sensor.ts:55
 
 > **getGroundNormalTo**(`normal`): `object`
 
-Defined in: misc/character/character-ground-sensor.ts:59
+Defined in: [misc/character/character-ground-sensor.ts:59](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L59)
 
 #### Parameters
 
@@ -251,7 +251,7 @@ Defined in: misc/character/character-ground-sensor.ts:59
 
 > **postSolve**(`contact`): `void`
 
-Defined in: misc/character/character-ground-sensor.ts:52
+Defined in: [misc/character/character-ground-sensor.ts:52](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L52)
 
 碰撞后求解回调。
 在物理引擎**求解碰撞约束后**触发（每帧执行）；
@@ -277,7 +277,7 @@ Defined in: misc/character/character-ground-sensor.ts:52
 
 > **preSolve**(`contact`): `void`
 
-Defined in: misc/character/character-ground-sensor.ts:48
+Defined in: [misc/character/character-ground-sensor.ts:48](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L48)
 
 碰撞预求解回调。
 在物理引擎**求解碰撞约束前**触发（每帧执行）；
@@ -303,7 +303,7 @@ Defined in: misc/character/character-ground-sensor.ts:48
 
 > **resetImpactSpeed**(): `void`
 
-Defined in: misc/character/character-ground-sensor.ts:78
+Defined in: [misc/character/character-ground-sensor.ts:78](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-ground-sensor.ts#L78)
 
 #### Returns
 

@@ -8,7 +8,7 @@
 
 > **readNumber**(`value`, `fallback`, `name`, `min?`, `max?`): `number`
 
-Defined in: misc/character/character-controller-config.ts:130
+Defined in: [misc/character/character-controller-config.ts:130](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L130)
 
 ## Parameters
 

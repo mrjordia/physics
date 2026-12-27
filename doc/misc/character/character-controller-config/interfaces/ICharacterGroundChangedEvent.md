@@ -6,7 +6,7 @@
 
 # Interface: ICharacterGroundChangedEvent
 
-Defined in: misc/character/character-controller-config.ts:22
+Defined in: [misc/character/character-controller-config.ts:22](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L22)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: misc/character/character-controller-config.ts:22
 
 > **grounded**: `boolean`
 
-Defined in: misc/character/character-controller-config.ts:23
+Defined in: [misc/character/character-controller-config.ts:23](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L23)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: misc/character/character-controller-config.ts:23
 
 > **impactSpeed**: `number`
 
-Defined in: misc/character/character-controller-config.ts:25
+Defined in: [misc/character/character-controller-config.ts:25](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L25)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: misc/character/character-controller-config.ts:25
 
 > **normal**: `object`
 
-Defined in: misc/character/character-controller-config.ts:24
+Defined in: [misc/character/character-controller-config.ts:24](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L24)
 
 #### x
 

@@ -8,7 +8,7 @@
 
 > **normalizeCharacterControllerOptions**(`options`): [`INormalizedCharacterControllerOptions`](../interfaces/INormalizedCharacterControllerOptions.md)
 
-Defined in: misc/character/character-controller-config.ts:195
+Defined in: [misc/character/character-controller-config.ts:195](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L195)
 
 ## Parameters
 

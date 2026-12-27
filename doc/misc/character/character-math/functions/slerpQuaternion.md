@@ -8,7 +8,7 @@
 
 > **slerpQuaternion**(`out`, `current`, `target`, `t`): `void`
 
-Defined in: misc/character/character-math.ts:21
+Defined in: [misc/character/character-math.ts:21](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-math.ts#L21)
 
 ## Parameters
 

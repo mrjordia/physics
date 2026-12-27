@@ -6,7 +6,7 @@
 
 # Interface: ICharacterTransformTarget
 
-Defined in: misc/character/character-controller-config.ts:17
+Defined in: [misc/character/character-controller-config.ts:17](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L17)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: misc/character/character-controller-config.ts:17
 
 > **position**: `object`
 
-Defined in: misc/character/character-controller-config.ts:18
+Defined in: [misc/character/character-controller-config.ts:18](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L18)
 
 #### x
 
@@ -34,7 +34,7 @@ Defined in: misc/character/character-controller-config.ts:18
 
 > **quaternion**: `object`
 
-Defined in: misc/character/character-controller-config.ts:19
+Defined in: [misc/character/character-controller-config.ts:19](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L19)
 
 #### w
 

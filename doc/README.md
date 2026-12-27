@@ -4,7 +4,7 @@
 
 # @fubojiao/physics
 
-基于 Bullet 碰撞检测与约束求解思路实现的轻量级 3D TypeScript 物理引擎，零运行时依赖，适用于支持 ES2020 的浏览器、Node.js、小程序等 JavaScript 环境。
+基于 Bullet 实现的轻量级 3D TypeScript 物理引擎，零运行时依赖，适用于支持 ES2020 的浏览器、Node.js、小程序等 JavaScript 环境。
 
 ## 特性
 
@@ -74,10 +74,32 @@ import { RigidBody } from '@fubojiao/physics/modules/rigid-body/rigid-body';
 import { RigidBodyConfig } from '@fubojiao/physics/modules/rigid-body/rigid-body-config';
 ```
 
+### 目录聚合引用
+
+各目录 barrel 可直接按目录引用：
+
+```ts
+import { RigidBody, RigidBodyConfig } from '@fubojiao/physics/modules/rigid-body';
+import { BvhBroadPhase } from '@fubojiao/physics/modules/broad-phase/bvh-broad-phase';
+import { RevoluteJoint } from '@fubojiao/physics/modules/constraint/joint';
+```
+
 ### 全量 bundle
 
 ```ts
 import { World, Vec3 } from '@fubojiao/physics/bundle';
+```
+
+### 浏览器 CDN 直接引用
+
+```html
+<script src="https://unpkg.com/@fubojiao/physics/dist/bundle/physics.global.js"></script>
+<script>
+  const { World, Vec3 } = Physics;
+
+  const world = new World({ gravity: new Vec3(0, -9.8, 0) });
+  world.step();
+</script>
 ```
 
 ## 快速开始

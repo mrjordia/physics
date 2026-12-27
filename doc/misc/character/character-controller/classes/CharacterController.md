@@ -6,7 +6,7 @@
 
 # Class: CharacterController
 
-Defined in: misc/character/character-controller.ts:34
+Defined in: [misc/character/character-controller.ts:34](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L34)
 
 ## Constructors
 
@@ -14,7 +14,7 @@ Defined in: misc/character/character-controller.ts:34
 
 > **new CharacterController**(`options`): `CharacterController`
 
-Defined in: misc/character/character-controller.ts:64
+Defined in: [misc/character/character-controller.ts:64](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L64)
 
 #### Parameters
 
@@ -32,7 +32,7 @@ Defined in: misc/character/character-controller.ts:64
 
 > `readonly` **id**: `number`
 
-Defined in: misc/character/character-controller.ts:36
+Defined in: [misc/character/character-controller.ts:36](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L36)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: misc/character/character-controller.ts:36
 
 > `static` **count**: `number` = `0`
 
-Defined in: misc/character/character-controller.ts:35
+Defined in: [misc/character/character-controller.ts:35](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L35)
 
 ## Accessors
 
@@ -50,7 +50,7 @@ Defined in: misc/character/character-controller.ts:35
 
 > **get** **body**(): [`CharacterBody`](../../character-body/classes/CharacterBody.md)
 
-Defined in: misc/character/character-controller.ts:103
+Defined in: [misc/character/character-controller.ts:103](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L103)
 
 ##### Returns
 
@@ -64,7 +64,7 @@ Defined in: misc/character/character-controller.ts:103
 
 > **get** **disposed**(): `boolean`
 
-Defined in: misc/character/character-controller.ts:131
+Defined in: [misc/character/character-controller.ts:131](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L131)
 
 ##### Returns
 
@@ -78,7 +78,7 @@ Defined in: misc/character/character-controller.ts:131
 
 > **get** **grounded**(): `boolean`
 
-Defined in: misc/character/character-controller.ts:107
+Defined in: [misc/character/character-controller.ts:107](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L107)
 
 ##### Returns
 
@@ -92,7 +92,7 @@ Defined in: misc/character/character-controller.ts:107
 
 > **get** **groundedContactCount**(): `number`
 
-Defined in: misc/character/character-controller.ts:111
+Defined in: [misc/character/character-controller.ts:111](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L111)
 
 ##### Returns
 
@@ -106,7 +106,7 @@ Defined in: misc/character/character-controller.ts:111
 
 > **get** **isStopping**(): `boolean`
 
-Defined in: misc/character/character-controller.ts:127
+Defined in: [misc/character/character-controller.ts:127](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L127)
 
 ##### Returns
 
@@ -120,7 +120,7 @@ Defined in: misc/character/character-controller.ts:127
 
 > **get** **jumpState**(): [`CHARACTER_JUMP_STATE`](../../character-controller-config/enumerations/CHARACTER_JUMP_STATE.md)
 
-Defined in: misc/character/character-controller.ts:119
+Defined in: [misc/character/character-controller.ts:119](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L119)
 
 ##### Returns
 
@@ -134,7 +134,7 @@ Defined in: misc/character/character-controller.ts:119
 
 > **get** **locomotionState**(): [`CHARACTER_LOCOMOTION_STATE`](../../character-controller-config/enumerations/CHARACTER_LOCOMOTION_STATE.md)
 
-Defined in: misc/character/character-controller.ts:115
+Defined in: [misc/character/character-controller.ts:115](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L115)
 
 ##### Returns
 
@@ -148,7 +148,7 @@ Defined in: misc/character/character-controller.ts:115
 
 > **get** **movePower**(): `number`
 
-Defined in: misc/character/character-controller.ts:123
+Defined in: [misc/character/character-controller.ts:123](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L123)
 
 ##### Returns
 
@@ -162,7 +162,7 @@ Defined in: misc/character/character-controller.ts:123
 
 > **get** **rigidBody**(): [`RigidBody`](../../../../rigid-body/rigid-body/classes/RigidBody.md)
 
-Defined in: misc/character/character-controller.ts:99
+Defined in: [misc/character/character-controller.ts:99](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L99)
 
 ##### Returns
 
@@ -174,7 +174,7 @@ Defined in: misc/character/character-controller.ts:99
 
 > **addListener**(`listener`): () => `void`
 
-Defined in: misc/character/character-controller.ts:135
+Defined in: [misc/character/character-controller.ts:135](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L135)
 
 #### Parameters
 
@@ -196,7 +196,7 @@ Defined in: misc/character/character-controller.ts:135
 
 > **dispose**(): `void`
 
-Defined in: misc/character/character-controller.ts:349
+Defined in: [misc/character/character-controller.ts:349](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L349)
 
 #### Returns
 
@@ -208,7 +208,7 @@ Defined in: misc/character/character-controller.ts:349
 
 > **getGroundNormalTo**(`normal`): `object`
 
-Defined in: misc/character/character-controller.ts:174
+Defined in: [misc/character/character-controller.ts:174](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L174)
 
 #### Parameters
 
@@ -248,7 +248,7 @@ Defined in: misc/character/character-controller.ts:174
 
 > **getOrientationTo**(`orientation`): `void`
 
-Defined in: misc/character/character-controller.ts:170
+Defined in: [misc/character/character-controller.ts:170](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L170)
 
 #### Parameters
 
@@ -280,7 +280,7 @@ Defined in: misc/character/character-controller.ts:170
 
 > **getPositionTo**(`position`): `object`
 
-Defined in: misc/character/character-controller.ts:162
+Defined in: [misc/character/character-controller.ts:162](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L162)
 
 #### Parameters
 
@@ -320,7 +320,7 @@ Defined in: misc/character/character-controller.ts:162
 
 > **getVelocityTo**(`velocity`): `object`
 
-Defined in: misc/character/character-controller.ts:166
+Defined in: [misc/character/character-controller.ts:166](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L166)
 
 #### Parameters
 
@@ -360,7 +360,7 @@ Defined in: misc/character/character-controller.ts:166
 
 > **jump**(`jumpForce?`): `boolean`
 
-Defined in: misc/character/character-controller.ts:221
+Defined in: [misc/character/character-controller.ts:221](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L221)
 
 #### Parameters
 
@@ -378,7 +378,7 @@ Defined in: misc/character/character-controller.ts:221
 
 > **move**(`power`, `direction`): `void`
 
-Defined in: misc/character/character-controller.ts:182
+Defined in: [misc/character/character-controller.ts:182](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L182)
 
 #### Parameters
 
@@ -410,7 +410,7 @@ Defined in: misc/character/character-controller.ts:182
 
 > **removeListener**(`listener`): `void`
 
-Defined in: misc/character/character-controller.ts:143
+Defined in: [misc/character/character-controller.ts:143](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L143)
 
 #### Parameters
 
@@ -428,7 +428,7 @@ Defined in: misc/character/character-controller.ts:143
 
 > **setTransformTarget**(`target`): `void`
 
-Defined in: misc/character/character-controller.ts:150
+Defined in: [misc/character/character-controller.ts:150](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L150)
 
 #### Parameters
 
@@ -446,7 +446,7 @@ Defined in: misc/character/character-controller.ts:150
 
 > **stop**(): `void`
 
-Defined in: misc/character/character-controller.ts:217
+Defined in: [misc/character/character-controller.ts:217](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L217)
 
 #### Returns
 
@@ -458,7 +458,7 @@ Defined in: misc/character/character-controller.ts:217
 
 > **syncTransformTarget**(): `void`
 
-Defined in: misc/character/character-controller.ts:156
+Defined in: [misc/character/character-controller.ts:156](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L156)
 
 #### Returns
 
@@ -470,7 +470,7 @@ Defined in: misc/character/character-controller.ts:156
 
 > **teleport**(`position`, `orientation?`): `void`
 
-Defined in: misc/character/character-controller.ts:240
+Defined in: [misc/character/character-controller.ts:240](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L240)
 
 #### Parameters
 
@@ -516,7 +516,7 @@ Defined in: misc/character/character-controller.ts:240
 
 > **update**(`dt?`): `void`
 
-Defined in: misc/character/character-controller.ts:285
+Defined in: [misc/character/character-controller.ts:285](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller.ts#L285)
 
 #### Parameters
 

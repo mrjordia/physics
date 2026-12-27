@@ -70,10 +70,32 @@ import { RigidBody } from '@fubojiao/physics/modules/rigid-body/rigid-body';
 import { RigidBodyConfig } from '@fubojiao/physics/modules/rigid-body/rigid-body-config';
 ```
 
+### 目录聚合引用
+
+各目录 barrel 可直接按目录引用：
+
+```ts
+import { RigidBody, RigidBodyConfig } from '@fubojiao/physics/modules/rigid-body';
+import { BvhBroadPhase } from '@fubojiao/physics/modules/broad-phase/bvh-broad-phase';
+import { RevoluteJoint } from '@fubojiao/physics/modules/constraint/joint';
+```
+
 ### 全量 bundle
 
 ```ts
 import { World, Vec3 } from '@fubojiao/physics/bundle';
+```
+
+### 浏览器 CDN 直接引用
+
+```html
+<script src="https://unpkg.com/@fubojiao/physics/dist/bundle/physics.global.js"></script>
+<script>
+  const { World, Vec3 } = Physics;
+
+  const world = new World({ gravity: new Vec3(0, -9.8, 0) });
+  world.step();
+</script>
 ```
 
 ## 快速开始

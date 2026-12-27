@@ -6,7 +6,7 @@
 
 # Interface: ICharacterControllerOptions
 
-Defined in: misc/character/character-controller-config.ts:51
+Defined in: [misc/character/character-controller-config.ts:51](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L51)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: misc/character/character-controller-config.ts:51
 
 > `optional` **angularDamping**: `number`
 
-Defined in: misc/character/character-controller-config.ts:73
+Defined in: [misc/character/character-controller-config.ts:73](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L73)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: misc/character/character-controller-config.ts:73
 
 > `optional` **autoSleep**: `boolean`
 
-Defined in: misc/character/character-controller-config.ts:62
+Defined in: [misc/character/character-controller-config.ts:62](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L62)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: misc/character/character-controller-config.ts:62
 
 > `optional` **capsuleHalfHeight**: `number`
 
-Defined in: misc/character/character-controller-config.ts:56
+Defined in: [misc/character/character-controller-config.ts:56](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L56)
 
 ***
 
@@ -38,7 +38,7 @@ Defined in: misc/character/character-controller-config.ts:56
 
 > `optional` **capsuleRadius**: `number`
 
-Defined in: misc/character/character-controller-config.ts:55
+Defined in: [misc/character/character-controller-config.ts:55](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L55)
 
 ***
 
@@ -46,7 +46,7 @@ Defined in: misc/character/character-controller-config.ts:55
 
 > `optional` **characterOrientation**: `object`
 
-Defined in: misc/character/character-controller-config.ts:54
+Defined in: [misc/character/character-controller-config.ts:54](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L54)
 
 #### w
 
@@ -70,7 +70,7 @@ Defined in: misc/character/character-controller-config.ts:54
 
 > `optional` **characterPosition**: `object`
 
-Defined in: misc/character/character-controller-config.ts:53
+Defined in: [misc/character/character-controller-config.ts:53](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L53)
 
 #### x
 
@@ -90,7 +90,7 @@ Defined in: misc/character/character-controller-config.ts:53
 
 > `optional` **collisionGroup**: `number`
 
-Defined in: misc/character/character-controller-config.ts:60
+Defined in: [misc/character/character-controller-config.ts:60](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L60)
 
 ***
 
@@ -98,7 +98,7 @@ Defined in: misc/character/character-controller-config.ts:60
 
 > `optional` **collisionMask**: `number`
 
-Defined in: misc/character/character-controller-config.ts:61
+Defined in: [misc/character/character-controller-config.ts:61](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L61)
 
 ***
 
@@ -106,7 +106,7 @@ Defined in: misc/character/character-controller-config.ts:61
 
 > `optional` **friction**: `number`
 
-Defined in: misc/character/character-controller-config.ts:58
+Defined in: [misc/character/character-controller-config.ts:58](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L58)
 
 ***
 
@@ -114,7 +114,7 @@ Defined in: misc/character/character-controller-config.ts:58
 
 > `optional` **groundedGraceTime**: `number`
 
-Defined in: misc/character/character-controller-config.ts:76
+Defined in: [misc/character/character-controller-config.ts:76](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L76)
 
 ***
 
@@ -122,7 +122,7 @@ Defined in: misc/character/character-controller-config.ts:76
 
 > `optional` **jumpDelay**: `number`
 
-Defined in: misc/character/character-controller-config.ts:69
+Defined in: [misc/character/character-controller-config.ts:69](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L69)
 
 ***
 
@@ -130,7 +130,7 @@ Defined in: misc/character/character-controller-config.ts:69
 
 > `optional` **jumpForce**: `number`
 
-Defined in: misc/character/character-controller-config.ts:68
+Defined in: [misc/character/character-controller-config.ts:68](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L68)
 
 ***
 
@@ -138,7 +138,7 @@ Defined in: misc/character/character-controller-config.ts:68
 
 > `optional` **jumpHorizontalSpeedRetain**: `number`
 
-Defined in: misc/character/character-controller-config.ts:74
+Defined in: [misc/character/character-controller-config.ts:74](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L74)
 
 ***
 
@@ -146,7 +146,7 @@ Defined in: misc/character/character-controller-config.ts:74
 
 > `optional` **linearDampingJumping**: `number`
 
-Defined in: misc/character/character-controller-config.ts:72
+Defined in: [misc/character/character-controller-config.ts:72](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L72)
 
 ***
 
@@ -154,7 +154,7 @@ Defined in: misc/character/character-controller-config.ts:72
 
 > `optional` **linearDampingMoving**: `number`
 
-Defined in: misc/character/character-controller-config.ts:70
+Defined in: [misc/character/character-controller-config.ts:70](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L70)
 
 ***
 
@@ -162,7 +162,7 @@ Defined in: misc/character/character-controller-config.ts:70
 
 > `optional` **linearDampingStopping**: `number`
 
-Defined in: misc/character/character-controller-config.ts:71
+Defined in: [misc/character/character-controller-config.ts:71](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L71)
 
 ***
 
@@ -170,7 +170,7 @@ Defined in: misc/character/character-controller-config.ts:71
 
 > `optional` **listener**: [`ICharacterControllerListener`](ICharacterControllerListener.md) \| `null`
 
-Defined in: misc/character/character-controller-config.ts:78
+Defined in: [misc/character/character-controller-config.ts:78](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L78)
 
 ***
 
@@ -178,7 +178,7 @@ Defined in: misc/character/character-controller-config.ts:78
 
 > `optional` **mass**: `number`
 
-Defined in: misc/character/character-controller-config.ts:57
+Defined in: [misc/character/character-controller-config.ts:57](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L57)
 
 ***
 
@@ -186,7 +186,7 @@ Defined in: misc/character/character-controller-config.ts:57
 
 > `optional` **maxSlopeAngle**: `number`
 
-Defined in: misc/character/character-controller-config.ts:75
+Defined in: [misc/character/character-controller-config.ts:75](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L75)
 
 ***
 
@@ -194,7 +194,7 @@ Defined in: misc/character/character-controller-config.ts:75
 
 > `optional` **moveSpeed**: `number`
 
-Defined in: misc/character/character-controller-config.ts:63
+Defined in: [misc/character/character-controller-config.ts:63](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L63)
 
 ***
 
@@ -202,7 +202,7 @@ Defined in: misc/character/character-controller-config.ts:63
 
 > `optional` **name**: `string`
 
-Defined in: misc/character/character-controller-config.ts:79
+Defined in: [misc/character/character-controller-config.ts:79](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L79)
 
 ***
 
@@ -210,7 +210,7 @@ Defined in: misc/character/character-controller-config.ts:79
 
 > **physicsWorld**: [`World`](../../../../world/classes/World.md)
 
-Defined in: misc/character/character-controller-config.ts:52
+Defined in: [misc/character/character-controller-config.ts:52](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L52)
 
 ***
 
@@ -218,7 +218,7 @@ Defined in: misc/character/character-controller-config.ts:52
 
 > `optional` **powerThreshold**: `number`
 
-Defined in: misc/character/character-controller-config.ts:65
+Defined in: [misc/character/character-controller-config.ts:65](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L65)
 
 ***
 
@@ -226,7 +226,7 @@ Defined in: misc/character/character-controller-config.ts:65
 
 > `optional` **restitution**: `number`
 
-Defined in: misc/character/character-controller-config.ts:59
+Defined in: [misc/character/character-controller-config.ts:59](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L59)
 
 ***
 
@@ -234,7 +234,7 @@ Defined in: misc/character/character-controller-config.ts:59
 
 > `optional` **rotateSpeed**: `number`
 
-Defined in: misc/character/character-controller-config.ts:64
+Defined in: [misc/character/character-controller-config.ts:64](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L64)
 
 ***
 
@@ -242,7 +242,7 @@ Defined in: misc/character/character-controller-config.ts:64
 
 > `optional` **stopThreshold**: `number`
 
-Defined in: misc/character/character-controller-config.ts:66
+Defined in: [misc/character/character-controller-config.ts:66](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L66)
 
 ***
 
@@ -250,7 +250,7 @@ Defined in: misc/character/character-controller-config.ts:66
 
 > `optional` **transformTarget**: [`ICharacterTransformTarget`](ICharacterTransformTarget.md) \| `null`
 
-Defined in: misc/character/character-controller-config.ts:77
+Defined in: [misc/character/character-controller-config.ts:77](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L77)
 
 ***
 
@@ -258,4 +258,4 @@ Defined in: misc/character/character-controller-config.ts:77
 
 > `optional` **velocityStopFactor**: `number`
 
-Defined in: misc/character/character-controller-config.ts:67
+Defined in: [misc/character/character-controller-config.ts:67](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-controller-config.ts#L67)

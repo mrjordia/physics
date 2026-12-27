@@ -6,7 +6,7 @@
 
 # Class: CharacterBody
 
-Defined in: misc/character/character-body.ts:13
+Defined in: [misc/character/character-body.ts:13](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L13)
 
 ## Constructors
 
@@ -14,7 +14,7 @@ Defined in: misc/character/character-body.ts:13
 
 > **new CharacterBody**(`options`): `CharacterBody`
 
-Defined in: misc/character/character-body.ts:22
+Defined in: [misc/character/character-body.ts:22](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L22)
 
 #### Parameters
 
@@ -32,7 +32,7 @@ Defined in: misc/character/character-body.ts:22
 
 > `readonly` **capsuleGeometry**: [`CapsuleGeometry`](../../../../shape/capsule-geometry/classes/CapsuleGeometry.md)
 
-Defined in: misc/character/character-body.ts:16
+Defined in: [misc/character/character-body.ts:16](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L16)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: misc/character/character-body.ts:16
 
 > `readonly` **capsuleShape**: [`Shape`](../../../../shape/shape/classes/Shape.md)
 
-Defined in: misc/character/character-body.ts:17
+Defined in: [misc/character/character-body.ts:17](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L17)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: misc/character/character-body.ts:17
 
 > `readonly` **rigidBody**: [`RigidBody`](../../../../rigid-body/rigid-body/classes/RigidBody.md)
 
-Defined in: misc/character/character-body.ts:15
+Defined in: [misc/character/character-body.ts:15](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L15)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: misc/character/character-body.ts:15
 
 > `readonly` **world**: [`World`](../../../../world/classes/World.md)
 
-Defined in: misc/character/character-body.ts:14
+Defined in: [misc/character/character-body.ts:14](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L14)
 
 ## Accessors
 
@@ -66,7 +66,7 @@ Defined in: misc/character/character-body.ts:14
 
 > **get** **disposed**(): `boolean`
 
-Defined in: misc/character/character-body.ts:73
+Defined in: [misc/character/character-body.ts:73](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L73)
 
 ##### Returns
 
@@ -78,7 +78,7 @@ Defined in: misc/character/character-body.ts:73
 
 > **dispose**(): `void`
 
-Defined in: misc/character/character-body.ts:121
+Defined in: [misc/character/character-body.ts:121](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L121)
 
 #### Returns
 
@@ -90,7 +90,7 @@ Defined in: misc/character/character-body.ts:121
 
 > **getOrientationTo**(`orientation`): `void`
 
-Defined in: misc/character/character-body.ts:85
+Defined in: [misc/character/character-body.ts:85](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L85)
 
 #### Parameters
 
@@ -122,7 +122,7 @@ Defined in: misc/character/character-body.ts:85
 
 > **getPositionTo**(`position`): `object`
 
-Defined in: misc/character/character-body.ts:77
+Defined in: [misc/character/character-body.ts:77](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L77)
 
 #### Parameters
 
@@ -162,7 +162,7 @@ Defined in: misc/character/character-body.ts:77
 
 > **getVelocityTo**(`velocity`): `object`
 
-Defined in: misc/character/character-body.ts:97
+Defined in: [misc/character/character-body.ts:97](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L97)
 
 #### Parameters
 
@@ -202,7 +202,7 @@ Defined in: misc/character/character-body.ts:97
 
 > **setDamping**(`damping`): `void`
 
-Defined in: misc/character/character-body.ts:105
+Defined in: [misc/character/character-body.ts:105](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L105)
 
 #### Parameters
 
@@ -220,7 +220,7 @@ Defined in: misc/character/character-body.ts:105
 
 > **setFriction**(`friction`): `void`
 
-Defined in: misc/character/character-body.ts:111
+Defined in: [misc/character/character-body.ts:111](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L111)
 
 #### Parameters
 
@@ -238,7 +238,7 @@ Defined in: misc/character/character-body.ts:111
 
 > **setLinearVelocity**(`velocity`): `void`
 
-Defined in: misc/character/character-body.ts:101
+Defined in: [misc/character/character-body.ts:101](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L101)
 
 #### Parameters
 
@@ -266,7 +266,7 @@ Defined in: misc/character/character-body.ts:101
 
 > **setOrientation**(`orientation`): `void`
 
-Defined in: misc/character/character-body.ts:93
+Defined in: [misc/character/character-body.ts:93](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L93)
 
 #### Parameters
 
@@ -298,7 +298,7 @@ Defined in: misc/character/character-body.ts:93
 
 > **setPosition**(`position`): `void`
 
-Defined in: misc/character/character-body.ts:81
+Defined in: [misc/character/character-body.ts:81](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L81)
 
 #### Parameters
 
@@ -326,7 +326,7 @@ Defined in: misc/character/character-body.ts:81
 
 > **wakeUp**(): `void`
 
-Defined in: misc/character/character-body.ts:117
+Defined in: [misc/character/character-body.ts:117](https://github.com/mrjordia/physics/blob/main/src/misc/character/character-body.ts#L117)
 
 #### Returns
 

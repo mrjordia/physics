@@ -43,6 +43,7 @@ module.exports = defineConfig([
       options.absWorkingDir = rootDir;
       options.resolveExtensions = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs'];
       options.mainFields = ['module', 'main'];
+      options.sourcesContent = false;
       return options;
     }
   },
@@ -53,7 +54,6 @@ module.exports = defineConfig([
     splitting: false,
     bundle: true,
     outDir: bundleDistDir,
-    clean: true,
     sourcemap: true,
     entryNames: '[name]',
     outExtension({ format }) {
@@ -62,6 +62,28 @@ module.exports = defineConfig([
     esbuildOptions(options) {
       options.absWorkingDir = rootDir;
       options.resolveExtensions = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs'];
+      options.sourcesContent = false;
+      return options;
+    }
+  },
+  {
+    entry: { physics: fullBundleEntry },
+    format: ['iife'],
+    globalName: 'Physics',
+    dts: false,
+    splitting: false,
+    bundle: true,
+    minify: true,
+    outDir: bundleDistDir,
+    sourcemap: true,
+    entryNames: '[name]',
+    outExtension() {
+      return { js: '.global.js' };
+    },
+    esbuildOptions(options) {
+      options.absWorkingDir = rootDir;
+      options.resolveExtensions = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs'];
+      options.sourcesContent = false;
       return options;
     }
   }

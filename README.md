@@ -1,6 +1,7 @@
 # @fubojiao/physics
 
 基于 Bullet 实现的轻量级 3D TypeScript 物理引擎，零运行时依赖，适用于支持 ES2020 的浏览器、Node.js、小程序等 JavaScript 环境。
+### [网站(www.fubojiao.site)](https://fubojiao.site/)
 
 ## 特性
 

@@ -153,6 +153,20 @@ export default class BoxGeometry extends ConvexGeometry {
 	}
 
 	/**
+	 * 计算局部坐标系下沿指定方向的真实表面支撑顶点（不扣除 gjkMargin）。
+	 * 与 computeLocalSupportingVertex 的差异仅在于使用完整的半尺寸，返回箱体角点本身。
+	 * @param {Vec3} _dir - 采样方向向量（局部坐标系，无需归一化）
+	 * @param {Vec3} _out - 输出参数，存储计算得到的支撑顶点
+	 * @returns {void}
+	 */
+	public computeLocalSupportingVertexExact(_dir: Vec3, _out: Vec3): void {
+		const dir = _dir.elements, out = _out.elements, es = this.size;
+		out[0] = dir[0] > 0 ? es[0] : -es[0];
+		out[1] = dir[1] > 0 ? es[1] : -es[1];
+		out[2] = dir[2] > 0 ? es[2] : -es[2];
+	}
+
+	/**
 	 * 局部坐标系下的射线-立方体相交检测。
 	 * 采用Slab算法实现高精度射线检测，支持处理射线平行于坐标轴的边界情况，
 	 * 计算相交点、法向量和相交比例，过滤起点在立方体内的无效检测。

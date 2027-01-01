@@ -249,11 +249,44 @@ Defined in: [shape/cone-geometry.ts:130](https://github.com/mrjordia/physics/blo
 
 ***
 
+### computeLocalSupportingVertexExact()
+
+> **computeLocalSupportingVertexExact**(`_dir`, `_out`): `void`
+
+Defined in: [shape/cone-geometry.ts:159](https://github.com/mrjordia/physics/blob/main/src/shape/cone-geometry.ts#L159)
+
+计算局部坐标系下沿指定方向的真实表面支撑顶点（不扣除 gjkMargin）。
+方向落在锥角内取锥顶，否则取底面圆周上的对应点。
+
+#### Parameters
+
+##### \_dir
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+采样方向向量（局部坐标系，无需归一化）
+
+##### \_out
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+输出参数，存储计算得到的支撑顶点
+
+#### Returns
+
+`void`
+
+#### Overrides
+
+[`ConvexGeometry`](../../convex-geometry/classes/ConvexGeometry.md).[`computeLocalSupportingVertexExact`](../../convex-geometry/classes/ConvexGeometry.md#computelocalsupportingvertexexact)
+
+***
+
 ### rayCast()
 
 > **rayCast**(`begin`, `end`, `transform`, `hit`): `boolean`
 
-Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L44)
+Defined in: [shape/convex-geometry.ts:57](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L57)
 
 世界坐标系下的射线检测（通用实现，无需子类重写）。
 通用射线检测逻辑，核心步骤：
@@ -298,7 +331,7 @@ Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/physics/bl
 
 > **rayCastLocal**(`beginX`, `beginY`, `beginZ`, `endX`, `endY`, `endZ`, `hit`): `boolean`
 
-Defined in: [shape/cone-geometry.ts:167](https://github.com/mrjordia/physics/blob/main/src/shape/cone-geometry.ts#L167)
+Defined in: [shape/cone-geometry.ts:192](https://github.com/mrjordia/physics/blob/main/src/shape/cone-geometry.ts#L192)
 
 局部坐标系下的射线-锥体相交检测。
 分两步检测射线与锥体的相交：

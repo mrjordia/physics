@@ -35,11 +35,24 @@ export default abstract class ConvexGeometry extends Geometry {
 	 * 计算局部坐标系下沿指定方向的支撑顶点（抽象方法）。
 	 * 支撑顶点是凸几何体在指定方向上的最远顶点，是 GJK/EPA 算法的核心接口，
 	 * 每个具体的凸几何体（如 AABB、球体、胶囊体）都需实现该方法的具体逻辑。
+	 * 注意：该实现为 GJK/EPA 服务，会扣除 gjkMargin（球体/胶囊体则以“核心点 + margin”的形式返回），
+	 * 因此结果位于真实表面内侧；需要真实表面支撑点时使用 computeLocalSupportingVertexExact。
 	 * @param {Vec3} dir - 采样方向向量（局部坐标系，无需归一化）
 	 * @param {Vec3} out - 输出参数，用于存储计算得到的支撑顶点
 	 * @returns {void}
 	 */
 	public abstract computeLocalSupportingVertex(dir: Vec3, out: Vec3): void;
+
+	/**
+	 * 计算局部坐标系下沿指定方向的**真实表面**支撑顶点（抽象方法）。
+	 * 与 computeLocalSupportingVertex 的区别：不扣除 gjkMargin，返回几何体真实表面上的极值点
+	 * （球体/胶囊体的半径部分会被显式加回）。用于地形等需要按真实几何求接触点的场景，
+	 * 避免 gjkMargin 造成固定穿透；GJK/EPA 路径仍使用 computeLocalSupportingVertex。
+	 * @param {Vec3} dir - 采样方向向量（局部坐标系，无需归一化）
+	 * @param {Vec3} out - 输出参数，用于存储计算得到的真实表面支撑顶点
+	 * @returns {void}
+	 */
+	public abstract computeLocalSupportingVertexExact(dir: Vec3, out: Vec3): void;
 
 	public rayCast(begin: Vec3, end: Vec3, transform: Transform, hit: RayCastHit): boolean {
 		if (this._useGjkRayCast) {

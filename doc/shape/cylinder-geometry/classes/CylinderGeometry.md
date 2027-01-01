@@ -227,11 +227,44 @@ Defined in: [shape/cylinder-geometry.ts:103](https://github.com/mrjordia/physics
 
 ***
 
+### computeLocalSupportingVertexExact()
+
+> **computeLocalSupportingVertexExact**(`_dir`, `_out`): `void`
+
+Defined in: [shape/cylinder-geometry.ts:125](https://github.com/mrjordia/physics/blob/main/src/shape/cylinder-geometry.ts#L125)
+
+计算局部坐标系下沿指定方向的真实表面支撑顶点（不扣除 gjkMargin）。
+径向取完整半径、轴向取完整半高度。
+
+#### Parameters
+
+##### \_dir
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+采样方向向量（局部坐标系，无需归一化）
+
+##### \_out
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+输出参数，存储计算得到的支撑顶点
+
+#### Returns
+
+`void`
+
+#### Overrides
+
+[`ConvexGeometry`](../../convex-geometry/classes/ConvexGeometry.md).[`computeLocalSupportingVertexExact`](../../convex-geometry/classes/ConvexGeometry.md#computelocalsupportingvertexexact)
+
+***
+
 ### rayCast()
 
 > **rayCast**(`begin`, `end`, `transform`, `hit`): `boolean`
 
-Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L44)
+Defined in: [shape/convex-geometry.ts:57](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L57)
 
 世界坐标系下的射线检测（通用实现，无需子类重写）。
 通用射线检测逻辑，核心步骤：
@@ -276,7 +309,7 @@ Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/physics/bl
 
 > **rayCastLocal**(`beginX`, `beginY`, `beginZ`, `endX`, `endY`, `endZ`, `hit`): `boolean`
 
-Defined in: [shape/cylinder-geometry.ts:133](https://github.com/mrjordia/physics/blob/main/src/shape/cylinder-geometry.ts#L133)
+Defined in: [shape/cylinder-geometry.ts:154](https://github.com/mrjordia/physics/blob/main/src/shape/cylinder-geometry.ts#L154)
 
 局部坐标系下的射线-圆柱体相交检测。
 分两步检测射线与圆柱体的相交：

@@ -1133,6 +1133,20 @@ export default class RigidBody {
 	}
 
 	/**
+	 * 刷新所有形状的 AABB 并通知宽相位更新代理。
+	 * 用于几何体数据发生变化、但刚体变换不变的情况（例如地形高度被修改）：
+	 * 不重算形状变换，只让每个形状按当前变换重算包围盒（见 Shape.refreshAabb）。
+	 * @returns {void}
+	 */
+	public refreshShapeAabbs(): void {
+		let s = this._shapeList;
+		while (s) {
+			s.refreshAabb();
+			s = s.next;
+		}
+	}
+
+	/**
 	 * 更新所有关联形状的变换和AABB，并通知宽相位检测更新代理位置。
 	 * 1. 计算形状的世界变换（本地变换 × 刚体变换）
 	 * 2. 计算形状的合并AABB（包含上一帧和当前帧的位置）

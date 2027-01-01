@@ -101,6 +101,28 @@ export default class CapsuleGeometry extends ConvexGeometry {
 	}
 
 	/**
+	 * 计算局部坐标系下沿指定方向的真实表面支撑顶点。
+	 * 胶囊体 = 轴线线段 ⊕ 半径球，因此支撑点 = 轴向端点 + normalize(dir) × radius。
+	 * @param {Vec3} dir - 采样方向向量（局部坐标系，无需归一化）
+	 * @param {Vec3} out - 输出参数，存储计算得到的表面支撑顶点
+	 * @returns {void}
+	 */
+	public computeLocalSupportingVertexExact(dir: Vec3, out: Vec3): void {
+		const d = dir.elements, oe = out.elements;
+		const len = Math.sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+		const endY = d[1] > 0 ? this.halfHeight : -this.halfHeight;
+		if (len <= 0) {
+			oe[0] = oe[2] = 0;
+			oe[1] = endY;
+			return;
+		}
+		const s = this.radius / len;
+		oe[0] = d[0] * s;
+		oe[1] = endY + d[1] * s;
+		oe[2] = d[2] * s;
+	}
+
+	/**
 	 * 局部坐标系下的射线-胶囊体相交检测。
 	 * 分两步检测射线与胶囊体的相交：
 	 * 1. 先检测射线与中间圆柱体的相交（XZ平面投影的圆相交 + Y轴范围判断）；

@@ -6,12 +6,18 @@
 
 # Class: TerrainGeometry
 
-Defined in: [shape/terrain-geometry.ts:15](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L15)
+Defined in: [shape/terrain-geometry.ts:30](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L30)
 
 地形几何体类。
 实现基于网格的高度场地形几何体，支持自定义X/Z轴尺寸、分段数和高度数据，
 是物理引擎中用于地面、山坡、不规则地形碰撞检测的核心类。内部以二维网格存储高度数据，
-实现高精度的射线-地形相交检测（逐三角形检测），支持动态更新地形高度并自动更新包围盒。
+实现高精度的射线-地形相交检测（逐三角形检测），支持动态更新地形高度。
+
+地表约定：
+- 每个网格单元沿对角线 v0-v2 拆分为两个三角形，射线检测（rayCastLocal）与表面采样
+  （sampleSurfaceLocal/sampleHeightLocal/sampleNormalLocal）共用同一套剖分，保证物理接触、
+  射线命中、高度查询得到的是同一个表面；
+- 地形是单值高度场，表面法线恒朝 +Y（无悬垂），且不支持旋转/缩放（刚体与形状层均会拒绝）。
 
 ## Extends
 
@@ -23,7 +29,7 @@ Defined in: [shape/terrain-geometry.ts:15](https://github.com/mrjordia/physics/b
 
 > **new TerrainGeometry**(`xSize`, `zSize`, `xSegments`, `zSegments`, `heights`): `TerrainGeometry`
 
-Defined in: [shape/terrain-geometry.ts:72](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L72)
+Defined in: [shape/terrain-geometry.ts:105](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L105)
 
 构造函数：创建地形几何体实例。
 核心逻辑：
@@ -92,7 +98,7 @@ Defined in: [shape/geometry.ts:26](https://github.com/mrjordia/physics/blob/main
 
 > **heights**: `Float64Array`
 
-Defined in: [shape/terrain-geometry.ts:45](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L45)
+Defined in: [shape/terrain-geometry.ts:60](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L60)
 
 地形高度数据数组（Float64Array）。
 存储地形网格每个顶点的高度值，索引计算规则：index = x*(zSegments+1) + z，
@@ -114,28 +120,6 @@ Defined in: [shape/geometry.ts:24](https://github.com/mrjordia/physics/blob/main
 #### Inherited from
 
 [`Geometry`](../../geometry/classes/Geometry.md).[`inertiaCoeff`](../../geometry/classes/Geometry.md#inertiacoeff)
-
-***
-
-### maxHeight
-
-> **maxHeight**: `number`
-
-Defined in: [shape/terrain-geometry.ts:57](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L57)
-
-地形最大高度值。
-从高度数据中计算出的最大高度，由_calcMinMaxHeight()方法更新
-
-***
-
-### minHeight
-
-> **minHeight**: `number`
-
-Defined in: [shape/terrain-geometry.ts:51](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L51)
-
-地形最小高度值。
-从高度数据中计算出的最小高度，由_calcMinMaxHeight()方法更新
 
 ***
 
@@ -171,7 +155,7 @@ Defined in: [shape/geometry.ts:17](https://github.com/mrjordia/physics/blob/main
 
 > **xSegments**: `number`
 
-Defined in: [shape/terrain-geometry.ts:32](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L32)
+Defined in: [shape/terrain-geometry.ts:47](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L47)
 
 X轴方向的分段数。
 将X轴总尺寸划分为xSegments个等分，每个分段宽度 = xSize/xSegments
@@ -182,7 +166,7 @@ X轴方向的分段数。
 
 > **xSize**: `number`
 
-Defined in: [shape/terrain-geometry.ts:20](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L20)
+Defined in: [shape/terrain-geometry.ts:35](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L35)
 
 地形X轴总尺寸（宽度）。
 地形在X轴方向的总长度，地形范围为 [-xSize/2, xSize/2]
@@ -193,7 +177,7 @@ Defined in: [shape/terrain-geometry.ts:20](https://github.com/mrjordia/physics/b
 
 > **zSegments**: `number`
 
-Defined in: [shape/terrain-geometry.ts:38](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L38)
+Defined in: [shape/terrain-geometry.ts:53](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L53)
 
 Z轴方向的分段数。
 将Z轴总尺寸划分为zSegments个等分，每个分段长度 = zSize/zSegments
@@ -204,24 +188,91 @@ Z轴方向的分段数。
 
 > **zSize**: `number`
 
-Defined in: [shape/terrain-geometry.ts:26](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L26)
+Defined in: [shape/terrain-geometry.ts:41](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L41)
 
 地形Z轴总尺寸（长度）。
 地形在Z轴方向的总长度，地形范围为 [-zSize/2, zSize/2]
 
+## Accessors
+
+### boundsDirty
+
+#### Get Signature
+
+> **get** **boundsDirty**(): `boolean`
+
+Defined in: [shape/terrain-geometry.ts:610](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L610)
+
+高度数据是否发生变更、且尚未同步到碰撞包围盒。
+World 在步进前检查该标记，重算地形形状的 AABB 并唤醒与之接触的刚体。
+
+##### Returns
+
+`boolean`
+
+***
+
+### maxHeight
+
+#### Get Signature
+
+> **get** **maxHeight**(): `number`
+
+Defined in: [shape/terrain-geometry.ts:87](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L87)
+
+地形最大高度值（只读）。
+从高度数据中计算出的最大高度；高度变更后首次访问时会自动重算缓存。
+
+##### Returns
+
+`number`
+
+***
+
+### minHeight
+
+#### Get Signature
+
+> **get** **minHeight**(): `number`
+
+Defined in: [shape/terrain-geometry.ts:78](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L78)
+
+地形最小高度值（只读）。
+从高度数据中计算出的最小高度；高度变更后首次访问时会自动重算缓存。
+
+##### Returns
+
+`number`
+
 ## Methods
+
+### clearBoundsDirty()
+
+> **clearBoundsDirty**(): `void`
+
+Defined in: [shape/terrain-geometry.ts:629](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L629)
+
+清空包围盒脏标记（由 Shape/World 在重算 AABB 后调用）。
+
+#### Returns
+
+`void`
+
+***
 
 ### computeAabb()
 
 > **computeAabb**(`_aabb`, `_tf`): `void`
 
-Defined in: [shape/terrain-geometry.ts:155](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L155)
+Defined in: [shape/terrain-geometry.ts:194](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L194)
 
 计算地形在指定变换下的世界坐标系AABB。
 核心逻辑：
 1. X/Z轴范围基于地形尺寸和变换矩阵平移分量计算；
 2. Y轴范围基于地形最小/最大高度和变换矩阵平移分量计算；
 3. 将计算结果同步到aabbComputed属性。
+注意：高度场只支持平移，变换矩阵的旋转/缩放分量会被忽略
+（刚体层禁止地形旋转，形状层 setLocalTransform 也会拒绝地形旋转/缩放）。
 
 #### Parameters
 
@@ -235,7 +286,7 @@ Defined in: [shape/terrain-geometry.ts:155](https://github.com/mrjordia/physics/
 
 [`Transform`](../../../common/transform/classes/Transform.md)
 
-地形的变换矩阵（主要使用平移分量）
+地形的变换矩阵（仅使用平移分量）
 
 #### Returns
 
@@ -251,11 +302,10 @@ Defined in: [shape/terrain-geometry.ts:155](https://github.com/mrjordia/physics/
 
 > **getHeight**(`x`, `z`): `number`
 
-Defined in: [shape/terrain-geometry.ts:421](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L421)
+Defined in: [shape/terrain-geometry.ts:640](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L640)
 
 获取地形指定网格顶点的高度。
-安全获取高度数据，索引超出范围时返回0而非抛出异常，
-适用于外部查询地形高度的场景。
+索引越界时按边界索引收敛（与 sampleSurfaceLocal 的边界行为一致），不会抛异常。
 
 #### Parameters
 
@@ -275,7 +325,23 @@ Z轴网格索引（0~zSegments）
 
 `number`
 
-对应网格顶点的高度值（索引越界返回0）
+对应网格顶点的高度值
+
+***
+
+### markHeightChanged()
+
+> **markHeightChanged**(): `void`
+
+Defined in: [shape/terrain-geometry.ts:620](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L620)
+
+手动标记高度数据已变更。
+直接改写 heights 数组（绕过 updateHeight）后调用，使 min/max 缓存失效，
+并在下一次物理步进时刷新碰撞包围盒。
+
+#### Returns
+
+`void`
 
 ***
 
@@ -334,14 +400,17 @@ Defined in: [shape/geometry.ts:86](https://github.com/mrjordia/physics/blob/main
 
 > **rayCastLocal**(`beginX`, `beginY`, `beginZ`, `endX`, `endY`, `endZ`, `hit`): `boolean`
 
-Defined in: [shape/terrain-geometry.ts:198](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L198)
+Defined in: [shape/terrain-geometry.ts:240](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L240)
 
 局部坐标系下的射线-地形相交检测。
 核心逻辑：
-1. 快速剔除：射线方向与地形高度范围无交集、射线过短、射线完全在地形外时直接返回false；
-2. 网格遍历：将地形网格拆分为三角形，逐三角形检测射线相交；
-3. 结果筛选：记录最近的相交点，计算相交点坐标和法向量；
-4. 填充结果：将相交信息写入hit对象并返回true。
+1. 快速剔除：射线沿Y方向与地形高度范围无交集的直接返回false；
+2. 线段裁剪：把射线参数区间裁剪到地形包围盒（X/Z 范围 + 高度范围）内，
+   再由裁剪后的线段换算出需要遍历的网格区间（避免遍历整个网格，
+   也修正了“两端点都在范围外但线段穿过地形”的漏检）；
+3. 网格遍历：将网格单元拆分为两个三角形（对角线 v0-v2），逐三角形检测相交；
+4. 结果筛选：记录最近命中，输出命中点、朝上的表面法线与参数比例。
+说明：法线恒朝 +Y（高度场无悬垂），与其它几何体“外法线”的语义一致。
 
 #### Parameters
 
@@ -399,17 +468,128 @@ Defined in: [shape/terrain-geometry.ts:198](https://github.com/mrjordia/physics/
 
 ***
 
+### sampleHeightLocal()
+
+> **sampleHeightLocal**(`localX`, `localZ`): `number`
+
+Defined in: [shape/terrain-geometry.ts:546](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L546)
+
+采样地形表面高度（局部坐标系）。
+等价于 sampleSurfaceLocal(localX, localZ, null)，仅返回高度。
+
+#### Parameters
+
+##### localX
+
+`number`
+
+地形局部坐标 X
+
+##### localZ
+
+`number`
+
+地形局部坐标 Z
+
+#### Returns
+
+`number`
+
+该位置的地形表面高度（局部 Y）
+
+***
+
+### sampleNormalLocal()
+
+> **sampleNormalLocal**(`localX`, `localZ`, `out`): `Float64Array`
+
+Defined in: [shape/terrain-geometry.ts:558](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L558)
+
+采样地形表面法线（局部坐标系）。
+地形不支持旋转，因此局部法线与世界法线一致；返回值恒为单位向量且朝 +Y。
+
+#### Parameters
+
+##### localX
+
+`number`
+
+地形局部坐标 X
+
+##### localZ
+
+`number`
+
+地形局部坐标 Z
+
+##### out
+
+`Float64Array`
+
+输出参数（长度至少 3）
+
+#### Returns
+
+`Float64Array`
+
+归一化后的法线（即 out）
+
+***
+
+### sampleSurfaceLocal()
+
+> **sampleSurfaceLocal**(`localX`, `localZ`, `outNormal?`): `number`
+
+Defined in: [shape/terrain-geometry.ts:500](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L500)
+
+采样地形表面（局部坐标系）。
+核心逻辑：
+1. 将局部坐标换算为网格浮点索引（越界按边界值收敛）；
+2. 判断落在单元的哪个三角形内（对角线 v0-v2 剖分，与 rayCastLocal 完全一致）；
+3. 按该三角形所在平面插值出高度；若传入 outNormal，同时输出该平面的单位法线（恒朝 +Y）。
+说明：射线检测与物理接触采样共用本方法，保证两者描述的是同一个表面
+（旧实现用双线性插值，与三角化射线表面在鞍点单元上最大可差半个高度差）。
+
+#### Parameters
+
+##### localX
+
+`number`
+
+地形局部坐标 X
+
+##### localZ
+
+`number`
+
+地形局部坐标 Z
+
+##### outNormal?
+
+可选输出参数，接收单位法线（长度至少 3）
+
+`Float64Array`\<`ArrayBufferLike`\> | `null`
+
+#### Returns
+
+`number`
+
+该位置的地形表面高度（局部 Y）
+
+***
+
 ### updateHeight()
 
 > **updateHeight**(`x`, `z`, `height`): `void`
 
-Defined in: [shape/terrain-geometry.ts:404](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L404)
+Defined in: [shape/terrain-geometry.ts:594](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L594)
 
 更新地形指定网格顶点的高度。
 核心逻辑：
-1. 验证网格索引合法性，超出范围抛出异常；
-2. 更新高度数据数组对应位置的值；
-3. 重新计算地形最小/最大高度（保证AABB准确性）。
+1. 校验网格索引合法性与高度值的有限性，非法时抛出异常；
+2. 写入高度数据；
+3. 只置脏标记：minHeight/maxHeight 在下次读取时按需重算，碰撞包围盒在下一次物理步进时由
+   World 统一刷新（见 boundsDirty），因此单点更新是 O(1)，批量改高度也不会退化成 O(N²)。
 
 #### Parameters
 
@@ -429,11 +609,15 @@ Z轴网格索引（0~zSegments）
 
 `number`
 
-新高度值
+新高度值（必须为有限数值）
 
 #### Returns
 
 `void`
+
+#### Throws
+
+网格索引越界，或 height 不是有限数值
 
 ***
 
@@ -441,7 +625,7 @@ Z轴网格索引（0~zSegments）
 
 > **updateMass**(): `void`
 
-Defined in: [shape/terrain-geometry.ts:140](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L140)
+Defined in: [shape/terrain-geometry.ts:177](https://github.com/mrjordia/physics/blob/main/src/shape/terrain-geometry.ts#L177)
 
 更新地形的物理质量属性。
 地形作为静态几何体，体积和转动惯量系数均设为0，

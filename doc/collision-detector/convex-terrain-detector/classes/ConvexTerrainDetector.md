@@ -6,15 +6,18 @@
 
 # Class: ConvexTerrainDetector
 
-Defined in: [collision-detector/convex-terrain-detector.ts:22](https://github.com/mrjordia/physics/blob/main/src/collision-detector/convex-terrain-detector.ts#L22)
+Defined in: [collision-detector/convex-terrain-detector.ts:57](https://github.com/mrjordia/physics/blob/main/src/collision-detector/convex-terrain-detector.ts#L57)
 
 凸几何体-地形碰撞检测器类。
-专用于检测凸几何体（球体、胶囊体、通用凸体）与地形（TerrainGeometry）之间碰撞的检测器；
-核心特性：
-1. 针对不同凸几何体类型（球体/胶囊体/通用凸体）提供专属检测逻辑，提升检测精度和性能；
-2. 支持分层检测模式（convexTerrainLayered），结合稳定点和采样点优化碰撞稳定性；
-3. 地形高度和法线通过双线性插值计算，保证检测结果的平滑性；
-支持通过swapped参数交换检测对象顺序（地形-凸几何体）。
+检测凸几何体（球体、胶囊体、通用凸体）与高度场地形（TerrainGeometry）之间的碰撞；
+
+核心约定（地形表面定义参见 [TerrainGeometry](../../../shape/terrain-geometry/classes/TerrainGeometry.md)）：
+1. 高度与法线一律通过 TerrainGeometry.sampleSurfaceLocal 采样，与射线检测共用同一套三角剖分；
+2. 支撑点取几何体真实表面（computeLocalSupportingVertexExact），不扣除 gjkMargin，避免固定穿透；
+3. 穿透深度沿地形法线方向计算，不是竖直方向，避免斜坡上陷入与接触抖动；
+4. 接触点严格满足 pos2 = pos1 + normal × depth，与 Manifold.updateDepthsAndPositions 的复算结果一致；
+5. 每对接触最多输出 SETTING_MAX_MANIFOLD_POINTS 个接触点（最深点 + 最大分散度选点），
+   每个接触点带稳定 id，供接触流形按 id 继承冲量（热启动）。
 
 ## Extends
 
@@ -26,7 +29,7 @@ Defined in: [collision-detector/convex-terrain-detector.ts:22](https://github.co
 
 > **new ConvexTerrainDetector**(`swapped`): `ConvexTerrainDetector`
 
-Defined in: [collision-detector/convex-terrain-detector.ts:60](https://github.com/mrjordia/physics/blob/main/src/collision-detector/convex-terrain-detector.ts#L60)
+Defined in: [collision-detector/convex-terrain-detector.ts:87](https://github.com/mrjordia/physics/blob/main/src/collision-detector/convex-terrain-detector.ts#L87)
 
 凸几何体-地形检测器构造函数。
 初始化父类Detector，传入swapped标记，适配不同的检测对象顺序。
@@ -48,26 +51,6 @@ Defined in: [collision-detector/convex-terrain-detector.ts:60](https://github.co
 [`Detector`](../../detector/classes/Detector.md).[`constructor`](../../detector/classes/Detector.md#constructor)
 
 ## Properties
-
-### convexTerrainLayered
-
-> **convexTerrainLayered**: `boolean` = `true`
-
-Defined in: [collision-detector/convex-terrain-detector.ts:53](https://github.com/mrjordia/physics/blob/main/src/collision-detector/convex-terrain-detector.ts#L53)
-
-是否启用分层检测模式（true=分层检测，false=通用凸体检测）
-
-***
-
-### stabilizeRadiusRatio
-
-> **stabilizeRadiusRatio**: `number` = `0.7`
-
-Defined in: [collision-detector/convex-terrain-detector.ts:51](https://github.com/mrjordia/physics/blob/main/src/collision-detector/convex-terrain-detector.ts#L51)
-
-稳定点半径比例系数，用于计算稳定采样点的位置
-
-***
 
 ### swapped
 

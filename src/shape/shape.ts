@@ -8,6 +8,7 @@ import ContactCallback from "../common/contact-callback";
 import RigidBody from "../rigid-body/rigid-body";
 import PhysicsProxy from "../broad-phase/physics-proxy";
 import { Nullable } from "../common/nullable";
+import { GEOMETRY_TYPE } from "../constant";
 
 /**
  * 物理形状核心类。
@@ -81,6 +82,10 @@ export default class Shape {
      * @param {Transform} transform - 新的本地变换
      */
     public setLocalTransform(transform: Transform): void {
+        if (this.geometry.type === GEOMETRY_TYPE.TERRAIN && !Method.isIdentityRotation(transform.elements)) {
+            // 高度场只有平移是有效的：旋转/缩放会被 AABB 与碰撞检测静默忽略，这里直接拒绝
+            throw new Error('Terrain shape does not support rotation or scale.');
+        }
         Method.copyElements(transform.elements, this.localTransform.elements);
         if (this.rigidBody) {
             const _this = this.rigidBody;
@@ -231,6 +236,21 @@ export default class Shape {
                 }
                 s = n!;
             }
+        }
+    }
+
+    /**
+     * 强制刷新形状的 AABB 并通知宽相位更新代理。
+     * 用于几何体数据发生变化、但形状变换不变的情况（例如地形高度被修改）：
+     * 按当前变换重算 AABB（不与上一帧合并），位移置零后交给宽相位更新代理。
+     * @returns {void}
+     */
+    public refreshAabb(): void {
+        this.geometry.computeAabb(this.aabb, this.transform);
+        if (this.proxy && this.rigidBody && this.rigidBody.world) {
+            const displacement = this.displacement.elements;
+            displacement[0] = 0; displacement[1] = 0; displacement[2] = 0;
+            this.rigidBody.world.broadPhase.moveProxy(this.proxy, this.aabb, this.displacement);
         }
     }
 }

@@ -9,6 +9,18 @@ import Detector from './detector';
 import ConvexTerrainDetector from './convex-terrain-detector';
 
 /**
+ * 空检测器类。
+ * 永不产生接触点，用于物理上不可能发生碰撞的几何组合
+ * （目前只有地形-地形：地形刚体恒为 STATIC，正常流程下会被 ContactManager.shouldCollide 过滤掉，
+ *  这里提供显式实例，避免未来放开限制时取到 undefined）。
+ */
+class NoCollisionDetector extends Detector {
+    protected detectImpl(): void {
+        // 不产生任何接触点
+    }
+}
+
+/**
  * 碰撞检测器矩阵类。
  * 物理引擎的碰撞检测器映射矩阵，核心作用是根据两个几何形状的类型（GEOMETRY_TYPE），
  * 快速匹配对应的专用碰撞检测器（Detector），避免运行时动态判断类型，提升检测效率；
@@ -45,7 +57,11 @@ export default class CollisionMatrix {
         // 转换几何类型枚举值为矩阵索引（修正NULL类型偏移）
         let t1 = geomType1 - GEOMETRY_TYPE.NULL - 1;
         let t2 = geomType2 - GEOMETRY_TYPE.NULL - 1;
-        return this.detectors[t1][t2];
+        const detector = this.detectors[t1][t2];
+        if (!detector) {
+            throw new Error(`CollisionMatrix: no detector for geometry pair (${geomType1}, ${geomType2}).`);
+        }
+        return detector;
     }
 
     /**
@@ -141,6 +157,7 @@ export default class CollisionMatrix {
         detectors[6][3] = new ConvexTerrainDetector(true);  // 地形-通用凸形2（已交换）
         detectors[6][4] = new ConvexTerrainDetector(true);  // 地形-胶囊体（已交换）
         detectors[6][5] = new ConvexTerrainDetector(true);  // 地形-通用凸形3（已交换）
+        detectors[6][6] = new NoCollisionDetector(false);   // 地形-地形（不产生接触）
     }
 }
 

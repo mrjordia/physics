@@ -331,6 +331,20 @@ export default class Method {
 	}
 
 	/**
+	 * 判断变换矩阵的旋转/缩放分量是否为单位矩阵。
+	 * 变换矩阵布局：元素[0..2]为平移，元素[3..11]为行优先的 3x3 旋转（或旋转+缩放）矩阵。
+	 * 用于校验不支持旋转/缩放的几何体（如高度场地形）。
+	 * @param {Float64Array} transform - 变换矩阵（至少 12 个元素）
+	 * @param {number} [epsilon=1e-6] - 判定容差
+	 * @returns {boolean} 旋转/缩放分量为单位矩阵时返回 true
+	 */
+	public static isIdentityRotation(transform: Float64Array, epsilon = 1e-6): boolean {
+		return Math.abs(transform[3] - 1) < epsilon && Math.abs(transform[4]) < epsilon && Math.abs(transform[5]) < epsilon &&
+			Math.abs(transform[6]) < epsilon && Math.abs(transform[7] - 1) < epsilon && Math.abs(transform[8]) < epsilon &&
+			Math.abs(transform[9]) < epsilon && Math.abs(transform[10]) < epsilon && Math.abs(transform[11] - 1) < epsilon;
+	}
+
+	/**
 	 * 对三维向量执行逆旋转变换。
 	 * 核心逻辑：通过旋转矩阵的转置（逆）对向量执行旋转变换，适配局部→世界空间的逆旋转。
 	 * @param {Float64Array} _v - 输入/输出向量数组（直接修改原数组），结构[x,y,z]

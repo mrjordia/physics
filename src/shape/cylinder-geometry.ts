@@ -116,6 +116,27 @@ export default class CylinderGeometry extends ConvexGeometry {
 	}
 
 	/**
+	 * 计算局部坐标系下沿指定方向的真实表面支撑顶点（不扣除 gjkMargin）。
+	 * 径向取完整半径、轴向取完整半高度。
+	 * @param {Vec3} _dir - 采样方向向量（局部坐标系，无需归一化）
+	 * @param {Vec3} _out - 输出参数，存储计算得到的支撑顶点
+	 * @returns {void}
+	 */
+	public computeLocalSupportingVertexExact(_dir: Vec3, _out: Vec3): void {
+		const dir = _dir.elements, out = _out.elements;
+		const rx = dir[0], rz = dir[2];
+		const len = Math.sqrt(rx * rx + rz * rz);
+		if (len > 0) {
+			const s = this.radius / len;
+			out[0] = rx * s;
+			out[2] = rz * s;
+		} else {
+			out[0] = out[2] = 0;
+		}
+		out[1] = dir[1] > 0 ? this.halfHeight : -this.halfHeight;
+	}
+
+	/**
 	 * 局部坐标系下的射线-圆柱体相交检测。
 	 * 分两步检测射线与圆柱体的相交：
 	 * 1. 先检测射线是否在圆柱体的Y轴高度范围内；

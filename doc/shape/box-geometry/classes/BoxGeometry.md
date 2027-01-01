@@ -252,6 +252,8 @@ Defined in: [shape/box-geometry.ts:143](https://github.com/mrjordia/physics/blob
 计算局部坐标系下沿指定方向的支撑顶点（抽象方法）。
 支撑顶点是凸几何体在指定方向上的最远顶点，是 GJK/EPA 算法的核心接口，
 每个具体的凸几何体（如 AABB、球体、胶囊体）都需实现该方法的具体逻辑。
+注意：该实现为 GJK/EPA 服务，会扣除 gjkMargin（球体/胶囊体则以“核心点 + margin”的形式返回），
+因此结果位于真实表面内侧；需要真实表面支撑点时使用 computeLocalSupportingVertexExact。
 
 #### Parameters
 
@@ -270,6 +272,39 @@ Defined in: [shape/box-geometry.ts:143](https://github.com/mrjordia/physics/blob
 #### Overrides
 
 [`ConvexGeometry`](../../convex-geometry/classes/ConvexGeometry.md).[`computeLocalSupportingVertex`](../../convex-geometry/classes/ConvexGeometry.md#computelocalsupportingvertex)
+
+***
+
+### computeLocalSupportingVertexExact()
+
+> **computeLocalSupportingVertexExact**(`_dir`, `_out`): `void`
+
+Defined in: [shape/box-geometry.ts:162](https://github.com/mrjordia/physics/blob/main/src/shape/box-geometry.ts#L162)
+
+计算局部坐标系下沿指定方向的真实表面支撑顶点（不扣除 gjkMargin）。
+与 computeLocalSupportingVertex 的差异仅在于使用完整的半尺寸，返回箱体角点本身。
+
+#### Parameters
+
+##### \_dir
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+采样方向向量（局部坐标系，无需归一化）
+
+##### \_out
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+输出参数，存储计算得到的支撑顶点
+
+#### Returns
+
+`void`
+
+#### Overrides
+
+[`ConvexGeometry`](../../convex-geometry/classes/ConvexGeometry.md).[`computeLocalSupportingVertexExact`](../../convex-geometry/classes/ConvexGeometry.md#computelocalsupportingvertexexact)
 
 ***
 
@@ -330,7 +365,7 @@ Z轴半尺寸输出字段
 
 > **rayCast**(`begin`, `end`, `transform`, `hit`): `boolean`
 
-Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L44)
+Defined in: [shape/convex-geometry.ts:57](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L57)
 
 世界坐标系下的射线检测（通用实现，无需子类重写）。
 通用射线检测逻辑，核心步骤：
@@ -375,7 +410,7 @@ Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/physics/bl
 
 > **rayCastLocal**(`beginX`, `beginY`, `beginZ`, `endX`, `endY`, `endZ`, `hit`): `boolean`
 
-Defined in: [shape/box-geometry.ts:168](https://github.com/mrjordia/physics/blob/main/src/shape/box-geometry.ts#L168)
+Defined in: [shape/box-geometry.ts:182](https://github.com/mrjordia/physics/blob/main/src/shape/box-geometry.ts#L182)
 
 局部坐标系下的射线-立方体相交检测。
 采用Slab算法实现高精度射线检测，支持处理射线平行于坐标轴的边界情况，

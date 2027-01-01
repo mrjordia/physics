@@ -148,7 +148,7 @@ Defined in: [shape/geometry.ts:17](https://github.com/mrjordia/physics/blob/main
 
 > **computeAabb**(`aabb`, `tf`): `void`
 
-Defined in: [shape/convex-sweep-geometry.ts:83](https://github.com/mrjordia/physics/blob/main/src/shape/convex-sweep-geometry.ts#L83)
+Defined in: [shape/convex-sweep-geometry.ts:99](https://github.com/mrjordia/physics/blob/main/src/shape/convex-sweep-geometry.ts#L99)
 
 计算几何体在指定变换下的AABB包围盒。
 抽象方法，子类需实现以适配不同几何体的AABB计算逻辑：
@@ -216,6 +216,39 @@ Defined in: [shape/convex-sweep-geometry.ts:74](https://github.com/mrjordia/phys
 
 ***
 
+### computeLocalSupportingVertexExact()
+
+> **computeLocalSupportingVertexExact**(`_dir`, `_out`): `void`
+
+Defined in: [shape/convex-sweep-geometry.ts:90](https://github.com/mrjordia/physics/blob/main/src/shape/convex-sweep-geometry.ts#L90)
+
+计算局部坐标系下沿指定方向的扫掠真实表面支撑顶点。
+与 computeLocalSupportingVertex 逻辑相同，但目标几何体使用真实表面支撑点（不扣除 gjkMargin）。
+
+#### Parameters
+
+##### \_dir
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+采样方向向量（局部坐标系，无需归一化）
+
+##### \_out
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+输出参数，存储计算得到的扫掠支撑顶点
+
+#### Returns
+
+`void`
+
+#### Overrides
+
+[`ConvexGeometry`](../../convex-geometry/classes/ConvexGeometry.md).[`computeLocalSupportingVertexExact`](../../convex-geometry/classes/ConvexGeometry.md#computelocalsupportingvertexexact)
+
+***
+
 ### init()
 
 > **init**(`c`, `_transform`, `_translation`): `void`
@@ -258,7 +291,7 @@ Defined in: [shape/convex-sweep-geometry.ts:50](https://github.com/mrjordia/phys
 
 > **rayCast**(`begin`, `end`, `transform`, `hit`): `boolean`
 
-Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L44)
+Defined in: [shape/convex-geometry.ts:57](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L57)
 
 世界坐标系下的射线检测（通用实现，无需子类重写）。
 通用射线检测逻辑，核心步骤：
@@ -369,7 +402,7 @@ Defined in: [shape/geometry.ts:69](https://github.com/mrjordia/physics/blob/main
 
 > **updateMass**(): `void`
 
-Defined in: [shape/convex-sweep-geometry.ts:86](https://github.com/mrjordia/physics/blob/main/src/shape/convex-sweep-geometry.ts#L86)
+Defined in: [shape/convex-sweep-geometry.ts:102](https://github.com/mrjordia/physics/blob/main/src/shape/convex-sweep-geometry.ts#L102)
 
 更新几何体的质量相关数据。
 抽象方法，子类需实现以计算当前几何体的体积和惯性张量系数：

@@ -80,6 +80,22 @@ export default class ConvexSweepGeometry extends ConvexGeometry {
 		}
 	}
 
+	/**
+	 * 计算局部坐标系下沿指定方向的扫掠真实表面支撑顶点。
+	 * 与 computeLocalSupportingVertex 逻辑相同，但目标几何体使用真实表面支撑点（不扣除 gjkMargin）。
+	 * @param {Vec3} _dir - 采样方向向量（局部坐标系，无需归一化）
+	 * @param {Vec3} _out - 输出参数，存储计算得到的扫掠支撑顶点
+	 * @returns {void}
+	 */
+	public computeLocalSupportingVertexExact(_dir: Vec3, _out: Vec3): void {
+		this.c!.computeLocalSupportingVertexExact(_dir, _out);
+		const dir = _dir.elements, out = _out.elements;
+		const v = this.localTranslation!.elements;
+		if (dir[0] * v[0] + dir[1] * v[1] + dir[2] * v[2] > 0) {
+			out[0] += v[0]; out[1] += v[1]; out[2] += v[2];
+		}
+	}
+
 	public computeAabb(aabb: Aabb, tf: Transform): void {
 	}
 

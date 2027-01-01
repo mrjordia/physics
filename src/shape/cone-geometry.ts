@@ -150,6 +150,31 @@ export default class ConeGeometry extends ConvexGeometry {
 	}
 
 	/**
+	 * 计算局部坐标系下沿指定方向的真实表面支撑顶点（不扣除 gjkMargin）。
+	 * 方向落在锥角内取锥顶，否则取底面圆周上的对应点。
+	 * @param {Vec3} _dir - 采样方向向量（局部坐标系，无需归一化）
+	 * @param {Vec3} _out - 输出参数，存储计算得到的支撑顶点
+	 * @returns {void}
+	 */
+	public computeLocalSupportingVertexExact(_dir: Vec3, _out: Vec3): void {
+		const dir = _dir.elements, out = _out.elements;
+		const dx = dir[0], dy = dir[1], dz = dir[2];
+		if (dy > 0 && dy * dy > this.sinTheta * this.sinTheta * (dx * dx + dy * dy + dz * dz)) {
+			out[0] = 0; out[1] = this.halfHeight; out[2] = 0;
+			return;
+		}
+		const len = Math.sqrt(dx * dx + dz * dz);
+		if (len > 0) {
+			const s = this.radius / len;
+			out[0] = dx * s;
+			out[2] = dz * s;
+		} else {
+			out[0] = out[2] = 0;
+		}
+		out[1] = -this.halfHeight;
+	}
+
+	/**
 	 * 局部坐标系下的射线-锥体相交检测。
 	 * 分两步检测射线与锥体的相交：
 	 * 1. 先检测射线是否在锥体的Y轴高度范围内；

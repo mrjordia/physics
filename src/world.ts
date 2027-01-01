@@ -4,7 +4,7 @@ import RayCastWrapper from "./common/ray-cast-wrapper";
 import ConvexCastWrapper from "./common/convex-cast-wrapper";
 import AabbTestWrapper from "./common/aabb-test-wrapper";
 import Island from "./common/island";
-import { BROAD_PHASE_TYPE, CONSTANT, RIGID_BODY_TYPE, SIMULATE_STATE } from "./constant";
+import { BROAD_PHASE_TYPE, CONSTANT, GEOMETRY_TYPE, RIGID_BODY_TYPE, SIMULATE_STATE } from "./constant";
 import TimeStep from "./common/time-step";
 import InfoDisplay from "./common/info-display";
 import BvhBroadPhase from "./broad-phase/bvh-broad-phase/bvh-broad-phase";
@@ -20,6 +20,8 @@ import Aabb from "./common/aabb";
 import AabbTestCallback from "./common/aabb-test-callback";
 import ConstraintSolver from "./constraint/solver/constraint-solver";
 import { Nullable } from "./common/nullable";
+import type Shape from "./shape/shape";
+import type TerrainGeometry from "./shape/terrain-geometry";
 
 /**
  * 模拟动画控制器接口。
@@ -173,8 +175,9 @@ class World {
      * 核心流程：
      * 1. 执行前置回调 → 记录性能时间戳；
      * 2. 更新时间步参数（dt变化时同步dtRatio/invDt）；
-     * 3. 更新接触 → 构建并求解岛屿 → 更新刚体3D对象变换；
-     * 4. 记录性能耗时 → 执行后置回调。
+     * 3. 同步高度变更过的地形包围盒（见 _syncTerrainBounds）；
+     * 4. 更新接触 → 构建并求解岛屿 → 更新刚体3D对象变换；
+     * 5. 记录性能耗时 → 执行后置回调。
      * @param {number} [timeStep] - 可选，自定义步进间隔（秒），默认使用world.interval
      */
     public step(timeStep?: number): void {
@@ -187,6 +190,7 @@ class World {
             this._timeStep.invDt = 1 / step;
             this._lastInterval = step;
         }
+        this._syncTerrainBounds();
         this._updateContacts();
         this._solveIslands();
         for (let rgb = this._rigidBodyList; !!rgb; rgb = rgb.next) {
@@ -574,6 +578,55 @@ class World {
      */
     public get numIslands(): number {
         return this._numIslands;
+    }
+
+    /**
+     * 同步高度数据发生变化的地形包围盒。
+     * 核心逻辑：地形高度变更（TerrainGeometry.updateHeight 等）会置脏标记，
+     * 这里在步进前统一刷新地形形状的 AABB（并通知宽相位更新代理），
+     * 同时唤醒所有与该地形接触的刚体，避免休眠中的刚体停留在新的地表内部。
+     * 说明：地形刚体恒为 STATIC，因此只需检查静态刚体，代价与静态刚体数量同阶。
+     * @returns {void}
+     */
+    private _syncTerrainBounds(): void {
+        const STATIC = RIGID_BODY_TYPE.STATIC;
+        let b = this._rigidBodyList;
+        while (b) {
+            const nb = b.next;
+            if (b.type === STATIC) {
+                let s = b.shapeList;
+                while (s) {
+                    const g = s.geometry;
+                    if (g.type === GEOMETRY_TYPE.TERRAIN) {
+                        const terrain = g as unknown as TerrainGeometry;
+                        if (terrain.boundsDirty) {
+                            s.refreshAabb();
+                            terrain.clearBoundsDirty();
+                            this._wakeContactBodies(s);
+                        }
+                    }
+                    s = s.next!;
+                }
+            }
+            b = nb;
+        }
+    }
+
+    /**
+     * 唤醒与指定形状存在接触关系的所有刚体。
+     * @param {Shape} shape - 形状（通常为地形形状）
+     * @returns {void}
+     */
+    private _wakeContactBodies(shape: Shape): void {
+        let cl = shape.rigidBody!.contactLinkList;
+        while (cl) {
+            const other = cl.other;
+            if (other) {
+                other.sleeping = false;
+                other.sleepTime = 0;
+            }
+            cl = cl.next;
+        }
     }
 
     /**

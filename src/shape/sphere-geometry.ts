@@ -91,6 +91,26 @@ export default class SphereGeometry extends ConvexGeometry {
 	}
 
 	/**
+	 * 计算局部坐标系下沿指定方向的真实表面支撑顶点。
+	 * 球心的 GJK 支撑点恒为原点，这里把半径显式加回：out = normalize(dir) × radius。
+	 * @param {Vec3} dir - 采样方向向量（局部坐标系，无需归一化）
+	 * @param {Vec3} out - 输出参数，存储计算得到的表面支撑顶点
+	 * @returns {void}
+	 */
+	public computeLocalSupportingVertexExact(dir: Vec3, out: Vec3): void {
+		const d = dir.elements, outE = out.elements;
+		const len = Math.sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+		if (len <= 0) {
+			outE[0] = outE[1] = outE[2] = 0;
+			return;
+		}
+		const s = this.radius / len;
+		outE[0] = d[0] * s;
+		outE[1] = d[1] * s;
+		outE[2] = d[2] * s;
+	}
+
+	/**
 	 * 局部坐标系下的射线-球体相交检测。
 	 * 基于几何公式的射线-球体相交检测：
 	 * 1. 构建射线与球体的相交方程，计算判别式D判断是否相交；

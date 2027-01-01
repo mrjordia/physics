@@ -618,7 +618,7 @@ Defined in: [common/method.ts:277](https://github.com/mrjordia/physics/blob/main
 
 > `static` **inverseRotateVec3**(`_v`, `_rot`): `void`
 
-Defined in: [common/method.ts:339](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L339)
+Defined in: [common/method.ts:353](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L353)
 
 对三维向量执行逆旋转变换。
 核心逻辑：通过旋转矩阵的转置（逆）对向量执行旋转变换，适配局部→世界空间的逆旋转。
@@ -682,7 +682,7 @@ Defined in: [common/method.ts:300](https://github.com/mrjordia/physics/blob/main
 
 > `static` **inverseTransformVec3**(`_tf`, `vec3`, `op`, `out`, `vecStart?`, `outStart?`): `void`
 
-Defined in: [common/method.ts:357](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L357)
+Defined in: [common/method.ts:371](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L371)
 
 对三维向量执行逆变换（从世界空间转换到局部空间）。
 核心逻辑：先扣除平移分量（可选），再执行逆旋转变换，完成世界→局部空间的向量转换。
@@ -756,11 +756,43 @@ Defined in: [common/method.ts:321](https://github.com/mrjordia/physics/blob/main
 
 ***
 
+### isIdentityRotation()
+
+> `static` **isIdentityRotation**(`transform`, `epsilon?`): `boolean`
+
+Defined in: [common/method.ts:341](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L341)
+
+判断变换矩阵的旋转/缩放分量是否为单位矩阵。
+变换矩阵布局：元素[0..2]为平移，元素[3..11]为行优先的 3x3 旋转（或旋转+缩放）矩阵。
+用于校验不支持旋转/缩放的几何体（如高度场地形）。
+
+#### Parameters
+
+##### transform
+
+`Float64Array`
+
+变换矩阵（至少 12 个元素）
+
+##### epsilon?
+
+`number` = `1e-6`
+
+判定容差
+
+#### Returns
+
+`boolean`
+
+旋转/缩放分量为单位矩阵时返回 true
+
+***
+
 ### makeBasis()
 
 > `static` **makeBasis**(`x0`, `y0`, `z0`, `x1`, `y1`, `z1`, `outElements`): `void`
 
-Defined in: [common/method.ts:501](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L501)
+Defined in: [common/method.ts:515](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L515)
 
 从两个轴向量创建正交基矩阵（归一化）。
 核心逻辑：通过叉乘生成正交轴，归一化后构建正交基矩阵，适配刚体局部坐标系创建场景。
@@ -819,7 +851,7 @@ Defined in: [common/method.ts:501](https://github.com/mrjordia/physics/blob/main
 
 > `static` **mat3ToQuat**(`m3`, `out`): `void`
 
-Defined in: [common/method.ts:407](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L407)
+Defined in: [common/method.ts:421](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L421)
 
 将3x3旋转矩阵转换为四元数。
 核心逻辑：基于矩阵的迹（对角线元素和）选择最优计算路径，将旋转矩阵转换为四元数，避免数值不稳定。
@@ -848,7 +880,7 @@ Defined in: [common/method.ts:407](https://github.com/mrjordia/physics/blob/main
 
 > `static` **mat3ToVec3**(`bs`, `out`): `void`
 
-Defined in: [common/method.ts:463](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L463)
+Defined in: [common/method.ts:477](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L477)
 
 将3x3旋转矩阵转换为欧拉角（弧度）。
 核心逻辑：从旋转矩阵中提取各轴旋转角度，处理边界情况（如万向锁），转换为欧拉角表示。
@@ -877,7 +909,7 @@ Defined in: [common/method.ts:463](https://github.com/mrjordia/physics/blob/main
 
 > `static` **multiplyArray**(`a`, `b`, `startA?`, `startB?`, `length?`, `out?`, `outStart?`): `number`
 
-Defined in: [common/method.ts:558](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L558)
+Defined in: [common/method.ts:572](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L572)
 
 两个数组逐元素相乘并返回累加和（点积计算）。
 核心逻辑：遍历数组计算a[i]*b[i]，可选写入输出数组，同时累加结果得到点积，适配向量点积、矩阵行×列计算。
@@ -938,7 +970,7 @@ Defined in: [common/method.ts:558](https://github.com/mrjordia/physics/blob/main
 
 > `static` **multiplyBasis**(`b0`, `b1`, `out`): `void`
 
-Defined in: [common/method.ts:533](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L533)
+Defined in: [common/method.ts:547](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L547)
 
 两个3x3矩阵相乘（b0 * b1）。
 核心逻辑：按矩阵乘法规则，计算行×列的点积，生成乘积矩阵，适配旋转矩阵复合运算。
@@ -973,7 +1005,7 @@ Defined in: [common/method.ts:533](https://github.com/mrjordia/physics/blob/main
 
 > `static` **multiplyTransform**(`_src`, `_m`, `_dst`): `void`
 
-Defined in: [common/method.ts:380](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L380)
+Defined in: [common/method.ts:394](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L394)
 
 合并两个变换数组（src变换应用到m变换上）。
 核心逻辑：先计算旋转矩阵的乘积，再计算平移分量的变换，完成两个变换的复合运算。
@@ -1008,7 +1040,7 @@ Defined in: [common/method.ts:380](https://github.com/mrjordia/physics/blob/main
 
 > `static` **normalize**(`ary`, `start`, `length`, `scale?`): `void`
 
-Defined in: [common/method.ts:580](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L580)
+Defined in: [common/method.ts:594](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L594)
 
 归一化数组（向量）为单位长度。
 核心逻辑：先计算向量模长，再将每个元素除以模长（非零），得到单位向量，适配方向向量标准化。
@@ -1049,7 +1081,7 @@ Defined in: [common/method.ts:580](https://github.com/mrjordia/physics/blob/main
 
 > `static` **quatToMat3**(`x`, `y`, `z`, `w`, `out`): `void`
 
-Defined in: [common/method.ts:601](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L601)
+Defined in: [common/method.ts:615](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L615)
 
 将四元数转换为3x3旋转矩阵。
 核心逻辑：通过四元数转旋转矩阵的标准公式，将四元数的旋转信息转换为矩阵表示，适配旋转计算。
@@ -1096,7 +1128,7 @@ Defined in: [common/method.ts:601](https://github.com/mrjordia/physics/blob/main
 
 > `static` **rotateTransform**(`_tf`, `_rot`): `void`
 
-Defined in: [common/method.ts:624](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L624)
+Defined in: [common/method.ts:638](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L638)
 
 对变换数组执行旋转变换（更新旋转矩阵部分）。
 核心逻辑：将旋转矩阵与变换数组的现有旋转矩阵相乘，更新变换的旋转部分，平移部分保持不变。
@@ -1125,7 +1157,7 @@ Defined in: [common/method.ts:624](https://github.com/mrjordia/physics/blob/main
 
 > `static` **rotateVec3**(`_v`, `_rot`): `void`
 
-Defined in: [common/method.ts:652](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L652)
+Defined in: [common/method.ts:666](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L666)
 
 对三维向量执行旋转变换。
 核心逻辑：将向量与旋转矩阵相乘，完成向量的旋转变换，适配局部→世界空间的方向转换。
@@ -1154,7 +1186,7 @@ Defined in: [common/method.ts:652](https://github.com/mrjordia/physics/blob/main
 
 > `static` **rotateVecTo**(`x`, `y`, `z`, `rot`, `out`): `void`
 
-Defined in: [common/method.ts:669](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L669)
+Defined in: [common/method.ts:683](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L683)
 
 将向量按指定旋转矩阵旋转后输出。
 核心逻辑：与rotateVec3逻辑一致，区别为输入是独立分量，输出到新数组，不修改原数据。
@@ -1201,7 +1233,7 @@ Defined in: [common/method.ts:669](https://github.com/mrjordia/physics/blob/main
 
 > `static` **scaleArray**(`a`, `s`, `out`, `startA?`, `startOut?`, `length?`): `Float64Array`
 
-Defined in: [common/method.ts:877](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L877)
+Defined in: [common/method.ts:891](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L891)
 
 数组元素缩放（乘以指定因子）。
 核心逻辑：遍历数组指定范围，将每个元素乘以缩放因子后写入输出数组，适配向量缩放、矩阵缩放场景。
@@ -1256,7 +1288,7 @@ Defined in: [common/method.ts:877](https://github.com/mrjordia/physics/blob/main
 
 > `static` **setBox**(`x1`, `y1`, `z1`, `x2`, `y2`, `z2`, `out`): `void`
 
-Defined in: [common/method.ts:941](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L941)
+Defined in: [common/method.ts:955](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L955)
 
 创建AABB轴对齐包围盒（从两个对角点坐标）。
 AABB包围盒是轴对齐的，通过比较两个点的坐标得到最小/最大值
@@ -1319,7 +1351,7 @@ AABB包围盒是轴对齐的，通过比较两个点的坐标得到最小/最大
 
 > `static` **setElements**\<`T`, `E`\>(`ele`, `start`, ...`es`): `T`
 
-Defined in: [common/method.ts:714](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L714)
+Defined in: [common/method.ts:728](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L728)
 
 批量设置数组元素值。
 核心逻辑：从start索引开始，依次将es中的值赋值给数组元素，适配多元素快速赋值场景。
@@ -1370,7 +1402,7 @@ Defined in: [common/method.ts:714](https://github.com/mrjordia/physics/blob/main
 
 > `static` **setIncidentVertex**(`obj`, `x`, `y`, `wx`, `wy`, `wz`, `start?`): `void`
 
-Defined in: [common/method.ts:732](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L732)
+Defined in: [common/method.ts:746](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L746)
 
 设置入射顶点数据（碰撞检测专用）。
 核心逻辑：按「坐标+法向量」的结构批量设置顶点数据，适配碰撞检测中入射顶点的存储。
@@ -1429,7 +1461,7 @@ Defined in: [common/method.ts:732](https://github.com/mrjordia/physics/blob/main
 
 > `static` **setJacobian**(`basisX`, `basisY`, `basisZ`, `vec1Elements`, `vec2Elements`, `outElements`): `void`
 
-Defined in: [common/method.ts:825](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L825)
+Defined in: [common/method.ts:839](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L839)
 
 设置雅可比矩阵（约束求解专用）。
 核心逻辑：基于约束基向量和刚体位置向量，构建雅可比矩阵，适配物理引擎的约束求解（如接触约束、关节约束）。
@@ -1482,7 +1514,7 @@ Defined in: [common/method.ts:825](https://github.com/mrjordia/physics/blob/main
 
 > `static` **setJacobianElements**(`jab`, `l1x`, `l1y`, `l1z`, `l2x`, `l2y`, `l2z`, `a1x`, `a1y`, `a1z`, `a2x`, `a2y`, `a2z`): `void`
 
-Defined in: [common/method.ts:858](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L858)
+Defined in: [common/method.ts:872](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L872)
 
 批量设置雅可比矩阵元素（约束求解专用）。
 核心逻辑：按「线性项+角向项」的结构，批量赋值雅可比矩阵的12个元素，适配约束求解的矩阵初始化。
@@ -1577,7 +1609,7 @@ Defined in: [common/method.ts:858](https://github.com/mrjordia/physics/blob/main
 
 > `static` **setM3X3**(`obj`, `e00`, `e01`, `e02`, `e10`, `e11`, `e12`, `e20`, `e21`, `e22`, `start?`): `void`
 
-Defined in: [common/method.ts:755](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L755)
+Defined in: [common/method.ts:769](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L769)
 
 设置3x3矩阵元素（行优先）。
 核心逻辑：按行优先顺序，将9个矩阵元素批量赋值到数组指定位置，适配矩阵快速初始化。
@@ -1660,7 +1692,7 @@ Defined in: [common/method.ts:755](https://github.com/mrjordia/physics/blob/main
 
 > `static` **setRotFromTwoVec3**(`axis1X`, `axis1Y`, `axis1Z`, `axis2X`, `axis2Y`, `axis2Z`, `outQuat`, `outMat3?`): `void`
 
-Defined in: [common/method.ts:900](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L900)
+Defined in: [common/method.ts:914](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L914)
 
 从两个三维向量计算旋转（输出四元数和3x3旋转矩阵）。
 算法原理：通过向量点积计算夹角，叉积计算旋转轴，处理共线特殊情况
@@ -1729,7 +1761,7 @@ Defined in: [common/method.ts:900](https://github.com/mrjordia/physics/blob/main
 
 > `static` **setTransformOrientation**(`_tf`, `_quat`): `void`
 
-Defined in: [common/method.ts:780](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L780)
+Defined in: [common/method.ts:794](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L794)
 
 设置变换数组的朝向（从四元数转换为旋转矩阵）。
 核心逻辑：先将四元数转换为旋转矩阵（复用全局临时数组tf0），再赋值到变换数组的旋转部分。
@@ -1758,7 +1790,7 @@ Defined in: [common/method.ts:780](https://github.com/mrjordia/physics/blob/main
 
 > `static` **setTransformRotation**(`tf`, `rt`): `void`
 
-Defined in: [common/method.ts:767](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L767)
+Defined in: [common/method.ts:781](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L781)
 
 设置变换数组的旋转部分（替换3x3矩阵）。
 核心逻辑：将旋转矩阵直接赋值到变换数组的3-11索引位，替换原有旋转信息，平移部分保持不变。
@@ -1787,7 +1819,7 @@ Defined in: [common/method.ts:767](https://github.com/mrjordia/physics/blob/main
 
 > `static` **setXYZ**(`obj`, `x`, `y`, `z`): `object`
 
-Defined in: [common/method.ts:686](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L686)
+Defined in: [common/method.ts:700](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L700)
 
 设置对象的x/y/z属性。
 核心逻辑：直接赋值对象的x/y/z属性，返回原对象，适配向量对象的属性快速设置。
@@ -1852,7 +1884,7 @@ z值
 
 > `static` **setXYZW**(`obj`, `x`, `y`, `z`, `w`): `void`
 
-Defined in: [common/method.ts:700](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L700)
+Defined in: [common/method.ts:714](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L714)
 
 设置对象的x/y/z/w属性（适配四元数对象）。
 核心逻辑：直接赋值对象的x/y/z/w属性，适配四元数对象的属性快速设置。
@@ -1913,7 +1945,7 @@ w值
 
 > `static` **subArray**(`a`, `b`, `out`, `startA?`, `startB?`, `startOut?`, `length?`): `Float64Array`
 
-Defined in: [common/method.ts:807](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L807)
+Defined in: [common/method.ts:821](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L821)
 
 两个数组逐元素相减。
 核心逻辑：遍历指定长度，将a[i] - b[i]的结果写入out[i]，支持不同起始索引的数组片段相减。
@@ -1974,7 +2006,7 @@ Defined in: [common/method.ts:807](https://github.com/mrjordia/physics/blob/main
 
 > `static` **transformM3**(`tf`, `lb`, `out`): `void`
 
-Defined in: [common/method.ts:1014](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L1014)
+Defined in: [common/method.ts:1028](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L1028)
 
 对3x3矩阵执行旋转变换操作（矩阵乘法）。
 算法：使用变换数组中的旋转部分（后9个元素）与输入矩阵进行矩阵乘法
@@ -2013,7 +2045,7 @@ Defined in: [common/method.ts:1014](https://github.com/mrjordia/physics/blob/mai
 
 > `static` **transformVec3**(`_tf`, `vec3`, `op?`, `out`, `vecStart?`, `outStart?`): `void`
 
-Defined in: [common/method.ts:973](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L973)
+Defined in: [common/method.ts:987](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L987)
 
 对三维向量执行空间变换（从局部空间转换到世界空间）。
 变换公式：
@@ -2078,7 +2110,7 @@ Defined in: [common/method.ts:973](https://github.com/mrjordia/physics/blob/main
 
 > `static` **transposeM33**(`src`, `dst`): `Float64Array`
 
-Defined in: [common/method.ts:1045](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L1045)
+Defined in: [common/method.ts:1059](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L1059)
 
 3x3矩阵转置（行优先转列优先）。
 矩阵转置：将矩阵的行和列互换，M[i][j] = M[j][i]
@@ -2113,7 +2145,7 @@ Defined in: [common/method.ts:1045](https://github.com/mrjordia/physics/blob/mai
 
 > `static` **vecToQuat**(`x`, `y`, `z`, `out`): `void`
 
-Defined in: [common/method.ts:1074](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L1074)
+Defined in: [common/method.ts:1088](https://github.com/mrjordia/physics/blob/main/src/common/method.ts#L1088)
 
 将三维向量转换为四元数（用于表示旋转轴，无旋转角度）。
 算法原理：找到与输入向量垂直的向量作为旋转轴，用于处理180度旋转的特殊情况

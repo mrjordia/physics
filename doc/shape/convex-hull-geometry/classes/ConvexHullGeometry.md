@@ -201,13 +201,14 @@ Defined in: [shape/convex-hull-geometry.ts:120](https://github.com/mrjordia/phys
 
 > **computeLocalSupportingVertex**(`_dir`, `_out`): `void`
 
-Defined in: [shape/convex-hull-geometry.ts:162](https://github.com/mrjordia/physics/blob/main/src/shape/convex-hull-geometry.ts#L162)
+Defined in: [shape/convex-hull-geometry.ts:163](https://github.com/mrjordia/physics/blob/main/src/shape/convex-hull-geometry.ts#L163)
 
 计算局部坐标系下沿指定方向的支撑顶点。
 凸包支撑顶点计算核心逻辑：
 1. 遍历所有顶点，计算顶点与指定方向的点积；
 2. 选取点积最大的顶点作为支撑顶点（该顶点在指定方向上最远）；
 3. 将支撑顶点坐标写入输出参数，是GJK/EPA碰撞检测的核心步骤。
+说明：凸包顶点本身没有 margin 内缩，因此该实现与 computeLocalSupportingVertexExact 等价。
 
 #### Parameters
 
@@ -233,11 +234,43 @@ Defined in: [shape/convex-hull-geometry.ts:162](https://github.com/mrjordia/phys
 
 ***
 
+### computeLocalSupportingVertexExact()
+
+> **computeLocalSupportingVertexExact**(`_dir`, `_out`): `void`
+
+Defined in: [shape/convex-hull-geometry.ts:173](https://github.com/mrjordia/physics/blob/main/src/shape/convex-hull-geometry.ts#L173)
+
+计算局部坐标系下沿指定方向的真实表面支撑顶点（凸包顶点无 margin，与支撑顶点一致）。
+
+#### Parameters
+
+##### \_dir
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+采样方向向量（局部坐标系，无需归一化）
+
+##### \_out
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+输出参数，存储计算得到的支撑顶点
+
+#### Returns
+
+`void`
+
+#### Overrides
+
+[`ConvexGeometry`](../../convex-geometry/classes/ConvexGeometry.md).[`computeLocalSupportingVertexExact`](../../convex-geometry/classes/ConvexGeometry.md#computelocalsupportingvertexexact)
+
+***
+
 ### rayCast()
 
 > **rayCast**(`begin`, `end`, `transform`, `hit`): `boolean`
 
-Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L44)
+Defined in: [shape/convex-geometry.ts:57](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L57)
 
 世界坐标系下的射线检测（通用实现，无需子类重写）。
 通用射线检测逻辑，核心步骤：

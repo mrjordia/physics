@@ -155,11 +155,22 @@ export default class ConvexHullGeometry extends ConvexGeometry {
 	 * 1. 遍历所有顶点，计算顶点与指定方向的点积；
 	 * 2. 选取点积最大的顶点作为支撑顶点（该顶点在指定方向上最远）；
 	 * 3. 将支撑顶点坐标写入输出参数，是GJK/EPA碰撞检测的核心步骤。
+	 * 说明：凸包顶点本身没有 margin 内缩，因此该实现与 computeLocalSupportingVertexExact 等价。
 	 * @param {Vec3} _dir - 采样方向向量（局部坐标系，无需归一化）
 	 * @param {Vec3} _out - 输出参数，存储计算得到的支撑顶点
 	 * @returns {void}
 	 */
 	public computeLocalSupportingVertex(_dir: Vec3, _out: Vec3): void {
+		this.computeLocalSupportingVertexExact(_dir, _out);
+	}
+
+	/**
+	 * 计算局部坐标系下沿指定方向的真实表面支撑顶点（凸包顶点无 margin，与支撑顶点一致）。
+	 * @param {Vec3} _dir - 采样方向向量（局部坐标系，无需归一化）
+	 * @param {Vec3} _out - 输出参数，存储计算得到的支撑顶点
+	 * @returns {void}
+	 */
+	public computeLocalSupportingVertexExact(_dir: Vec3, _out: Vec3): void {
 		const dir = _dir.elements, out = _out.elements;
 		let _this = this.vertices[0].elements;
 		let maxDot = _this[0] * dir[0] + _this[1] * dir[1] + _this[2] * dir[2];

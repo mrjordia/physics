@@ -212,11 +212,44 @@ GJK算法会自动将原点沿采样方向扩展半径，得到球体的真实�
 
 ***
 
+### computeLocalSupportingVertexExact()
+
+> **computeLocalSupportingVertexExact**(`dir`, `out`): `void`
+
+Defined in: [shape/sphere-geometry.ts:100](https://github.com/mrjordia/physics/blob/main/src/shape/sphere-geometry.ts#L100)
+
+计算局部坐标系下沿指定方向的真实表面支撑顶点。
+球心的 GJK 支撑点恒为原点，这里把半径显式加回：out = normalize(dir) × radius。
+
+#### Parameters
+
+##### dir
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+采样方向向量（局部坐标系，无需归一化）
+
+##### out
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+输出参数，存储计算得到的表面支撑顶点
+
+#### Returns
+
+`void`
+
+#### Overrides
+
+[`ConvexGeometry`](../../convex-geometry/classes/ConvexGeometry.md).[`computeLocalSupportingVertexExact`](../../convex-geometry/classes/ConvexGeometry.md#computelocalsupportingvertexexact)
+
+***
+
 ### rayCast()
 
 > **rayCast**(`begin`, `end`, `transform`, `hit`): `boolean`
 
-Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L44)
+Defined in: [shape/convex-geometry.ts:57](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L57)
 
 世界坐标系下的射线检测（通用实现，无需子类重写）。
 通用射线检测逻辑，核心步骤：
@@ -261,7 +294,7 @@ Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/physics/bl
 
 > **rayCastLocal**(`beginX`, `beginY`, `beginZ`, `endX`, `endY`, `endZ`, `hit`): `boolean`
 
-Defined in: [shape/sphere-geometry.ts:109](https://github.com/mrjordia/physics/blob/main/src/shape/sphere-geometry.ts#L109)
+Defined in: [shape/sphere-geometry.ts:129](https://github.com/mrjordia/physics/blob/main/src/shape/sphere-geometry.ts#L129)
 
 局部坐标系下的射线-球体相交检测。
 基于几何公式的射线-球体相交检测：

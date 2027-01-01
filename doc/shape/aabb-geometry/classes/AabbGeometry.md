@@ -157,7 +157,7 @@ Defined in: [shape/geometry.ts:17](https://github.com/mrjordia/physics/blob/main
 
 > **computeAabb**(`aabb`, `tf`): `void`
 
-Defined in: [shape/aabb-geometry.ts:44](https://github.com/mrjordia/physics/blob/main/src/shape/aabb-geometry.ts#L44)
+Defined in: [shape/aabb-geometry.ts:55](https://github.com/mrjordia/physics/blob/main/src/shape/aabb-geometry.ts#L55)
 
 计算几何体在指定变换下的AABB包围盒。
 抽象方法，子类需实现以适配不同几何体的AABB计算逻辑：
@@ -197,6 +197,8 @@ Defined in: [shape/aabb-geometry.ts:37](https://github.com/mrjordia/physics/blob
 计算局部坐标系下沿指定方向的支撑顶点（抽象方法）。
 支撑顶点是凸几何体在指定方向上的最远顶点，是 GJK/EPA 算法的核心接口，
 每个具体的凸几何体（如 AABB、球体、胶囊体）都需实现该方法的具体逻辑。
+注意：该实现为 GJK/EPA 服务，会扣除 gjkMargin（球体/胶囊体则以“核心点 + margin”的形式返回），
+因此结果位于真实表面内侧；需要真实表面支撑点时使用 computeLocalSupportingVertexExact。
 
 #### Parameters
 
@@ -222,11 +224,44 @@ Defined in: [shape/aabb-geometry.ts:37](https://github.com/mrjordia/physics/blob
 
 ***
 
+### computeLocalSupportingVertexExact()
+
+> **computeLocalSupportingVertexExact**(`dir`, `out`): `void`
+
+Defined in: [shape/aabb-geometry.ts:51](https://github.com/mrjordia/physics/blob/main/src/shape/aabb-geometry.ts#L51)
+
+计算真实表面支撑顶点。
+AABB 的支撑顶点直接取最小/最大角点，不含 gjkMargin 内缩，因此与 computeLocalSupportingVertex 等价。
+
+#### Parameters
+
+##### dir
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+采样方向向量（局部坐标系，无需归一化）
+
+##### out
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+输出参数，存储计算得到的支撑顶点
+
+#### Returns
+
+`void`
+
+#### Overrides
+
+[`ConvexGeometry`](../../convex-geometry/classes/ConvexGeometry.md).[`computeLocalSupportingVertexExact`](../../convex-geometry/classes/ConvexGeometry.md#computelocalsupportingvertexexact)
+
+***
+
 ### rayCast()
 
 > **rayCast**(`begin`, `end`, `transform`, `hit`): `boolean`
 
-Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L44)
+Defined in: [shape/convex-geometry.ts:57](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L57)
 
 世界坐标系下的射线检测（通用实现，无需子类重写）。
 通用射线检测逻辑，核心步骤：
@@ -337,7 +372,7 @@ Defined in: [shape/geometry.ts:69](https://github.com/mrjordia/physics/blob/main
 
 > **updateMass**(): `void`
 
-Defined in: [shape/aabb-geometry.ts:47](https://github.com/mrjordia/physics/blob/main/src/shape/aabb-geometry.ts#L47)
+Defined in: [shape/aabb-geometry.ts:58](https://github.com/mrjordia/physics/blob/main/src/shape/aabb-geometry.ts#L58)
 
 更新几何体的质量相关数据。
 抽象方法，子类需实现以计算当前几何体的体积和惯性张量系数：

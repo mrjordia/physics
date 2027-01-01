@@ -1521,6 +1521,22 @@ Defined in: [rigid-body/rigid-body.ts:1086](https://github.com/mrjordia/physics/
 
 ***
 
+### refreshShapeAabbs()
+
+> **refreshShapeAabbs**(): `void`
+
+Defined in: [rigid-body/rigid-body.ts:1141](https://github.com/mrjordia/physics/blob/main/src/rigid-body/rigid-body.ts#L1141)
+
+刷新所有形状的 AABB 并通知宽相位更新代理。
+用于几何体数据发生变化、但刚体变换不变的情况（例如地形高度被修改）：
+不重算形状变换，只让每个形状按当前变换重算包围盒（见 Shape.refreshAabb）。
+
+#### Returns
+
+`void`
+
+***
+
 ### removeObject3D()
 
 > **removeObject3D**(...`object3Ds`): `void`

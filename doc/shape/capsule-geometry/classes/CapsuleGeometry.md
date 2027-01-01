@@ -220,11 +220,44 @@ Defined in: [shape/capsule-geometry.ts:92](https://github.com/mrjordia/physics/b
 
 ***
 
+### computeLocalSupportingVertexExact()
+
+> **computeLocalSupportingVertexExact**(`dir`, `out`): `void`
+
+Defined in: [shape/capsule-geometry.ts:110](https://github.com/mrjordia/physics/blob/main/src/shape/capsule-geometry.ts#L110)
+
+计算局部坐标系下沿指定方向的真实表面支撑顶点。
+胶囊体 = 轴线线段 ⊕ 半径球，因此支撑点 = 轴向端点 + normalize(dir) × radius。
+
+#### Parameters
+
+##### dir
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+采样方向向量（局部坐标系，无需归一化）
+
+##### out
+
+[`Vec3`](../../../common/vec3/classes/Vec3.md)
+
+输出参数，存储计算得到的表面支撑顶点
+
+#### Returns
+
+`void`
+
+#### Overrides
+
+[`ConvexGeometry`](../../convex-geometry/classes/ConvexGeometry.md).[`computeLocalSupportingVertexExact`](../../convex-geometry/classes/ConvexGeometry.md#computelocalsupportingvertexexact)
+
+***
+
 ### rayCast()
 
 > **rayCast**(`begin`, `end`, `transform`, `hit`): `boolean`
 
-Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L44)
+Defined in: [shape/convex-geometry.ts:57](https://github.com/mrjordia/physics/blob/main/src/shape/convex-geometry.ts#L57)
 
 世界坐标系下的射线检测（通用实现，无需子类重写）。
 通用射线检测逻辑，核心步骤：
@@ -269,7 +302,7 @@ Defined in: [shape/convex-geometry.ts:44](https://github.com/mrjordia/physics/bl
 
 > **rayCastLocal**(`beginX`, `beginY`, `beginZ`, `endX`, `endY`, `endZ`, `hit`): `boolean`
 
-Defined in: [shape/capsule-geometry.ts:118](https://github.com/mrjordia/physics/blob/main/src/shape/capsule-geometry.ts#L118)
+Defined in: [shape/capsule-geometry.ts:140](https://github.com/mrjordia/physics/blob/main/src/shape/capsule-geometry.ts#L140)
 
 局部坐标系下的射线-胶囊体相交检测。
 分两步检测射线与胶囊体的相交：

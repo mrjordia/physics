@@ -41,6 +41,17 @@ export default class AabbGeometry extends ConvexGeometry {
 		oe[2] = de[2] > 0 ? ae[2] : ie[2];
 	}
 
+	/**
+	 * 计算真实表面支撑顶点。
+	 * AABB 的支撑顶点直接取最小/最大角点，不含 gjkMargin 内缩，因此与 computeLocalSupportingVertex 等价。
+	 * @param {Vec3} dir - 采样方向向量（局部坐标系，无需归一化）
+	 * @param {Vec3} out - 输出参数，存储计算得到的支撑顶点
+	 * @returns {void}
+	 */
+	public computeLocalSupportingVertexExact(dir: Vec3, out: Vec3): void {
+		this.computeLocalSupportingVertex(dir, out);
+	}
+
 	public computeAabb(aabb: Aabb, tf: Transform): void {
 	}
 

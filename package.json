@@ -1,6 +1,6 @@
 {
   "name": "@fubojiao/physics",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "A lightweight TypeScript physics engine based on Bullet.",
   "type": "commonjs",
   "main": "dist/modules/index.js",

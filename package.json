@@ -1,6 +1,6 @@
 {
   "name": "@fubojiao/physics",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "A lightweight TypeScript physics engine based on Bullet.",
   "type": "commonjs",
   "main": "dist/modules/index.js",
@@ -14,16 +14,34 @@
   },
   "exports": {
     ".": {
-      "import": { "types": "./dist/modules/index.d.mts", "default": "./dist/modules/index.mjs" },
-      "require": { "types": "./dist/modules/index.d.ts", "default": "./dist/modules/index.js" }
+      "import": {
+        "types": "./dist/modules/index.d.mts",
+        "default": "./dist/modules/index.mjs"
+      },
+      "require": {
+        "types": "./dist/modules/index.d.ts",
+        "default": "./dist/modules/index.js"
+      }
     },
     "./modules/*": {
-      "import": { "types": "./dist/modules/*.d.mts", "default": "./dist/modules/*.mjs" },
-      "require": { "types": "./dist/modules/*.d.ts", "default": "./dist/modules/*.js" }
+      "import": {
+        "types": "./dist/modules/*.d.mts",
+        "default": "./dist/modules/*.mjs"
+      },
+      "require": {
+        "types": "./dist/modules/*.d.ts",
+        "default": "./dist/modules/*.js"
+      }
     },
     "./bundle": {
-      "import": { "types": "./dist/bundle/physics.d.mts", "default": "./dist/bundle/physics.mjs" },
-      "require": { "types": "./dist/bundle/physics.d.ts", "default": "./dist/bundle/physics.cjs" }
+      "import": {
+        "types": "./dist/bundle/physics.d.mts",
+        "default": "./dist/bundle/physics.mjs"
+      },
+      "require": {
+        "types": "./dist/bundle/physics.d.ts",
+        "default": "./dist/bundle/physics.cjs"
+      }
     },
     "./package.json": "./package.json"
   },
@@ -43,7 +61,12 @@
     "test:coverage": "jest --coverage",
     "build": "rimraf dist && tsup && tsc --emitDeclarationOnly --declarationDir dist/modules && node scripts/postbuild.js",
     "prepublishOnly": "npm run build",
-    "doc": "typedoc"
+    "doc": "typedoc",
+    "sample:dev": "vite --config samples/vite.config.ts",
+    "sample:build": "vite build --config samples/vite.config.ts",
+    "sample:preview": "vite preview --config samples/vite.config.ts",
+    "sample:typecheck": "tsc --noEmit -p samples/tsconfig.json",
+    "smoke:samples": "node test/smoke/run-smoke.cjs"
   },
   "files": [
     "dist",
@@ -68,14 +91,19 @@
     "node": ">=14.13.0"
   },
   "devDependencies": {
+    "@fubojiao/addons": "^0.0.1",
+    "@fubojiao/render": "^0.2.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^25.2.3",
+    "@webgpu/types": "^0.1.74",
     "jest": "^30.2.0",
+    "playwright-core": "^1.66.1",
     "rimraf": "^6.1.2",
     "ts-jest": "^29.4.6",
     "tsup": "^8.5.1",
     "typedoc": "^0.28.17",
     "typedoc-plugin-markdown": "^4.10.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
   }
 }

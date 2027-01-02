@@ -28,7 +28,8 @@
 - 支持自定义模拟循环，可接入不同平台或渲染循环
 
 ## 主要版本变化
-- 1.2.3 修复高度场地形（地面）的碰撞、射线检测与动态高度更新缺陷
+- 1.2.5 新增 `samples/` 物理核心功能示例与浏览器 smoke 校验，补充示例运行说明（示例依赖 `@fubojiao/render`、`@fubojiao/addons`，仅用于示例开发，不增加运行时依赖）
+- 1.2.4 修复高度场地形（地面）的碰撞、射线检测与动态高度更新缺陷
 - 1.2.0 增加角色控制器；包名由 `wuli.js` 变更为 `@fubojiao/physics`，GitHub 仓库更名为 `physics`，引用路径需同步更新为 `@fubojiao/physics`
 - 1.1.0 刚体配置增加三维对象过滤函数参数
 - 1.0.9 发布包含src目录
@@ -242,6 +243,55 @@ if (result.hit) {
   console.log(result.rigidBody, result.shape, result.hitPoint, result.hitNormal);
 }
 ```
+
+## 示例
+
+仓库内置 `samples/` 物理核心功能示例，使用 `@fubojiao/render` + `@fubojiao/addons` 提供渲染与相机交互，覆盖主要物理能力。
+
+- 示例依赖仅安装于 `devDependencies`，不改变物理库的零运行时依赖。
+- `samples/` 与 `test/smoke/` 不会进入 npm 发布包（`files` 仅包含 `dist`、`src`、`doc`）。
+- 示例通过 Vite 别名直接引用当前工作区 `src/`，修改源码后无需先构建库即可调试。
+
+### 运行示例
+
+```bash
+# 开发模式
+npm run sample:dev
+
+# 类型检查 / 构建 / 预览构建产物（samples/dist）
+npm run sample:typecheck
+npm run sample:build
+npm run sample:preview
+
+# 浏览器 smoke 校验（需先 npm run sample:build，或追加参数 -- --build）
+npm run smoke:samples
+```
+
+启动后通过地址参数 `?test=N` 选择示例（不传默认索引 0），例如：
+
+- `http://localhost:5173/?test=2`：关节与约束
+- `http://localhost:5173/?test=9&brute=1&count=120`：宽相位性能对比（`BRUTE_FORCE`，120 个动态刚体）
+
+### 示例列表
+
+| 索引 | 示例 | 说明 |
+| --- | --- | --- |
+| 0 | 基础刚体与碰撞形状 | 盒体、球体、胶囊体、圆柱体、圆锥体与静态/动态刚体碰撞 |
+| 1 | 接触事件与碰撞过滤 | `collisionGroup` / `collisionMask` 分组过滤与接触回调高亮 |
+| 2 | 关节与约束 | 旋转关节链、限位/马达、球关节摆锤、棱柱关节滑块 |
+| 3 | 高度场地形 | `TerrainGeometry` 渲染网格、坡面滚动与 `updateHeight` 动态更新 |
+| 4 | 角色控制器 | `CharacterController` 移动、跳跃、坡面检测与跟随相机 |
+| 5 | 物理查询与射线检测 | `PreciseRayCaster` 射线检测与命中点/法线可视化 |
+| 6 | 凸包刚体与 GJK/EPA | `ConvexHullGeometry` 自定义凸多面体碰撞与翻滚 |
+| 7 | 运动学刚体与施力 | `KINEMATIC` 平台、`applyForceToCenter`、`applyLinearImpulse`、`applyTorque` |
+| 8 | 布娃娃关节 | `RagdollJoint` 扭转/摆动限位与弹簧阻尼人体瘫倒 |
+| 9 | 宽相位与性能监控 | `InfoDisplay` 统计，BVH 与 `BRUTE_FORCE` 对比（`?brute=1`、`?count=120`） |
+
+### 示例环境要求
+
+- 渲染基于 WebGPU，需要支持 WebGPU 的浏览器（如 Chrome / Edge 113+）与显卡；不可用时页面会显示初始化错误遮罩。
+- 示例开发需较新 Node.js（建议 Node 20+，Vite 6 要求）；物理库本身仍支持 `engines.node >= 14.13.0`。
+- `smoke:samples` 使用 `playwright-core` 驱动本地 Edge / Chrome；无 WebGPU 的环境默认跳过并成功退出（`--strict` 下视为失败），完整参数见 `node test/smoke/run-smoke.cjs --help`。
 
 ## API 文档
 

@@ -1,0 +1,17 @@
+{
+    "viewport": { "width": 960, "height": 540 },
+    "readyTimeoutMs": 30000,
+    "settleMs": 1200,
+    "samples": [
+        { "key": "rigid-body", "sampleIndex": 0, "name": "TestRigidBody", "title": "基础刚体与碰撞形状" },
+        { "key": "contact-filter", "sampleIndex": 1, "name": "TestContactFilter", "title": "接触事件与碰撞过滤" },
+        { "key": "joints", "sampleIndex": 2, "name": "TestJoints", "title": "关节与约束" },
+        { "key": "terrain", "sampleIndex": 3, "name": "TestTerrain", "title": "高度场地形" },
+        { "key": "character", "sampleIndex": 4, "name": "TestCharacter", "title": "角色控制器" },
+        { "key": "query", "sampleIndex": 5, "name": "TestQuery", "title": "物理查询与射线检测" },
+        { "key": "convex-hull", "sampleIndex": 6, "name": "TestConvexHull", "title": "凸包刚体与 GJK/EPA" },
+        { "key": "kinematic-force", "sampleIndex": 7, "name": "TestKinematicForce", "title": "运动学刚体与施力" },
+        { "key": "ragdoll", "sampleIndex": 8, "name": "TestRagdoll", "title": "布娃娃关节" },
+        { "key": "performance", "sampleIndex": 9, "name": "TestPerformance", "title": "宽相位与性能监控" }
+    ]
+}

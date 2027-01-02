@@ -7,6 +7,12 @@ node_modules/
 dist/
 build/
 
+# Sample / smoke artifacts
+samples/dist/
+samples/.artifacts/
+test/smoke/.baselines/
+test/smoke/.artifacts/
+
 # Environment variables
 .env
 .env.local
